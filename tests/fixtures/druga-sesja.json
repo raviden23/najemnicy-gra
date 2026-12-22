@@ -1,0 +1,324 @@
+[
+  {
+    "type": "hire",
+    "id": "nera"
+  },
+  {
+    "type": "hire",
+    "id": "dobek"
+  },
+  {
+    "type": "place",
+    "id": "nera",
+    "slot": 1
+  },
+  {
+    "type": "accept",
+    "offerId": "first-ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "guard",
+    "actor": "nera"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "nera"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D5"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "E4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:3"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "nera"
+  },
+  {
+    "type": "disengage",
+    "actor": "miran",
+    "to": "E5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:3"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "nera"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:1"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:3",
+    "to": "F5"
+  },
+  {
+    "type": "disengage",
+    "actor": "lena",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "nera",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:2"
+  },
+  {
+    "type": "move",
+    "actor": "dobek",
+    "to": "C5"
+  },
+  {
+    "type": "guard",
+    "actor": "dobek"
+  },
+  {
+    "type": "disengage",
+    "actor": "lena",
+    "to": "D5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "return",
+    "actor": "dobek",
+    "trace": "trace:47",
+    "to": "D4"
+  },
+  {
+    "type": "rescue",
+    "actor": "dobek",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "dobek"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:2"
+  },
+  {
+    "type": "disengage",
+    "actor": "dobek",
+    "to": "E4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "dobek"
+  },
+  {
+    "type": "guard",
+    "actor": "nera"
+  },
+  {
+    "type": "rescue",
+    "actor": "foe:2",
+    "target": "foe:0"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "closeReport"
+  }
+]

@@ -1,0 +1,186 @@
+[
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "accept",
+    "offerId": "southern-ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "dobek"
+  },
+  {
+    "type": "attack",
+    "actor": "runa",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D3"
+  },
+  {
+    "type": "rescue",
+    "actor": "foe:1",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D5"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "dobek"
+  },
+  {
+    "type": "rescue",
+    "actor": "runa",
+    "target": "dobek"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "runa"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "runa",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "runa"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "runa",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "runa"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  }
+]

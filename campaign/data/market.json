@@ -1,0 +1,35 @@
+{
+  "weapons": {
+    "blade": 4,
+    "hammer": 8,
+    "spear": 6,
+    "bow": 8
+  },
+  "armors": {
+    "coat": 4,
+    "mail": 10,
+    "plate": 16
+  },
+  "items": {
+    "buckle": {
+      "name": "Ruda klamra",
+      "price": 10,
+      "icon": "Gem"
+    },
+    "salvage": {
+      "name": "Odzyskane żelazo",
+      "price": 4,
+      "icon": "Anvil"
+    },
+    "rations": {
+      "name": "Racje",
+      "price": 1,
+      "icon": "Package"
+    }
+  },
+  "repairPerPoint": 1,
+  "armorResalePct": 40,
+  "weaponResalePct": 50,
+  "roadRationPrice": 2,
+  "foodCreditPerRation": 1
+}

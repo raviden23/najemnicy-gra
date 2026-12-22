@@ -1,0 +1,9 @@
+{
+  "job": "first-recover",
+  "bed": "ledger",
+  "ferry": "seal",
+  "port": "mill",
+  "to": "north",
+  "hours": 8,
+  "ride": 4
+}

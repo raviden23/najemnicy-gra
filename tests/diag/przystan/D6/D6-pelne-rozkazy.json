@@ -1,0 +1,303 @@
+[
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "swapHome",
+    "stay": "olin"
+  },
+  {
+    "type": "joinMaryna"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "houseCollect"
+  },
+  {
+    "type": "boatCare",
+    "id": "ira"
+  },
+  {
+    "type": "swapHome",
+    "stay": "lena"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "olin"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "lena"
+  },
+  {
+    "type": "boatJoin",
+    "id": "ira"
+  },
+  {
+    "type": "repairSquad",
+    "cost": 20
+  },
+  {
+    "type": "place",
+    "id": "olin",
+    "slot": 4
+  },
+  {
+    "type": "buyRation",
+    "qty": 5
+  },
+  {
+    "type": "accept",
+    "offerId": "late-toll"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "B2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "C2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E6"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D6"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "E5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "return",
+    "actor": "foe:2",
+    "trace": "trace:5",
+    "to": "B3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "disengage",
+    "actor": "olin",
+    "to": "C2"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "D2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "accept",
+    "offerId": "first-recover"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "place",
+    "id": "olin",
+    "slot": 0
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "C4"
+  },
+  {
+    "type": "pickup",
+    "actor": "olin",
+    "parcel": "ledger"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E5"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:1",
+    "parcel": "seal"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "E4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:3"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "B3"
+  },
+  {
+    "type": "deliver",
+    "actor": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "C2"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:1"
+  },
+  {
+    "type": "retreat"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "boatCare",
+    "id": "olin"
+  }
+]

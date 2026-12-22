@@ -1,0 +1,160 @@
+[
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "D3"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "C4"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C5"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "C3"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:3"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:3"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:3"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D5"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  },
+  {
+    "type": "disengage",
+    "actor": "miran",
+    "to": "E5"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "name": "najemnicy",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Najemnicy: Drugie przejście",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.cjs\" \"battle/**/*.test.cjs\" \"campaign/**/*.test.cjs\" \"platform/**/*.test.cjs\"",
+    "build": "node tools/build.cjs dist/Najemnicy-Kampania.html && node tools/build-przy-mnie.cjs dist/Najemnicy-Kwadraty.html && node tools/build-hex.cjs",
+    "test:g4": "node warianty/g4/testy/uruchom.cjs test",
+    "pomiar:g4": "node tools/pomiar-g4-wejscie.cjs",
+    "build:g4": "node warianty/g4/testy/uruchom.cjs build",
+    "zgodnosc:przeprawa": "node tools/zgodnosc-przeprawy.cjs",
+    "zgodnosc:przeprawa:fazy": "node tools/zgodnosc-fazy-przeprawy.cjs",
+    "kontrole": "npm run zgodnosc:przeprawa && npm run pomiar:zagrozenie && npm run kadry:przeprawa && npm run zgodnosc:przeprawa:po-elemencie && npm run pomiar:sufit && npm run pomiar:los && npm run widocznosc:przeprawa && npm run pomiar:pary && npm run zgodnosc:przeprawa:fazy && node tools/pomiar-g4d-pary.cjs",
+    "pomiar:zagrozenie": "node tools/pomiar-g4-zagrozenie.cjs",
+    "kadry:przeprawa": "node tools/kadry-przeprawy.cjs",
+    "zgodnosc:przeprawa:po-elemencie": "node tools/zgodnosc-przeprawy.cjs --po-elemencie",
+    "pomiar:sufit": "node tools/pomiar-g4-sufit.cjs",
+    "pomiar:los": "node tools/pomiar-g4-los.cjs",
+    "widocznosc:przeprawa": "node tools/widocznosc-przeprawy.cjs",
+    "widocznosc:baza": "node tools/widocznosc-przeprawy.cjs --baza",
+    "pomiar:pary": "node tools/pomiar-g4-pary.cjs",
+    "pomiar:przy-mnie": "node tools/pomiar-przy-mnie.cjs"
+  }
+}

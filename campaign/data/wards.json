@@ -1,0 +1,11 @@
+{
+  "price": 10,
+  "trial": 2,
+  "iron": 1,
+  "wards": {
+    "home": ["first-ford", "second-ford", "late-toll"],
+    "ford": ["first-ford", "second-ford"],
+    "mill": ["first-recover", "sealed-recovery", "salt-return"],
+    "south": ["southern-ford"]
+  }
+}

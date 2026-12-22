@@ -1,0 +1,218 @@
+[
+  {
+    "type": "begin",
+    "houseTrace": true
+  },
+  {
+    "type": "disengage",
+    "actor": "olin",
+    "to": "C4"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E5"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:1",
+    "parcel": "seal"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "E4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:3"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "B4"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:0"
+  },
+  {
+    "type": "pickup",
+    "actor": "olin",
+    "parcel": "ledger"
+  },
+  {
+    "type": "return",
+    "actor": "foe:1",
+    "trace": "trace:house",
+    "to": "B3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C5"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:1"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:1",
+    "to": "B2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "B3"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "A4"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "handoff",
+    "actor": "olin",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "B2"
+  },
+  {
+    "type": "pickup",
+    "actor": "lena",
+    "parcel": "seal"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "B3"
+  },
+  {
+    "type": "deliver",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "A2"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "handoff",
+    "actor": "lena",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "deliver",
+    "actor": "ira"
+  },
+  {
+    "type": "closeReport"
+  }
+]

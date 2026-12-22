@@ -1,0 +1,125 @@
+[
+  {
+    "type": "hire",
+    "id": "ira"
+  },
+  {
+    "type": "accept",
+    "offerId": "first-ford"
+  },
+  {
+    "type": "tick",
+    "hours": 6
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "D3"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C5"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D5"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "E3"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  }
+]

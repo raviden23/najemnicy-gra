@@ -1,0 +1,24 @@
+{
+  "mass": 4,
+  "fuel": 10,
+  "timeMultiplier": 2,
+  "fuelBase": 2,
+  "fuelDivisor": 12,
+  "fuelCap": 24,
+  "fuelPerBatch": 5,
+  "brineCap": 6,
+  "foodCap": 12,
+  "compoundCap": 3,
+  "periods": {
+    "home": 8,
+    "ford": 4,
+    "mill": 4,
+    "south": 4
+  },
+  "policy": [
+    "stock",
+    "fuel",
+    "food",
+    "paste"
+  ]
+}

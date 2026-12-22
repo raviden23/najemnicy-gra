@@ -1,0 +1,223 @@
+[
+  {
+    "id": "D5-A65",
+    "key": "D5",
+    "actual": [
+      [
+        "miran",
+        "seal",
+        6
+      ],
+      [
+        "foe:2",
+        "ledger",
+        6
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "partial",
+      1,
+      2,
+      12,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "D5-ledger",
+    "key": "D5",
+    "actual": [
+      [
+        "miran",
+        "ledger",
+        5
+      ],
+      [
+        "foe:1",
+        "seal",
+        5
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "partial",
+      1,
+      2,
+      12,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "D5-slot",
+    "key": "D5",
+    "actual": [
+      [
+        "foe:1",
+        "seal",
+        4
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "loss",
+      0,
+      2,
+      0,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "Olin-odbior-ledger",
+    "key": "Olin-odbior",
+    "actual": [
+      [
+        "miran",
+        "ledger",
+        5
+      ],
+      [
+        "foe:1",
+        "seal",
+        5
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "partial",
+      1,
+      2,
+      12,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "Olin-odbior-slot",
+    "key": "Olin-odbior",
+    "actual": [
+      [
+        "foe:1",
+        "seal",
+        4
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "loss",
+      0,
+      2,
+      0,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "Olin-odbior-both",
+    "key": "Olin-odbior",
+    "actual": [
+      [
+        "olin",
+        "ledger",
+        4
+      ],
+      [
+        "foe:1",
+        "seal",
+        4
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "partial",
+      1,
+      2,
+      12,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "Olin-pusto-both",
+    "key": "Olin-pusto",
+    "actual": [],
+    "awarded": [],
+    "receipt": [
+      "loss",
+      0,
+      2,
+      0,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "D3-pusto-both",
+    "key": "D3-pusto",
+    "actual": [
+      [
+        "foe:1",
+        "seal",
+        5
+      ],
+      [
+        "lena",
+        "ledger",
+        6
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "partial",
+      1,
+      2,
+      12,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "Olin-odbior-auto",
+    "key": "Olin-odbior",
+    "actual": [],
+    "awarded": [
+      "ledger",
+      "seal"
+    ],
+    "receipt": [
+      "win",
+      2,
+      2,
+      30,
+      0,
+      22
+    ]
+  },
+  {
+    "id": "Olin-pusto-physical",
+    "key": "Olin-pusto",
+    "actual": [
+      [
+        "ira",
+        "ledger",
+        4
+      ],
+      [
+        "ira",
+        "seal",
+        5
+      ]
+    ],
+    "awarded": [],
+    "receipt": [
+      "win",
+      2,
+      2,
+      30,
+      0,
+      22
+    ]
+  }
+]

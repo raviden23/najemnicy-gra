@@ -1,0 +1,833 @@
+{
+  "schema": 1,
+  "seed": 36,
+  "title": "Pierwsza przeprawa",
+  "start": "Zagraj",
+  "hover": {
+    "enemy": {
+      "hex": "F3",
+      "name": "Rudy"
+    },
+    "merc": {
+      "hex": "B5",
+      "name": "Lena"
+    },
+    "family": {
+      "hex": "B4"
+    },
+    "guard": "Osłoń się"
+  },
+  "scenarios": [
+    {
+      "id": "przeprawa",
+      "outcome": "win",
+      "ending": "Wygrałeś, bo wszystkie trzy grupy rodzin dotarły na drugi brzeg.",
+      "actions": [
+        {
+          "step": 1,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Lena",
+          "to": "D5",
+          "comment": "Lena idzie na D5."
+        },
+        {
+          "step": 2,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Płotka",
+          "at": "F5",
+          "comment": "Lena atakuje przeciwnika Płotka na F5."
+        },
+        {
+          "step": 3,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Rudy",
+          "to": "D4",
+          "comment": "Poczekaj na automatyczny ruch przeciwnika Rudy.",
+          "frame": "ruch-wroga"
+        },
+        {
+          "step": 4,
+          "round": 1,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "target": "Lena",
+          "at": "D5",
+          "hp": 0,
+          "armor": 2,
+          "hit": "graze",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Rudy.",
+          "frame": "cios-wroga"
+        },
+        {
+          "step": 5,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "C4",
+          "comment": "Miran idzie na C4."
+        },
+        {
+          "step": 6,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Miran atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 7,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Płotka",
+          "to": "D3",
+          "comment": "Poczekaj na automatyczny ruch przeciwnika Płotka."
+        },
+        {
+          "step": 8,
+          "round": 1,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "target": "Miran",
+          "at": "C4",
+          "hp": 0,
+          "armor": 0,
+          "hit": "miss",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Płotka."
+        },
+        {
+          "step": 9,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Ira",
+          "to": "C3",
+          "comment": "Ira idzie na C3."
+        },
+        {
+          "step": 10,
+          "round": 1,
+          "side": "player",
+          "type": "guard",
+          "actor": "Ira",
+          "comment": "Ira osłania się."
+        },
+        {
+          "step": 11,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Lena atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 12,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "target": "Miran",
+          "at": "C4",
+          "hp": 0,
+          "armor": 0,
+          "hit": "miss",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Rudy."
+        },
+        {
+          "step": 13,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "target": "Płotka",
+          "at": "D3",
+          "comment": "Miran atakuje przeciwnika Płotka na D3."
+        },
+        {
+          "step": 14,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "target": "Ira",
+          "at": "C3",
+          "hp": 0,
+          "armor": 5,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Płotka."
+        },
+        {
+          "step": 15,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Płotka",
+          "at": "D3",
+          "comment": "Ira atakuje przeciwnika Płotka na D3."
+        },
+        {
+          "step": 16,
+          "round": 3,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Lena atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 17,
+          "round": 3,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "target": "Miran",
+          "at": "C4",
+          "hp": 0,
+          "armor": 2,
+          "hit": "graze",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Rudy."
+        },
+        {
+          "step": 18,
+          "round": 3,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Miran atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 19,
+          "round": 3,
+          "side": "player",
+          "type": "move",
+          "actor": "Ira",
+          "to": "D3",
+          "comment": "Ira idzie na D3."
+        },
+        {
+          "step": 20,
+          "round": 3,
+          "side": "player",
+          "type": "guard",
+          "actor": "Ira",
+          "comment": "Ira osłania się."
+        },
+        {
+          "step": 21,
+          "round": 4,
+          "side": "player",
+          "type": "move",
+          "actor": "Lena",
+          "to": "D4",
+          "comment": "Lena idzie na D4."
+        },
+        {
+          "step": 22,
+          "round": 4,
+          "side": "player",
+          "type": "guard",
+          "actor": "Lena",
+          "comment": "Lena osłania się."
+        },
+        {
+          "step": 23,
+          "round": 4,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Łata",
+          "to": "F4",
+          "comment": "Poczekaj na automatyczny ruch przeciwnika Łata."
+        },
+        {
+          "step": 24,
+          "round": 4,
+          "side": "enemy",
+          "type": "guard",
+          "actor": "Łata",
+          "comment": "Poczekaj na automatyczny obronę przeciwnika Łata."
+        },
+        {
+          "step": 25,
+          "round": 4,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 26,
+          "round": 4,
+          "side": "player",
+          "type": "move",
+          "actor": "Ira",
+          "to": "E4",
+          "comment": "Ira idzie na E4."
+        },
+        {
+          "step": 27,
+          "round": 4,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Łata",
+          "at": "F4",
+          "comment": "Ira atakuje przeciwnika Łata na F4."
+        },
+        {
+          "step": 28,
+          "round": 5,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Łata",
+          "at": "F4",
+          "comment": "Lena atakuje przeciwnika Łata na F4."
+        },
+        {
+          "step": 29,
+          "round": 5,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "target": "Ira",
+          "at": "E4",
+          "hp": 0,
+          "armor": 0,
+          "hit": "miss",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Łata."
+        },
+        {
+          "step": 30,
+          "round": 5,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "E3",
+          "comment": "Miran idzie na E3."
+        },
+        {
+          "step": 31,
+          "round": 5,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 32,
+          "round": 5,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Łata",
+          "at": "F4",
+          "comment": "Ira atakuje przeciwnika Łata na F4."
+        },
+        {
+          "step": 33,
+          "round": 6,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Łata",
+          "at": "F4",
+          "comment": "Lena atakuje przeciwnika Łata na F4."
+        },
+        {
+          "step": 34,
+          "round": 6,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "target": "Ira",
+          "at": "E4",
+          "hp": 5,
+          "armor": 0,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Łata."
+        },
+        {
+          "step": 35,
+          "round": 6,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "F3",
+          "comment": "Miran idzie na F3."
+        },
+        {
+          "step": 36,
+          "round": 6,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "target": "Łata",
+          "at": "F4",
+          "comment": "Miran atakuje przeciwnika Łata na F4."
+        }
+      ]
+    },
+    {
+      "id": "porazka",
+      "outcome": "loss",
+      "ending": "Przegrałeś, bo do końca ósmej rundy żadna grupa rodzin nie dotarła na drugi brzeg.",
+      "actions": [
+        {
+          "step": 1,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Lena",
+          "to": "D5",
+          "comment": "Lena idzie na D5."
+        },
+        {
+          "step": 2,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Płotka",
+          "at": "F5",
+          "comment": "Lena atakuje przeciwnika Płotka na F5."
+        },
+        {
+          "step": 3,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Rudy",
+          "to": "D4",
+          "comment": "Poczekaj na automatyczny ruch przeciwnika Rudy."
+        },
+        {
+          "step": 4,
+          "round": 1,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "target": "Lena",
+          "at": "D5",
+          "hp": 0,
+          "armor": 2,
+          "hit": "graze",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Rudy."
+        },
+        {
+          "step": 5,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "B4",
+          "comment": "Miran idzie na B4."
+        },
+        {
+          "step": 6,
+          "round": 1,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 7,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Płotka",
+          "to": "D3",
+          "comment": "Poczekaj na automatyczny ruch przeciwnika Płotka."
+        },
+        {
+          "step": 8,
+          "round": 1,
+          "side": "enemy",
+          "type": "guard",
+          "actor": "Płotka",
+          "comment": "Poczekaj na automatyczny obronę przeciwnika Płotka."
+        },
+        {
+          "step": 9,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Ira",
+          "to": "C3",
+          "comment": "Ira idzie na C3."
+        },
+        {
+          "step": 10,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Płotka",
+          "at": "D3",
+          "comment": "Ira atakuje przeciwnika Płotka na D3."
+        },
+        {
+          "step": 11,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Lena atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 12,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "target": "Lena",
+          "at": "D5",
+          "hp": 0,
+          "armor": 5,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Rudy."
+        },
+        {
+          "step": 13,
+          "round": 2,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 14,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "target": "Ira",
+          "at": "C3",
+          "hp": 0,
+          "armor": 0,
+          "hit": "miss",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Płotka."
+        },
+        {
+          "step": 15,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Płotka",
+          "at": "D3",
+          "comment": "Ira atakuje przeciwnika Płotka na D3."
+        },
+        {
+          "step": 16,
+          "round": 3,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Lena atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 17,
+          "round": 3,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "target": "Lena",
+          "at": "D5",
+          "hp": 4,
+          "armor": 1,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Rudy."
+        },
+        {
+          "step": 18,
+          "round": 3,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 19,
+          "round": 3,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "target": "Ira",
+          "at": "C3",
+          "hp": 0,
+          "armor": 5,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Płotka."
+        },
+        {
+          "step": 20,
+          "round": 3,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Płotka",
+          "at": "D3",
+          "comment": "Ira atakuje przeciwnika Płotka na D3."
+        },
+        {
+          "step": 21,
+          "round": 4,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Lena atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 22,
+          "round": 4,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "target": "Lena",
+          "at": "D5",
+          "hp": 0,
+          "armor": 0,
+          "hit": "miss",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Rudy."
+        },
+        {
+          "step": 23,
+          "round": 4,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 24,
+          "round": 4,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Łata",
+          "to": "F4",
+          "comment": "Poczekaj na automatyczny ruch przeciwnika Łata."
+        },
+        {
+          "step": 25,
+          "round": 4,
+          "side": "enemy",
+          "type": "guard",
+          "actor": "Łata",
+          "comment": "Poczekaj na automatyczny obronę przeciwnika Łata."
+        },
+        {
+          "step": 26,
+          "round": 4,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Płotka",
+          "at": "D3",
+          "comment": "Ira atakuje przeciwnika Płotka na D3."
+        },
+        {
+          "step": 27,
+          "round": 4,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "target": "Ira",
+          "at": "C3",
+          "hp": 0,
+          "armor": 0,
+          "hit": "miss",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Płotka."
+        },
+        {
+          "step": 28,
+          "round": 5,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Rudy",
+          "at": "D4",
+          "comment": "Lena atakuje przeciwnika Rudy na D4."
+        },
+        {
+          "step": 29,
+          "round": 5,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Łata",
+          "to": "D4",
+          "comment": "Poczekaj na automatyczny ruch przeciwnika Łata."
+        },
+        {
+          "step": 30,
+          "round": 5,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "target": "Lena",
+          "at": "D5",
+          "hp": 5,
+          "armor": 0,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Łata."
+        },
+        {
+          "step": 31,
+          "round": 5,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 32,
+          "round": 5,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "target": "Ira",
+          "at": "C3",
+          "hp": 5,
+          "armor": 0,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Płotka."
+        },
+        {
+          "step": 33,
+          "round": 5,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Płotka",
+          "at": "D3",
+          "comment": "Ira atakuje przeciwnika Płotka na D3."
+        },
+        {
+          "step": 34,
+          "round": 6,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "target": "Łata",
+          "at": "D4",
+          "comment": "Lena atakuje przeciwnika Łata na D4."
+        },
+        {
+          "step": 35,
+          "round": 6,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "target": "Lena",
+          "at": "D5",
+          "hp": 1,
+          "armor": 0,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Łata."
+        },
+        {
+          "step": 36,
+          "round": 6,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "C4",
+          "comment": "Miran idzie na C4."
+        },
+        {
+          "step": 37,
+          "round": 6,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 38,
+          "round": 6,
+          "side": "player",
+          "type": "move",
+          "actor": "Ira",
+          "to": "D3",
+          "comment": "Ira idzie na D3."
+        },
+        {
+          "step": 39,
+          "round": 6,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "target": "Łata",
+          "at": "D4",
+          "comment": "Ira atakuje przeciwnika Łata na D4."
+        },
+        {
+          "step": 40,
+          "round": 7,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 41,
+          "round": 7,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "target": "Ira",
+          "at": "D3",
+          "hp": 5,
+          "armor": 0,
+          "hit": "full",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Łata."
+        },
+        {
+          "step": 42,
+          "round": 8,
+          "side": "player",
+          "type": "guard",
+          "actor": "Miran",
+          "comment": "Miran osłania się."
+        },
+        {
+          "step": 43,
+          "round": 8,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "target": "Miran",
+          "at": "C4",
+          "hp": 0,
+          "armor": 0,
+          "hit": "miss",
+          "comment": "Poczekaj na automatyczny cios przeciwnika Łata."
+        }
+      ]
+    }
+  ]
+}

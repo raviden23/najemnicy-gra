@@ -1,0 +1,85 @@
+{
+  "offerId": "first-ford",
+  "battleSeed": 4280381696,
+  "missionId": "ford",
+  "terrainId": "crossing",
+  "enemyId": "raiders",
+  "units": [
+    {
+      "id": "ira",
+      "look": {
+        "face": 0,
+        "hair": 5,
+        "skin": 2,
+        "tint": 0
+      },
+      "name": "Ira",
+      "hp": 10,
+      "injury": null,
+      "stats": {
+        "skill": 6,
+        "alert": 7,
+        "endurance": 5,
+        "resolve": 3
+      },
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail",
+        "durability": 5
+      },
+      "skills": [],
+      "startSlot": 0
+    },
+    {
+      "id": "lena",
+      "look": {
+        "face": 3,
+        "hair": 6,
+        "skin": 1,
+        "tint": 3
+      },
+      "name": "Lena",
+      "hp": 10,
+      "injury": null,
+      "stats": {
+        "skill": 7,
+        "alert": 6,
+        "endurance": 6,
+        "resolve": 7
+      },
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "plate",
+        "durability": 8
+      },
+      "skills": [],
+      "startSlot": 2
+    },
+    {
+      "id": "miran",
+      "look": {
+        "face": 4,
+        "hair": 3,
+        "skin": 3,
+        "tint": 4
+      },
+      "name": "Miran",
+      "hp": 10,
+      "injury": null,
+      "stats": {
+        "skill": 6,
+        "alert": 4,
+        "endurance": 7,
+        "resolve": 5
+      },
+      "equipment": {
+        "weaponId": "hammer",
+        "armorId": "mail",
+        "durability": 5
+      },
+      "skills": [],
+      "startSlot": 3
+    }
+  ],
+  "battleId": "bt-1-4445ce09de4b3ffa"
+}

@@ -1,0 +1,1924 @@
+{
+  "schema": 1,
+  "branch": "g4-samodzielny-marsz",
+  "revision": "3cbb97fbd5e5f9e5f7cd131e434e0eb744d55451",
+  "manifestSHA256": "eccbb989339dab77d1ee97512f6ddccb68ce8318899cdecf75eaf406e48ebf66",
+  "assemblerSHA256": "c74cb600a77314af68ae22f7c5f1f8342b627a441be0aa96788a5a126f16b531",
+  "measurementSHA256": {
+    "tools/pomiar-g4.cjs": "87f8f99aeb284fdfe069e4648daaef69b6fb4cd12629a391c936cb11bb3ce7d4",
+    "tools/pomiar-g4-decyzje.cjs": "edee8b5018b89dd3ba0b188dda84dc296a6c922cd90969bc4a13abdc600c9de0",
+    "tools/pomiar-g4-marsz.cjs": "35b7a86fa2d370363348686564c519f2baa1a728c2e2d5ea3f49748afa482056",
+    "tools/pomiar-g4-wybor.cjs": "e328950e00e45cac68dd7f911b6a4b48d0a73bbdb3d140c69e46e54017a0a93a",
+    "tools/przeprawa-runtime.cjs": "dfca33f85ef88dbca10fb8c3fa4461ce019ee44412f144262b7d51723568c2ab",
+    "tools/pomiar-g4-ziarna.json": "a71bd36e9bd16bc14b2fc89b4ffac725007b2f4f4bbfacec68cf749255ea27af",
+    "badania/g4/odtworz/B4N/naive.cjs": "32a86b0146d07ee29d2fe9383b3fbb56d0866c45a24c4854c3204dcd122b12df",
+    "badania/g4/odtworz/B4N/policy.cjs": "a81953d3a16ff44264456c9adfd2b178e44e982c73592e2ab1820b5ae6f5e978"
+  },
+  "resultsSHA256": "f7c97a01cb906ae288ce7ceac577868163a739c6e41ee603516a77a969edcacf",
+  "rows": [
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 2
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 11
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 4
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 4
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 16,
+        "forced": 2
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 6,
+        "forced": 15
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 16,
+        "forced": 1
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 1930174656,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 16,
+        "forced": 1
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 14
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 6,
+        "forced": 18
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3085202694,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 4
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 12
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 1
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2433035293,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 10
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 4
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 4
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 14
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2075733936,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 2,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 6,
+        "forced": 13
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 8
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 3,
+      "familyMoves": 1,
+      "choices": {
+        "chosen": 8,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 18,
+        "forced": 1
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 14
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 105240941,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 8
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 10
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 4,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 8
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 4,
+      "familyMoves": 1,
+      "choices": {
+        "chosen": 7,
+        "forced": 10
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 8
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 14
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 7
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 3762560887,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 3,
+      "familyMoves": 1,
+      "choices": {
+        "chosen": 10,
+        "forced": 7
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 8
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 11
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 8
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 3,
+      "familyMoves": 1,
+      "choices": {
+        "chosen": 7,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 8
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 15
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2125832101,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 5
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 9
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 11
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 6
+      }
+    },
+    {
+      "set": "testowe",
+      "seed": 2085723320,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 6
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 2,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 17,
+        "forced": 1
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 12
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 2,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 17,
+        "forced": 1
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 2,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 17
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 6
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2704305628,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 6
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 2,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 6,
+        "forced": 11
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 3
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 15,
+        "forced": 3
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 6,
+        "forced": 16
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 16,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3175483143,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 3,
+      "familyMoves": 2,
+      "choices": {
+        "chosen": 16,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 2,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 11
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 7
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 10,
+        "forced": 7
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 15
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2769646919,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 4,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 12
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 8
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 10,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 8
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 13,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 16
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2053419339,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 5,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 12,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 9
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 3,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 7
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 8,
+      "empty": 3,
+      "familyMoves": 1,
+      "choices": {
+        "chosen": 6,
+        "forced": 8
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 6,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 11,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 8,
+        "forced": 10
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 2139873346,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 3,
+      "empty": 2,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 5
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K1",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K1",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 1,
+      "leastHP": 0,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 9,
+        "forced": 13
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K1",
+      "plan": "P",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K1",
+      "plan": "P4",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 1,
+      "familyMoves": 1,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K3",
+      "plan": "K-T",
+      "groups": 3,
+      "win": true,
+      "outcome": "win",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 14,
+        "forced": 4
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K3",
+      "plan": "N-S",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 2,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 7,
+        "forced": 17
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K3",
+      "plan": "P",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 16,
+        "forced": 3
+      }
+    },
+    {
+      "set": "holdout",
+      "seed": 3852116362,
+      "crew": "K3",
+      "plan": "P4",
+      "groups": 0,
+      "win": false,
+      "outcome": "loss",
+      "fallen": 0,
+      "leastHP": 1,
+      "empty": 0,
+      "familyMoves": 0,
+      "choices": {
+        "chosen": 16,
+        "forced": 3
+      }
+    }
+  ]
+}

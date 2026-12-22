@@ -1,0 +1,53 @@
+{
+  "emptyMass": 4,
+  "cols": 5,
+  "rows": 3,
+  "heart": [
+    2,
+    1
+  ],
+  "steam": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "imbalanceLimit": 2,
+  "imbalanceCost": 1,
+  "fees": {
+    "charter": {
+      "gold": 0,
+      "hours": 0
+    },
+    "build": {
+      "gold": 8,
+      "hours": 2
+    },
+    "shift": {
+      "gold": 0,
+      "hours": 1
+    },
+    "remove": {
+      "gold": 0,
+      "hours": 1
+    }
+  },
+  "types": {
+    "still": {
+      "mass": 2,
+      "len": 2
+    },
+    "forge": {
+      "mass": 3,
+      "len": 3
+    },
+    "yard": {
+      "mass": 1,
+      "len": 2
+    }
+  }
+}

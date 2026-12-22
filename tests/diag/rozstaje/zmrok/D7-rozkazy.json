@@ -1,0 +1,172 @@
+[
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "D5"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C4"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "F5"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "miran"
+  },
+  {
+    "type": "disengage",
+    "actor": "lena",
+    "to": "E5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "E3"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D4"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  }
+]

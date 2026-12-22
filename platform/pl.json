@@ -1,0 +1,63 @@
+{
+ "modules": {
+  "still": "Warzelnia",
+  "forge": "Warsztat",
+  "yard": "Plac szkolenia"
+ },
+ "description": {
+  "still": "Podczas postoju zbiera solankę na paliwo, racje lub zaprawę.",
+  "forge": "Z odzyskanego żelaza i solanki tworzy łuskę solną.",
+  "yard": "Pozwala ćwiczyć osobie z rezerwy, gdy oddział jest w polu."
+ },
+ "balance": "Ładunek po bokach",
+ "balanceInfo": "Przewaga dwóch lub więcej pól po jednej stronie zwiększa ciężar w marszu o 1.",
+ "mass": "Ciężar",
+ "surcharge": "przechył +1",
+ "square": "pole",
+ "cells": "pola",
+ "active": "pod parą",
+ "cold": "bez pary",
+ "free": "Pierwsza budowa bez opłat.",
+ "choose": "Wybierz budynek i początek rzutu.",
+ "activeHelp": "Tylko budynek na przyłączu B1 lub D3 może pracować.",
+ "pick": "Wskaż pierwsze pole.",
+ "rotate": "Obróć",
+ "remove": "Rozbierz",
+ "commit": {
+  "build": "Postaw",
+  "shift": "Przesuń",
+  "remove": "Potwierdź rozbiórkę"
+ },
+ "drive": "Napęd",
+ "empty": "Wolne pole",
+ "socket": "Przyłącze pary",
+ "fee": "Koszt",
+ "rations": "racji",
+ "wages": "żołd",
+ "refuel": "paliwa",
+ "gold": "mon.",
+ "hour": "h",
+ "powerDown": "Uwaga: bez pary budynek nie będzie pracował.",
+ "off": "Odłączysz",
+ "noRefund": "Materiały przepadną.",
+ "rot": {
+  "0": "w prawo",
+  "1": "w dół"
+ },
+ "close": "Anuluj",
+ "route": "Próbny kurs",
+ "reasons": {
+  "NOT_HOME": "Zmiany wymagają spotkania z osadą.",
+  "INSUFFICIENT_FUNDS": "Brakuje monet na budowę lub żołd.",
+  "INSUFFICIENT_RATIONS": "Zabraknie prowiantu na ten czas.",
+  "DECK_BUSY": "Trwa szkolenie. Najpierw zakończ lub odwołaj lekcję.",
+  "DECK_EDGE": "Budynek wystaje poza pokład. Obróć go lub zmień pole.",
+  "DECK_HEART": "Tu pracuje napęd. Zostaw C2 wolne.",
+  "DECK_OVERLAP": "Inny budynek zajmuje to miejsce.",
+  "DECK_UNCHANGED": "To obecne położenie budynku.",
+  "DECK_LAYOUT": "Wybierz inne miejsce."
+ },
+ "trip": "Kurs do:",
+ "fuel": "paliwa",
+ "service": "Wybierz cel, by porównać zużycie przed i po tej zmianie."
+}

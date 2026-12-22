@@ -1,0 +1,37 @@
+{
+  "ferrymen": {
+    "name": "Przewoźnicy — pochodzenie",
+    "note": "Prowadzą wozy i ludzi przez brody.",
+    "role": "Zobacz wyposażenie i cechy tej osoby."
+  },
+  "smiths": {
+    "name": "Czeladnicy — pochodzenie",
+    "note": "Znają ciężar narzędzi i pracę w parze.",
+    "role": "Zobacz wyposażenie i cechy tej osoby."
+  },
+  "runners": {
+    "name": "Gońcy — pochodzenie",
+    "note": "Niosą wiadomości i wracają, zanim dogoni ich pościg.",
+    "role": "Zobacz wyposażenie i cechy tej osoby."
+  },
+  "dykers": {
+    "name": "Groblerzy — pochodzenie",
+    "note": "Współpracują w wodzie i błocie.",
+    "role": "Zobacz wyposażenie i cechy tej osoby."
+  },
+  "keepers": {
+    "name": "Dzierżawcy myta — pochodzenie",
+    "note": "Czytają ślady i dostrzegają obejścia.",
+    "role": "Zobacz wyposażenie i cechy tej osoby."
+  },
+  "drovers": {
+    "name": "Pasterze — pochodzenie",
+    "note": "Trzymają stada w ryzach i dochowują tempa.",
+    "role": "Zobacz wyposażenie i cechy tej osoby."
+  },
+  "wrecks": {
+    "name": "Rozbitkowie — pochodzenie",
+    "note": "Potrafią dokończyć marsz przy słabym wyposażeniu.",
+    "role": "Zobacz wyposażenie i cechy tej osoby."
+  }
+}

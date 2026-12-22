@@ -1,0 +1,9 @@
+{
+  "meal": "Posiłek o {at}: {wallet}/{meal} w sakwie. ",
+  "take": "Odbierz racje z magazynu przed posiłkiem.",
+  "before": "Odbierz racje o {ready}, zdążysz przed posiłkiem.",
+  "late": "Partia o {at} będzie po potrąceniu. Brak: {missing}.",
+  "part": "Po odbiorze dostępnych racji zabraknie {missing}.",
+  "empty": "Brak: {missing}. Magazyn nie zdąży.",
+  "paid": "Racje w sakwie wystarczą do godz. {at}."
+}

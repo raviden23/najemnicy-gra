@@ -1,0 +1,11 @@
+{
+  "name": "najemnicy-g4-solo",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:g4": "node testy/uruchom.cjs test",
+    "test:ui": "python3 ../../badania/g4/odtworz.py --only ui"
+  }
+}

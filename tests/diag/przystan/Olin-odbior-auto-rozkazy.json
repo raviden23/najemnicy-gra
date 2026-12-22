@@ -1,0 +1,132 @@
+[
+  {
+    "type": "begin"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E5"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:1",
+    "parcel": "seal"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:0",
+    "to": "C4"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:0",
+    "parcel": "ledger"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C5"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:1"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:0",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:0"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:2",
+    "to": "D3"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:2"
+  },
+  {
+    "type": "closeReport"
+  }
+]

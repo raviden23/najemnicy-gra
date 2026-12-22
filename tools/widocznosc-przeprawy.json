@@ -1,0 +1,3486 @@
+{
+  "schema": 1,
+  "width": 1600,
+  "height": 900,
+  "seed": 36,
+  "plikiTekstu": [
+    "warianty/g4/nadpisania/battle/pl.json",
+    "warianty/g4/nadpisania/app/pl.json"
+  ],
+  "rozpoznanie": {
+    "dziala": [
+      "safetyOne",
+      "safety"
+    ],
+    "reset": [],
+    "niska": [
+      "noSafety"
+    ],
+    "zero": [],
+    "regula": [
+      "safetyRule"
+    ]
+  },
+  "elementy": {
+    "cel": {
+      "selector": "[data-g4-goal]",
+      "source": "warianty/g4/nadpisania/battle/view.cjs:714"
+    },
+    "licznik": {
+      "selector": "[data-g4-progress]",
+      "source": "warianty/g4/nadpisania/battle/view.cjs:716"
+    },
+    "teraz": {
+      "selector": "[data-g4-now]",
+      "source": "warianty/g4/nadpisania/battle/view.cjs:110"
+    },
+    "nastepnie": {
+      "selector": "[data-g4-order] .bt-g4-turnline > span",
+      "source": "warianty/g4/nadpisania/battle/view.cjs:110"
+    },
+    "koniec": {
+      "selector": "[data-g4-end-cause]",
+      "source": "warianty/g4/nadpisania/campaign/view.cjs:502"
+    },
+    "ochrona": {
+      "selector": ".bt-safety",
+      "source": "warianty/g4/nadpisania/battle/view.cjs:592"
+    }
+  },
+  "zakazane": [
+    {
+      "rdzen": "zalicz",
+      "cytat": "Rodziny poza brzegiem nie zaliczą się",
+      "linia": 28
+    },
+    {
+      "rdzen": "naciska",
+      "cytat": "Naciska Ira",
+      "linia": 28
+    },
+    {
+      "rdzen": "hart",
+      "cytat": "hart 2/2",
+      "linia": 28
+    },
+    {
+      "rdzen": "nośność",
+      "cytat": "porównaj ciężar, nośność śladu",
+      "linia": 28
+    },
+    {
+      "rdzen": "łach",
+      "cytat": "łuk z łachy",
+      "linia": 69
+    },
+    {
+      "rdzen": "brodow",
+      "cytat": "włócznia brodowa",
+      "linia": 69
+    },
+    {
+      "rdzen": "ujęci",
+      "cytat": "ujęcie pomaga",
+      "linia": 69
+    },
+    {
+      "rdzen": "hart",
+      "cytat": "trzyma hart po upadku sojusznika",
+      "linia": 69
+    }
+  ],
+  "pochodzenieZakazanych": "zarzad/profil-gustu.md",
+  "dataCytatow": "2026-12-16",
+  "klucze": {
+    "ford": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:2",
+        "scope": ""
+      }
+    ],
+    "endWithFamilies": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:3",
+        "scope": ""
+      }
+    ],
+    "fordGoal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:4",
+        "scope": ""
+      }
+    ],
+    "people": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:5",
+        "scope": ""
+      }
+    ],
+    "goal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:6",
+        "scope": ""
+      }
+    ],
+    "round": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:7",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:368",
+        "scope": "g4Battle"
+      }
+    ],
+    "of": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:8",
+        "scope": ""
+      }
+    ],
+    "player": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:9",
+        "scope": ""
+      }
+    ],
+    "enemy": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:10",
+        "scope": ""
+      }
+    ],
+    "mySide": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:11",
+        "scope": ""
+      }
+    ],
+    "theirSide": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:12",
+        "scope": ""
+      }
+    ],
+    "withdraw": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:13",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:496",
+        "scope": "g4Screen"
+      }
+    ],
+    "leave": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:14",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:484",
+        "scope": "g4Screen"
+      }
+    ],
+    "returnSafe": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:15",
+        "scope": ""
+      }
+    ],
+    "abandon": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:16",
+        "scope": ""
+      }
+    ],
+    "orders": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:17",
+        "scope": ""
+      }
+    ],
+    "equipment": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:18",
+        "scope": ""
+      }
+    ],
+    "hp": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:19",
+        "scope": ""
+      }
+    ],
+    "armor": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:20",
+        "scope": ""
+      }
+    ],
+    "weight": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:21",
+        "scope": ""
+      }
+    ],
+    "range": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:22",
+        "scope": ""
+      }
+    ],
+    "steps": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:23",
+        "scope": ""
+      }
+    ],
+    "step": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:24",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:170",
+        "scope": ""
+      }
+    ],
+    "rangeFormat": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:25",
+        "scope": ""
+      }
+    ],
+    "guard": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:26",
+        "scope": ""
+      }
+    ],
+    "guardHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:27",
+        "scope": ""
+      }
+    ],
+    "guarded": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:28",
+        "scope": ""
+      }
+    ],
+    "ready": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:29",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:380",
+        "scope": "g4Battle"
+      }
+    ],
+    "spent": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:30",
+        "scope": ""
+      }
+    ],
+    "wounded": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:31",
+        "scope": ""
+      }
+    ],
+    "down": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:32",
+        "scope": ""
+      }
+    ],
+    "saved": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:33",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:72",
+        "scope": ""
+      }
+    ],
+    "tied": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:34",
+        "scope": ""
+      }
+    ],
+    "tiedHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:35",
+        "scope": ""
+      }
+    ],
+    "moved": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:36",
+        "scope": ""
+      }
+    ],
+    "strike": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:37",
+        "scope": ""
+      }
+    ],
+    "hit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:38",
+        "scope": ""
+      }
+    ],
+    "graze": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:39",
+        "scope": ""
+      }
+    ],
+    "miss": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:40",
+        "scope": ""
+      }
+    ],
+    "none": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:41",
+        "scope": ""
+      }
+    ],
+    "lossHp": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:42",
+        "scope": ""
+      }
+    ],
+    "lossArmor": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:43",
+        "scope": ""
+      }
+    ],
+    "impactGuard": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:44",
+        "scope": ""
+      }
+    ],
+    "drop": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:45",
+        "scope": ""
+      }
+    ],
+    "riskWound": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:46",
+        "scope": ""
+      }
+    ],
+    "safety": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:47",
+        "scope": ""
+      }
+    ],
+    "safetyOne": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:48",
+        "scope": ""
+      }
+    ],
+    "safetyRule": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:49",
+        "scope": ""
+      }
+    ],
+    "noSafety": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:50",
+        "scope": ""
+      }
+    ],
+    "target": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:51",
+        "scope": ""
+      }
+    ],
+    "close": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:52",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:78",
+        "scope": ""
+      }
+    ],
+    "rescue": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:53",
+        "scope": ""
+      }
+    ],
+    "rescuedHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:54",
+        "scope": ""
+      }
+    ],
+    "board": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:55",
+        "scope": ""
+      }
+    ],
+    "foePlan": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:56",
+        "scope": ""
+      }
+    ],
+    "sideHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:57",
+        "scope": ""
+      }
+    ],
+    "turnHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:58",
+        "scope": ""
+      }
+    ],
+    "rescueTarget": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:59",
+        "scope": ""
+      }
+    ],
+    "rescueOrder": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:60",
+        "scope": ""
+      }
+    ],
+    "selectTarget": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:61",
+        "scope": ""
+      }
+    ],
+    "afterMove": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:62",
+        "scope": ""
+      }
+    ],
+    "walk": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:63",
+        "scope": ""
+      }
+    ],
+    "walkTie": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:64",
+        "scope": ""
+      }
+    ],
+    "release": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:65",
+        "scope": ""
+      }
+    ],
+    "outside": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:66",
+        "scope": ""
+      }
+    ],
+    "nearby": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:67",
+        "scope": ""
+      }
+    ],
+    "enemyAction": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:68",
+        "scope": ""
+      }
+    ],
+    "aim": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:69",
+        "scope": ""
+      }
+    ],
+    "choose": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:70",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:83",
+        "scope": ""
+      }
+    ],
+    "occupied": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:71",
+        "scope": ""
+      }
+    ],
+    "mud": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:72",
+        "scope": ""
+      }
+    ],
+    "river": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:73",
+        "scope": ""
+      }
+    ],
+    "free": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:74",
+        "scope": ""
+      }
+    ],
+    "objective": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:75",
+        "scope": ""
+      }
+    ],
+    "checkpoint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:76",
+        "scope": ""
+      }
+    ],
+    "defend": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:77",
+        "scope": ""
+      }
+    ],
+    "defendNow": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:78",
+        "scope": ""
+      }
+    ],
+    "last": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:79",
+        "scope": ""
+      }
+    ],
+    "eventMove": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:80",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:387",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventGuard": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:81",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:396",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventHit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:82",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:389",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventRescue": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:83",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:398",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventPassed": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:84",
+        "scope": ""
+      }
+    ],
+    "eventBlocked": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:85",
+        "scope": ""
+      }
+    ],
+    "actionHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:86",
+        "scope": ""
+      }
+    ],
+    "unitTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:87",
+        "scope": ""
+      }
+    ],
+    "status": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:88",
+        "scope": ""
+      }
+    ],
+    "planFoot": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:89",
+        "scope": ""
+      }
+    ],
+    "stop": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:90",
+        "scope": ""
+      }
+    ],
+    "allyHelp": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:91",
+        "scope": ""
+      }
+    ],
+    "done": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:92",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:73",
+        "scope": ""
+      }
+    ],
+    "recover": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:93",
+        "scope": ""
+      }
+    ],
+    "millPurpose": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:94",
+        "scope": ""
+      }
+    ],
+    "millLedgerPurpose": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:95",
+        "scope": ""
+      }
+    ],
+    "millSealPurpose": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:96",
+        "scope": ""
+      }
+    ],
+    "millHomeGate": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:97",
+        "scope": ""
+      }
+    ],
+    "recoverGoal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:98",
+        "scope": ""
+      }
+    ],
+    "recoverHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:99",
+        "scope": ""
+      }
+    ],
+    "parcels": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:100",
+        "scope": ""
+      }
+    ],
+    "ledger": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:101",
+        "scope": ""
+      }
+    ],
+    "seal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:102",
+        "scope": ""
+      }
+    ],
+    "supply": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:103",
+        "scope": ""
+      }
+    ],
+    "carrying": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:104",
+        "scope": ""
+      }
+    ],
+    "supplyAt": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:105",
+        "scope": ""
+      }
+    ],
+    "secured": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:106",
+        "scope": ""
+      }
+    ],
+    "stolen": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:107",
+        "scope": ""
+      }
+    ],
+    "gateOur": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:108",
+        "scope": ""
+      }
+    ],
+    "gateFoe": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:109",
+        "scope": ""
+      }
+    ],
+    "cargoPickup": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:110",
+        "scope": ""
+      }
+    ],
+    "cargoRelay": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:111",
+        "scope": ""
+      }
+    ],
+    "cargoRelayTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:112",
+        "scope": ""
+      }
+    ],
+    "cargoSimpleTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:113",
+        "scope": ""
+      }
+    ],
+    "cargoPass": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:114",
+        "scope": ""
+      }
+    ],
+    "cargoDeliver": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:115",
+        "scope": ""
+      }
+    ],
+    "cargoDirection": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:116",
+        "scope": ""
+      }
+    ],
+    "track": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:117",
+        "scope": ""
+      }
+    ],
+    "trackTo": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:118",
+        "scope": ""
+      }
+    ],
+    "wagonThread": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:119",
+        "scope": ""
+      }
+    ],
+    "trailMeta": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:120",
+        "scope": ""
+      }
+    ],
+    "trackUsable": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:121",
+        "scope": ""
+      }
+    ],
+    "trackBlocked": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:122",
+        "scope": ""
+      }
+    ],
+    "trackHeavy": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:123",
+        "scope": ""
+      }
+    ],
+    "trackSpent": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:124",
+        "scope": ""
+      }
+    ],
+    "trackFar": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:125",
+        "scope": ""
+      }
+    ],
+    "trackMoved": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:126",
+        "scope": ""
+      }
+    ],
+    "trackOwner": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:127",
+        "scope": ""
+      }
+    ],
+    "trackStand": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:128",
+        "scope": ""
+      }
+    ],
+    "trackReady": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:129",
+        "scope": ""
+      }
+    ],
+    "chooseStep": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:130",
+        "scope": ""
+      }
+    ],
+    "chooseEnd": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:131",
+        "scope": ""
+      }
+    ],
+    "trackInstruction": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:132",
+        "scope": ""
+      }
+    ],
+    "vein": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:133",
+        "scope": ""
+      }
+    ],
+    "soft": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:134",
+        "scope": ""
+      }
+    ],
+    "moveVein": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:135",
+        "scope": ""
+      }
+    ],
+    "never": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:136",
+        "scope": ""
+      }
+    ],
+    "protect": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:137",
+        "scope": ""
+      }
+    ],
+    "enemyTrace": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:138",
+        "scope": ""
+      }
+    ],
+    "eventPickup": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:139",
+        "scope": ""
+      }
+    ],
+    "eventRelay": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:140",
+        "scope": ""
+      }
+    ],
+    "eventPass": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:141",
+        "scope": ""
+      }
+    ],
+    "eventDelivery": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:142",
+        "scope": ""
+      }
+    ],
+    "eventReturn": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:143",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:388",
+        "scope": "g4Battle"
+      }
+    ],
+    "traceShort": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:144",
+        "scope": ""
+      }
+    ],
+    "traceCost": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:145",
+        "scope": ""
+      }
+    ],
+    "traceNormal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:146",
+        "scope": ""
+      }
+    ],
+    "traceNames": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:147",
+        "scope": ""
+      }
+    ],
+    "pursuit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:148",
+        "scope": ""
+      }
+    ],
+    "recoverSide": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:149",
+        "scope": ""
+      }
+    ],
+    "self": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:150",
+        "scope": ""
+      }
+    ],
+    "noExit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:151",
+        "scope": ""
+      }
+    ],
+    "here": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:152",
+        "scope": ""
+      }
+    ],
+    "who": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:153",
+        "scope": ""
+      }
+    ],
+    "readyCargo": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:154",
+        "scope": ""
+      }
+    ],
+    "normalMove": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:155",
+        "scope": ""
+      }
+    ],
+    "take": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:156",
+        "scope": ""
+      }
+    ],
+    "markers": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:157",
+        "scope": ""
+      }
+    ],
+    "backName": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:158",
+        "scope": ""
+      }
+    ],
+    "blockedEnd": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:159",
+        "scope": ""
+      }
+    ],
+    "hostile": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:160",
+        "scope": ""
+      }
+    ],
+    "myGroup": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:161",
+        "scope": ""
+      }
+    ],
+    "canUse": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:162",
+        "scope": ""
+      }
+    ],
+    "safeEntry": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:163",
+        "scope": ""
+      }
+    ],
+    "footprint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:164",
+        "scope": ""
+      }
+    ],
+    "lightGate": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:165",
+        "scope": ""
+      }
+    ],
+    "claim": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:166",
+        "scope": ""
+      }
+    ],
+    "post": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:167",
+        "scope": ""
+      }
+    ],
+    "late-toll": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:168",
+        "scope": ""
+      }
+    ],
+    "road-toll": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:169",
+        "scope": ""
+      }
+    ],
+    "fromHere": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:170",
+        "scope": ""
+      }
+    ],
+    "outOfReach": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:171",
+        "scope": ""
+      }
+    ],
+    "afterBreak": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:172",
+        "scope": ""
+      }
+    ],
+    "toll": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:173",
+        "scope": ""
+      }
+    ],
+    "tollGoal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:174",
+        "scope": ""
+      }
+    ],
+    "relief": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:175",
+        "scope": ""
+      }
+    ],
+    "reliefGoal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:176",
+        "scope": ""
+      }
+    ],
+    "securedCount": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:177",
+        "scope": ""
+      }
+    ],
+    "reliefCount": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:178",
+        "scope": ""
+      }
+    ],
+    "atPost": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:179",
+        "scope": ""
+      }
+    ],
+    "paidNow": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:180",
+        "scope": ""
+      }
+    ],
+    "noPosts": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:181",
+        "scope": ""
+      }
+    ],
+    "joined": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:182",
+        "scope": ""
+      }
+    ],
+    "beastsTurn": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:183",
+        "scope": ""
+      }
+    ],
+    "beastWarning": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:184",
+        "scope": ""
+      }
+    ],
+    "intercept": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:185",
+        "scope": ""
+      }
+    ],
+    "reliefWarning": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:186",
+        "scope": ""
+      }
+    ],
+    "recoverPlan": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:187",
+        "scope": ""
+      }
+    ],
+    "journal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:188",
+        "scope": ""
+      }
+    ],
+    "backJournal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:189",
+        "scope": ""
+      }
+    ],
+    "summaryRound": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:190",
+        "scope": ""
+      }
+    ],
+    "roll": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:191",
+        "scope": ""
+      }
+    ],
+    "fromTo": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:192",
+        "scope": ""
+      }
+    ],
+    "atLeast": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:193",
+        "scope": ""
+      }
+    ],
+    "journalEmpty": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:194",
+        "scope": ""
+      }
+    ],
+    "lossSpirit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:195",
+        "scope": ""
+      }
+    ],
+    "rattled": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:196",
+        "scope": ""
+      }
+    ],
+    "effortLine": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:197",
+        "scope": ""
+      }
+    ],
+    "heartLine": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:198",
+        "scope": ""
+      }
+    ],
+    "effortName": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:199",
+        "scope": ""
+      }
+    ],
+    "heartName": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:200",
+        "scope": ""
+      }
+    ],
+    "fatigue": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:201",
+        "scope": ""
+      }
+    ],
+    "fright": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:202",
+        "scope": ""
+      }
+    ],
+    "bodyTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:203",
+        "scope": ""
+      }
+    ],
+    "fatigueTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:204",
+        "scope": ""
+      }
+    ],
+    "frightTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:205",
+        "scope": ""
+      }
+    ],
+    "hurtTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:206",
+        "scope": ""
+      }
+    ],
+    "spentTip": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:207",
+        "scope": ""
+      }
+    ],
+    "readyRisk": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:208",
+        "scope": ""
+      }
+    ],
+    "trailEffort": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:209",
+        "scope": ""
+      }
+    ],
+    "saveEffort": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:210",
+        "scope": ""
+      }
+    ],
+    "attackCost": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:211",
+        "scope": ""
+      }
+    ],
+    "formula": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:212",
+        "scope": ""
+      }
+    ],
+    "shortMod": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:213",
+        "scope": ""
+      }
+    ],
+    "modKeen": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:214",
+        "scope": ""
+      }
+    ],
+    "modStress": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:215",
+        "scope": ""
+      }
+    ],
+    "modTired": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:216",
+        "scope": ""
+      }
+    ],
+    "limit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:217",
+        "scope": ""
+      }
+    ],
+    "percent": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:218",
+        "scope": ""
+      }
+    ],
+    "defendLabel": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:219",
+        "scope": ""
+      }
+    ],
+    "targetState": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:220",
+        "scope": ""
+      }
+    ],
+    "trackLive": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:221",
+        "scope": ""
+      }
+    ],
+    "trackFuture": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:222",
+        "scope": ""
+      }
+    ],
+    "markerRisk": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:223",
+        "scope": ""
+      }
+    ],
+    "readyLater": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:224",
+        "scope": ""
+      }
+    ],
+    "unitMark": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:225",
+        "scope": ""
+      }
+    ],
+    "collapseRisk": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:226",
+        "scope": ""
+      }
+    ],
+    "again": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:227",
+        "scope": ""
+      }
+    ],
+    "endWarn": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:228",
+        "scope": ""
+      }
+    ],
+    "heldShield": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:229",
+        "scope": ""
+      }
+    ],
+    "rush": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:230",
+        "scope": ""
+      }
+    ],
+    "lateHero": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:231",
+        "scope": ""
+      }
+    ],
+    "saltReturn": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:232",
+        "scope": ""
+      }
+    ],
+    "sealedRecovery": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:233",
+        "scope": ""
+      }
+    ],
+    "barrel": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:234",
+        "scope": ""
+      }
+    ],
+    "flask": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:235",
+        "scope": ""
+      }
+    ],
+    "prints": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:236",
+        "scope": ""
+      }
+    ],
+    "parcelName": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:237",
+        "scope": ""
+      }
+    ],
+    "parcelForecast": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:238",
+        "scope": ""
+      }
+    ],
+    "parcelPickup": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:239",
+        "scope": ""
+      }
+    ],
+    "parcelCarried": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:240",
+        "scope": ""
+      }
+    ],
+    "handoffDetail": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:241",
+        "scope": ""
+      }
+    ],
+    "transferLabel": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:242",
+        "scope": ""
+      }
+    ],
+    "saveBreath": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:243",
+        "scope": ""
+      }
+    ],
+    "saveSpirit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:244",
+        "scope": ""
+      }
+    ],
+    "cargoRelayBrief": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:245",
+        "scope": ""
+      }
+    ],
+    "blindPickup": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:246",
+        "scope": ""
+      }
+    ],
+    "freePost": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:247",
+        "scope": ""
+      }
+    ],
+    "heldPost": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:248",
+        "scope": ""
+      }
+    ],
+    "shellShift": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:249",
+        "scope": ""
+      }
+    ],
+    "shellStride": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:250",
+        "scope": ""
+      }
+    ],
+    "pasteToggle": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:251",
+        "scope": ""
+      }
+    ],
+    "pasteCancel": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:252",
+        "scope": ""
+      }
+    ],
+    "pasteSelect": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:253",
+        "scope": ""
+      }
+    ],
+    "pasteForecast": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:254",
+        "scope": ""
+      }
+    ],
+    "pasteShared": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:255",
+        "scope": ""
+      }
+    ],
+    "pasteEnemies": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:256",
+        "scope": ""
+      }
+    ],
+    "pasteSpend": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:257",
+        "scope": ""
+      }
+    ],
+    "pasteEvent": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:258",
+        "scope": ""
+      }
+    ],
+    "relieveButton": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:259",
+        "scope": ""
+      }
+    ],
+    "relieveHint": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:260",
+        "scope": ""
+      }
+    ],
+    "eventRelieve": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:261",
+        "scope": ""
+      }
+    ],
+    "fordManned": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:262",
+        "scope": ""
+      }
+    ],
+    "fordTaken": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:263",
+        "scope": ""
+      }
+    ],
+    "fordEmpty": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:264",
+        "scope": ""
+      }
+    ],
+    "fordNext": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:265",
+        "scope": ""
+      }
+    ],
+    "fordThreatAt": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:266",
+        "scope": ""
+      }
+    ],
+    "fordThreatDirect": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:267",
+        "scope": ""
+      }
+    ],
+    "fordThreatVia": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:268",
+        "scope": ""
+      }
+    ],
+    "readyRiskVia": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:269",
+        "scope": ""
+      }
+    ],
+    "fordThreatNear": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:270",
+        "scope": ""
+      }
+    ],
+    "fordThreatNone": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:271",
+        "scope": ""
+      }
+    ],
+    "marchGoal": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:272",
+        "scope": ""
+      }
+    ],
+    "cardAfterHit": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:273",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:536",
+        "scope": "g4Screen"
+      }
+    ],
+    "cardWeapon": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:274",
+        "scope": ""
+      }
+    ],
+    "cardArmorStride": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:275",
+        "scope": ""
+      }
+    ],
+    "cardArmorHeavy": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:276",
+        "scope": ""
+      }
+    ],
+    "cardArmorEffort": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:277",
+        "scope": ""
+      }
+    ],
+    "cardArmorTrace": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:278",
+        "scope": ""
+      }
+    ],
+    "cardRescueBlocked": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:279",
+        "scope": ""
+      }
+    ],
+    "cardRescueUrgent": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:280",
+        "scope": ""
+      }
+    ],
+    "cardPickup": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:281",
+        "scope": ""
+      }
+    ],
+    "cardHandoff": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:282",
+        "scope": ""
+      }
+    ],
+    "cardDeliver": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:283",
+        "scope": ""
+      }
+    ],
+    "cardRelay": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:284",
+        "scope": ""
+      }
+    ],
+    "cardRelieve": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:285",
+        "scope": ""
+      }
+    ],
+    "cardPointOne": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:286",
+        "scope": ""
+      }
+    ],
+    "cardPointFew": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:287",
+        "scope": ""
+      }
+    ],
+    "cardPointMany": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:288",
+        "scope": ""
+      }
+    ],
+    "cardMoveOne": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:289",
+        "scope": ""
+      }
+    ],
+    "cardMoveFew": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:290",
+        "scope": ""
+      }
+    ],
+    "cardMoveMany": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:291",
+        "scope": ""
+      }
+    ],
+    "cardDamageOne": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:292",
+        "scope": ""
+      }
+    ],
+    "cardDamageFew": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:293",
+        "scope": ""
+      }
+    ],
+    "cardDamageMany": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:294",
+        "scope": ""
+      }
+    ],
+    "cardEffortOne": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:295",
+        "scope": ""
+      }
+    ],
+    "cardEffortFew": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:296",
+        "scope": ""
+      }
+    ],
+    "cardEffortMany": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:297",
+        "scope": ""
+      }
+    ],
+    "cardWeightOne": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:298",
+        "scope": ""
+      }
+    ],
+    "cardWeightFew": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:299",
+        "scope": ""
+      }
+    ],
+    "cardWeightMany": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:300",
+        "scope": ""
+      }
+    ],
+    "cardMovePointOne": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:301",
+        "scope": ""
+      }
+    ],
+    "cardMovePointFew": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:302",
+        "scope": ""
+      }
+    ],
+    "cardMovePointMany": [
+      {
+        "source": "warianty/g4/nadpisania/battle/pl.json:303",
+        "scope": ""
+      }
+    ],
+    "game": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:2",
+        "scope": ""
+      }
+    ],
+    "series": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:3",
+        "scope": ""
+      }
+    ],
+    "version": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:4",
+        "scope": ""
+      }
+    ],
+    "region": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:5",
+        "scope": ""
+      }
+    ],
+    "welcome": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:6",
+        "scope": ""
+      }
+    ],
+    "start": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:7",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:447",
+        "scope": "g4Screen"
+      }
+    ],
+    "new": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:8",
+        "scope": ""
+      }
+    ],
+    "confirm": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:9",
+        "scope": ""
+      }
+    ],
+    "replace": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:10",
+        "scope": ""
+      }
+    ],
+    "resume": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:11",
+        "scope": ""
+      }
+    ],
+    "name": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:12",
+        "scope": ""
+      }
+    ],
+    "defaultName": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:13",
+        "scope": ""
+      }
+    ],
+    "seed": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:14",
+        "scope": ""
+      }
+    ],
+    "badSeed": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:15",
+        "scope": ""
+      }
+    ],
+    "random": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:16",
+        "scope": ""
+      }
+    ],
+    "startHelp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:17",
+        "scope": ""
+      }
+    ],
+    "manage": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:18",
+        "scope": ""
+      }
+    ],
+    "export": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:19",
+        "scope": ""
+      }
+    ],
+    "import": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:20",
+        "scope": ""
+      }
+    ],
+    "exit": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:21",
+        "scope": ""
+      }
+    ],
+    "help": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:22",
+        "scope": ""
+      }
+    ],
+    "helpHeader": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:23",
+        "scope": ""
+      }
+    ],
+    "manageInfo": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:64",
+        "scope": ""
+      }
+    ],
+    "unavailable": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:65",
+        "scope": ""
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:381",
+        "scope": "g4Battle"
+      }
+    ],
+    "battleSave": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:66",
+        "scope": ""
+      }
+    ],
+    "badFile": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:67",
+        "scope": ""
+      }
+    ],
+    "oldFile": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:68",
+        "scope": ""
+      }
+    ],
+    "corrupt": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:69",
+        "scope": ""
+      }
+    ],
+    "goodFile": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:70",
+        "scope": ""
+      }
+    ],
+    "checkImport": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:71",
+        "scope": ""
+      }
+    ],
+    "credits": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:74",
+        "scope": ""
+      }
+    ],
+    "creditsInfo": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:75",
+        "scope": ""
+      }
+    ],
+    "cancel": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:76",
+        "scope": ""
+      }
+    ],
+    "back": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:77",
+        "scope": ""
+      }
+    ],
+    "menu": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:79",
+        "scope": ""
+      }
+    ],
+    "ok": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:80",
+        "scope": ""
+      }
+    ],
+    "day": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:81",
+        "scope": ""
+      }
+    ],
+    "next": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:82",
+        "scope": ""
+      }
+    ],
+    "world": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:84",
+        "scope": ""
+      }
+    ],
+    "battle": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:85",
+        "scope": ""
+      }
+    ],
+    "reject": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:86",
+        "scope": ""
+      }
+    ],
+    "fault": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:87",
+        "scope": ""
+      }
+    ],
+    "initError": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:88",
+        "scope": ""
+      }
+    ],
+    "changed": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:89",
+        "scope": ""
+      }
+    ],
+    "shortcut": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:90",
+        "scope": ""
+      }
+    ],
+    "offline": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:91",
+        "scope": ""
+      }
+    ],
+    "company": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:92",
+        "scope": ""
+      }
+    ],
+    "fast": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:93",
+        "scope": ""
+      }
+    ],
+    "regular": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:94",
+        "scope": ""
+      }
+    ],
+    "leaveBattle": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:95",
+        "scope": ""
+      }
+    ],
+    "teachable": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:125",
+        "scope": ""
+      }
+    ],
+    "gearNote": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:138",
+        "scope": ""
+      }
+    ],
+    "oddsNote": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:139",
+        "scope": ""
+      }
+    ],
+    "chooseSeed": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:140",
+        "scope": ""
+      }
+    ],
+    "stepHint": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:171",
+        "scope": ""
+      }
+    ],
+    "seedFold": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:194",
+        "scope": ""
+      }
+    ],
+    "crewTeam": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:234",
+        "scope": ""
+      }
+    ],
+    "crewGear": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:235",
+        "scope": ""
+      }
+    ],
+    "keenTravel": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:240",
+        "scope": ""
+      }
+    ],
+    "standDown": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:313",
+        "scope": ""
+      }
+    ],
+    "standHint": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:314",
+        "scope": ""
+      }
+    ],
+    "stopClock": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:320",
+        "scope": ""
+      }
+    ],
+    "clockSpeed": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:321",
+        "scope": ""
+      }
+    ],
+    "wave": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:369",
+        "scope": "g4Battle"
+      }
+    ],
+    "nowPlayer": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:370",
+        "scope": "g4Battle"
+      }
+    ],
+    "nowEnemy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:371",
+        "scope": "g4Battle"
+      }
+    ],
+    "acting": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:372",
+        "scope": "g4Battle"
+      }
+    ],
+    "nextPlayer": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:373",
+        "scope": "g4Battle"
+      }
+    ],
+    "nextEnemy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:374",
+        "scope": "g4Battle"
+      }
+    ],
+    "nextSamePlayer": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:375",
+        "scope": "g4Battle"
+      }
+    ],
+    "nextSameEnemy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:376",
+        "scope": "g4Battle"
+      }
+    ],
+    "nextRound": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:377",
+        "scope": "g4Battle"
+      }
+    ],
+    "crew": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:378",
+        "scope": "g4Battle"
+      }
+    ],
+    "foes": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:379",
+        "scope": "g4Battle"
+      }
+    ],
+    "inAction": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:382",
+        "scope": "g4Battle"
+      }
+    ],
+    "emptyFoes": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:383",
+        "scope": "g4Battle"
+      }
+    ],
+    "recent": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:384",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventNone": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:385",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventRound": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:386",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventMiss": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:390",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventDown": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:391",
+        "scope": "g4Battle"
+      },
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:528",
+        "scope": "g4Screen"
+      }
+    ],
+    "eventFamily": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:392",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventCross": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:393",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventWait": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:394",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventWave": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:395",
+        "scope": "g4Battle"
+      }
+    ],
+    "eventGuardFamily": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:397",
+        "scope": "g4Battle"
+      }
+    ],
+    "intentPerson": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:399",
+        "scope": "g4Battle"
+      }
+    ],
+    "intentPosition": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:400",
+        "scope": "g4Battle"
+      }
+    ],
+    "intentCross": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:401",
+        "scope": "g4Battle"
+      }
+    ],
+    "intentUnknown": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:402",
+        "scope": "g4Battle"
+      }
+    ],
+    "enemyCard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:403",
+        "scope": "g4Battle"
+      }
+    ],
+    "enemyHealth": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:404",
+        "scope": "g4Battle"
+      }
+    ],
+    "enemyGear": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:405",
+        "scope": "g4Battle"
+      }
+    ],
+    "noHitWithdraw": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:406",
+        "scope": "g4Battle"
+      }
+    ],
+    "noActionEnemy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:407",
+        "scope": "g4Battle"
+      }
+    ],
+    "noActionSpent": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:408",
+        "scope": "g4Battle"
+      }
+    ],
+    "noActionOther": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:409",
+        "scope": "g4Battle"
+      }
+    ],
+    "noHitDistance": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:410",
+        "scope": "g4Battle"
+      }
+    ],
+    "noHitAny": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:411",
+        "scope": "g4Battle"
+      }
+    ],
+    "noSelect": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:412",
+        "scope": "g4Battle"
+      }
+    ],
+    "noGuard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:413",
+        "scope": "g4Battle"
+      }
+    ],
+    "cannotInspect": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:414",
+        "scope": "g4Battle"
+      }
+    ],
+    "moveHeader": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:415",
+        "scope": "g4Battle"
+      }
+    ],
+    "moveEnds": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:416",
+        "scope": "g4Battle"
+      }
+    ],
+    "moveAttack": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:417",
+        "scope": "g4Battle"
+      }
+    ],
+    "moveGuard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:418",
+        "scope": "g4Battle"
+      }
+    ],
+    "moveRescue": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:419",
+        "scope": "g4Battle"
+      }
+    ],
+    "guardUse": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:420",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolTarget": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:421",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolStack": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:422",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolFamily": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:423",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolDot": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:424",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolReturn": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:425",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolUsed": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:426",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolGuard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:427",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolDown": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:428",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolBank": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:429",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolWater": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:430",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolMud": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:431",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolGround": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:432",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolOpen": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:433",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolFocus": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:434",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolReach": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:435",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolStone": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:436",
+        "scope": "g4Battle"
+      }
+    ],
+    "boardHint": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:437",
+        "scope": "g4Battle"
+      }
+    ],
+    "markerHit": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:438",
+        "scope": "g4Battle"
+      }
+    ],
+    "markerMiss": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:439",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolMoveNow": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:440",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolImpactNow": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:441",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolSoft": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:442",
+        "scope": "g4Battle"
+      }
+    ],
+    "symbolReturnUnavailable": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:443",
+        "scope": "g4Battle"
+      }
+    ],
+    "title": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:446",
+        "scope": "g4Screen"
+      }
+    ],
+    "opening": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:448",
+        "scope": "g4Screen"
+      }
+    ],
+    "openingGuard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:449",
+        "scope": "g4Screen"
+      }
+    ],
+    "openingFoes": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:450",
+        "scope": "g4Screen"
+      }
+    ],
+    "shortHealth": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:451",
+        "scope": "g4Screen"
+      }
+    ],
+    "fullHealth": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:452",
+        "scope": "g4Screen"
+      }
+    ],
+    "boardGuard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:453",
+        "scope": "g4Screen"
+      }
+    ],
+    "header": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:454",
+        "scope": "g4Screen"
+      }
+    ],
+    "progress": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:455",
+        "scope": "g4Screen"
+      }
+    ],
+    "clock": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:456",
+        "scope": "g4Screen"
+      }
+    ],
+    "current": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:457",
+        "scope": "g4Screen"
+      }
+    ],
+    "noFoes": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:458",
+        "scope": "g4Screen"
+      }
+    ],
+    "stepEscort": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:459",
+        "scope": "g4Screen"
+      }
+    ],
+    "stepReady": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:460",
+        "scope": "g4Screen"
+      }
+    ],
+    "stepBlocked": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:461",
+        "scope": "g4Screen"
+      }
+    ],
+    "stepNoWay": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:462",
+        "scope": "g4Screen"
+      }
+    ],
+    "groupAt": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:463",
+        "scope": "g4Screen"
+      }
+    ],
+    "groupNext": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:464",
+        "scope": "g4Screen"
+      }
+    ],
+    "stepHypothetical": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:465",
+        "scope": "g4Screen"
+      }
+    ],
+    "newIntent": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:466",
+        "scope": "g4Screen"
+      }
+    ],
+    "bankAt": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:467",
+        "scope": "g4Screen"
+      }
+    ],
+    "downEnemy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:468",
+        "scope": "g4Screen"
+      }
+    ],
+    "guardGroup": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:469",
+        "scope": "g4Screen"
+      }
+    ],
+    "guardNoGroup": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:470",
+        "scope": "g4Screen"
+      }
+    ],
+    "urgent": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:471",
+        "scope": "g4Screen"
+      }
+    ],
+    "body": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:472",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackTire": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:473",
+        "scope": "g4Screen"
+      }
+    ],
+    "tireImpact": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:474",
+        "scope": "g4Screen"
+      }
+    ],
+    "nerveImpact": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:475",
+        "scope": "g4Screen"
+      }
+    ],
+    "tireNext": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:476",
+        "scope": "g4Screen"
+      }
+    ],
+    "returnHelp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:477",
+        "scope": "g4Screen"
+      }
+    ],
+    "bodyHelp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:478",
+        "scope": "g4Screen"
+      }
+    ],
+    "withdrawHelp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:479",
+        "scope": "g4Screen"
+      }
+    ],
+    "guardHelp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:480",
+        "scope": "g4Screen"
+      }
+    ],
+    "helpMove": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:481",
+        "scope": "g4Screen"
+      }
+    ],
+    "rescueHelp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:482",
+        "scope": "g4Screen"
+      }
+    ],
+    "helpOdds": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:483",
+        "scope": "g4Screen"
+      }
+    ],
+    "leaveDead": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:485",
+        "scope": "g4Screen"
+      }
+    ],
+    "leaveSafe": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:486",
+        "scope": "g4Screen"
+      }
+    ],
+    "endTitle": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:487",
+        "scope": "g4Screen"
+      }
+    ],
+    "win": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:488",
+        "scope": "g4Screen"
+      }
+    ],
+    "winAdvice": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:489",
+        "scope": "g4Screen"
+      }
+    ],
+    "lossDusk": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:490",
+        "scope": "g4Screen"
+      }
+    ],
+    "partialDusk": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:491",
+        "scope": "g4Screen"
+      }
+    ],
+    "duskAdvice": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:492",
+        "scope": "g4Screen"
+      }
+    ],
+    "noEscortLoss": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:493",
+        "scope": "g4Screen"
+      }
+    ],
+    "noEscortPartial": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:494",
+        "scope": "g4Screen"
+      }
+    ],
+    "noEscortAdvice": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:495",
+        "scope": "g4Screen"
+      }
+    ],
+    "withdrawAdvice": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:497",
+        "scope": "g4Screen"
+      }
+    ],
+    "endAt": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:498",
+        "scope": "g4Screen"
+      }
+    ],
+    "endEscort": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:499",
+        "scope": "g4Screen"
+      }
+    ],
+    "endEnemy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:500",
+        "scope": "g4Screen"
+      }
+    ],
+    "endTime": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:501",
+        "scope": "g4Screen"
+      }
+    ],
+    "endWithdraw": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:502",
+        "scope": "g4Screen"
+      }
+    ],
+    "endWater": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:503",
+        "scope": "g4Screen"
+      }
+    ],
+    "endWay": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:504",
+        "scope": "g4Screen"
+      }
+    ],
+    "endOther": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:505",
+        "scope": "g4Screen"
+      }
+    ],
+    "unitResult": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:506",
+        "scope": "g4Screen"
+      }
+    ],
+    "unitDead": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:507",
+        "scope": "g4Screen"
+      }
+    ],
+    "unitHurt": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:508",
+        "scope": "g4Screen"
+      }
+    ],
+    "unitSafe": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:509",
+        "scope": "g4Screen"
+      }
+    ],
+    "foeDefault": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:510",
+        "scope": "g4Screen"
+      }
+    ],
+    "speedRegular": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:511",
+        "scope": "g4Screen"
+      }
+    ],
+    "reasonEscort": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:512",
+        "scope": "g4Screen"
+      }
+    ],
+    "reasonWound": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:513",
+        "scope": "g4Screen"
+      }
+    ],
+    "reasonBoth": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:514",
+        "scope": "g4Screen"
+      }
+    ],
+    "intentWhy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:515",
+        "scope": "g4Screen"
+      }
+    ],
+    "intentNoWhy": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:516",
+        "scope": "g4Screen"
+      }
+    ],
+    "intentCrossShort": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:517",
+        "scope": "g4Screen"
+      }
+    ],
+    "intentPersonShort": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:518",
+        "scope": "g4Screen"
+      }
+    ],
+    "pinnedHeader": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:519",
+        "scope": "g4Screen"
+      }
+    ],
+    "hitRound": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:520",
+        "scope": "g4Screen"
+      }
+    ],
+    "compactHit": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:521",
+        "scope": "g4Screen"
+      }
+    ],
+    "compactHp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:522",
+        "scope": "g4Screen"
+      }
+    ],
+    "compactArmor": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:523",
+        "scope": "g4Screen"
+      }
+    ],
+    "compactWound": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:524",
+        "scope": "g4Screen"
+      }
+    ],
+    "compactDown": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:525",
+        "scope": "g4Screen"
+      }
+    ],
+    "compactMiss": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:526",
+        "scope": "g4Screen"
+      }
+    ],
+    "compactNoLoss": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:527",
+        "scope": "g4Screen"
+      }
+    ],
+    "freshWound": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:529",
+        "scope": "g4Screen"
+      }
+    ],
+    "possibleDown": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:530",
+        "scope": "g4Screen"
+      }
+    ],
+    "possibleDownShort": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:531",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackFull": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:532",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackGraze": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:533",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackMiss": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:534",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackHp": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:535",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackArmor": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:537",
+        "scope": "g4Screen"
+      }
+    ],
+    "stressLost": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:538",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackBoth": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:539",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackReason": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:540",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyRange": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:541",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackOne": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:542",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackMany": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:543",
+        "scope": "g4Screen"
+      }
+    ],
+    "attackSelect": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:544",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyMove": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:545",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyMoveAttack": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:546",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyAttack": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:547",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyGuard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:548",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyRescue": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:549",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyQuiet": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:550",
+        "scope": "g4Screen"
+      }
+    ],
+    "enemyDoesNotAttack": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:551",
+        "scope": "g4Screen"
+      }
+    ],
+    "afterNext": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:552",
+        "scope": "g4Screen"
+      }
+    ],
+    "afterEnd": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:553",
+        "scope": "g4Screen"
+      }
+    ],
+    "afterAll": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:554",
+        "scope": "g4Screen"
+      }
+    ],
+    "afterFull": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:555",
+        "scope": "g4Screen"
+      }
+    ],
+    "afterGraze": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:556",
+        "scope": "g4Screen"
+      }
+    ],
+    "afterMiss": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:557",
+        "scope": "g4Screen"
+      }
+    ],
+    "ifMove": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:558",
+        "scope": "g4Screen"
+      }
+    ],
+    "ifReturn": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:559",
+        "scope": "g4Screen"
+      }
+    ],
+    "ifBreak": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:560",
+        "scope": "g4Screen"
+      }
+    ],
+    "ifGuard": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:561",
+        "scope": "g4Screen"
+      }
+    ],
+    "beforeAttack": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:562",
+        "scope": "g4Screen"
+      }
+    ],
+    "afterRescue": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:563",
+        "scope": "g4Screen"
+      }
+    ],
+    "unitOn": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:564",
+        "scope": "g4Screen"
+      }
+    ],
+    "unitDownOn": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:565",
+        "scope": "g4Screen"
+      }
+    ],
+    "emptyBlock": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:566",
+        "scope": "g4Screen"
+      }
+    ],
+    "guardCost": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:567",
+        "scope": "g4Screen"
+      }
+    ],
+    "statusBeforeReaction": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:568",
+        "scope": "g4Screen"
+      }
+    ],
+    "arrowThreat": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:569",
+        "scope": "g4Screen"
+      }
+    ],
+    "arrowApproach": [
+      {
+        "source": "warianty/g4/nadpisania/app/pl.json:570",
+        "scope": "g4Screen"
+      }
+    ]
+  }
+}

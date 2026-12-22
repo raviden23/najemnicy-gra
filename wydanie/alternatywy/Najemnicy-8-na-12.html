@@ -1,0 +1,295 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>Przy mnie</title><style>body{background:#242023;color:#ffefe0;font:16px system-ui;margin:1rem}button{background:#353b45;color:inherit;padding:.45rem;margin:.13rem;border:1px solid #a68f81}button:focus-visible,button[aria-pressed="true"]{outline:2px solid #fff}.board{display:grid;grid-template-columns:repeat(var(--kolumny),minmax(0,1fr));max-width:920px}.board div{border:1px solid #886d67;min-height:44px;padding:.2rem;font-size:12px}.board b{display:block}.player{background:#26504b}.enemy{background:#6d3440}.wall{background:#110f11}nav{margin:.5rem 0}section h2{margin:.5rem 0}details{margin:.5rem 0}</style></head><body><main id="gra"></main><script>(()=>{const registry={"app/przy-mnie-screen.cjs":function(module,exports,require){
+'use strict';
+const {create}=require('./przy-mnie.cjs');
+function boot() {
+ const root=document.getElementById('gra');
+ let scenario='srednia',g=create({scenario}),selected;
+ const add=(parent,tag,text='',cls='')=>{
+  const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e;
+ };
+ function render(){
+  const m=g.fact(), legal=g.actions();
+  root.replaceChildren();
+  add(root,'h1',m.name+' · runda '+m.round);
+  add(root,'p','Wygra drużyna, która zostanie na polu. Wybierz najemnika, potem jeden rozkaz. Wróg odpowiada po każdym rozkazie.');
+  const scales=add(root,'nav');
+  for(const [key,label] of [['srednia','Nowa bitwa: średnia'],['mala','Nowa bitwa: mała']]){
+   const b=add(scales,'button',label);
+   b.disabled=scenario===key;
+   b.onclick=()=>{scenario=key;g=create({scenario});selected=undefined;render();};
+  }
+  const board=add(root,'div','','board');
+  board.style.setProperty('--kolumny',m.width);
+  for(const at of m.cells){
+    const u=m.units.find(x=>x.hp&&x.at===at), box=add(board,'div',at,u?u.side:m.walls.includes(at)?'wall':'');
+    if(u)add(box,'b',u.id+' '+u.hp+' PŻ');
+  }
+  if(m.finish){
+    add(root,'h2',m.finish==='win'?'Wygrana: wrogowie nie zostali na polu.':'Przegrana: nikt z oddziału nie został na polu.');
+    if(m.fled)add(root,'p',m.fled+' ucieka z pola.');
+    add(root,'p','Polegli: '+(m.units.filter(x=>x.side==='player'&&!x.hp).map(x=>x.id).join(', ')||'nikt')+'.');
+  }else{
+    const enemies=add(root,'details');enemies.open=true;add(enemies,'summary','Wrogowie i obecne zagrożenia');
+    for(const u of m.units.filter(x=>x.hp&&x.side==='enemy')){
+     const targets=m.threats.filter(x=>x.actor===u.id&&x.ready).map(x=>x.target);
+     add(enemies,'div',u.id+' '+u.at+': '+u.weapon+' ('+u.range.join('–')+' pól)'+(u.skill?', '+u.skill:'')+
+      (u.blind?', oślepiony':'')+(!u.ready?', już działał':targets.length?', może uderzyć w: '+targets.join(', '):', poza zasięgiem ciosu'));
+    }
+    const nav=add(root,'nav');
+    if(!legal.some(c=>c.actor===selected))selected=legal[0]?.actor;
+    for(const u of m.units.filter(x=>x.hp&&x.side==='player')){
+     const b=add(nav,'button',u.id+' · '+u.hp+' PŻ'+(u.ready?'':' · już działał'));
+     b.disabled=!u.ready;b.setAttribute('aria-pressed',String(u.id===selected));b.onclick=()=>{selected=u.id;render();};
+    }
+    const u=m.units.find(x=>x.id===selected);
+    add(root,'p',u.id+' '+u.at+': '+u.weapon+' ('+u.range.join('–')+' pól)'+(u.skill?', '+u.skill:'')+'.');
+    const orders=add(root,'section','','orders');
+    legal.forEach((c,i)=>{if(c.actor!==selected)return;const b=add(orders,'button',g.label(c));
+      b.dataset.order=String(i+1);b.onclick=()=>{g.step(i+1);render();};});
+  }
+  const log=add(root,'section');add(log,'h2','Ostatnie zdarzenia');
+  for(const e of m.last)add(log,'div',e.text);
+ }
+ render();
+}
+module.exports={boot};
+
+},
+"app/przy-mnie.cjs":function(module,exports,require){
+'use strict';
+const scenarios=require('./przy-mnie-scenariusze.cjs');
+const stats={
+  shield:{weapon:'Miecz i tarcza',range:[1,1],force:3,skill:'Zasłoń'},
+  pike:{weapon:'Włócznia',range:[1,2],force:3},
+  bow:{weapon:'Łuk',range:[2,4],force:3},
+  hammer:{weapon:'Młot',range:[1,1],force:4,skill:'Odepchnij'},
+  caster:{weapon:'Laska',range:[1,1],force:2,skill:'Oślep'},
+  sword:{weapon:'Miecz',range:[1,1],force:3}
+};
+function coords(at){return [at.charCodeAt(0)-65,Number(at[1])-1];}
+function dist(a,b){const [x,y]=coords(a),[v,w]=coords(b);return Math.abs(x-v)+Math.abs(y-w);}
+const same=(a,b)=>a.type===b.type&&a.actor===b.actor&&a.target===b.target&&a.to===b.to;
+function create({seed=36,name,scenario='mala'}={}){
+ if(!Object.hasOwn(scenarios,scenario))throw Error('Nie ma takiej bitwy.');
+ const {width,height,walls,noun,player,enemy}=scenarios[scenario];
+ if(name===undefined)name=scenarios[scenario].name;
+ const cells=Array.from({length:width*height},(_,i)=>String.fromCharCode(65+(i%width))+(1+Math.floor(i/width)));
+ const cell=(x,y)=>x>=0&&x<width&&y>=0&&y<height?cells[y*width+x]:null;
+ const around=at=>cells.filter(x=>dist(x,at)===1);
+ function stepToward(u,v){
+  const [x,y]=coords(u),[q,t]=coords(v);return cell(q+q-x,t+t-y);
+ }
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Ziarno: 0–4294967295.');
+ if(typeof name!=='string')throw Error('Nazwa musi być tekstem.');
+ let rollState=seed,round=1,finish=null,fled=null;
+ const unit=(side)=>([id,role,at,hp])=>({id,role,at,hp,max:hp,side,ready:true,misses:0,blind:false,guard:false,cover:null});
+ const events=[],draws=[],tape=[],units=[...player.map(unit('player')),...enemy.map(unit('enemy'))];
+ const live=side=>units.filter(u=>u.hp>0&&u.id!==fled&&(!side||u.side===side));
+ const get=id=>units.find(u=>u.id===id);
+ const blocked=at=>!at||walls.includes(at)||live().some(u=>u.at===at);
+ const inRange=(u,v)=>{const [a,b]=stats[u.role].range,d=dist(u.at,v.at);return d>=a&&d<=b;};
+ function covering(v){
+  return live(v.side).find(u=>u.cover===v.id&&dist(u.at,v.at)===1)||null;
+ }
+ function legal(side,all=false){
+  if(finish)return [];
+  const choices=[];
+  for(const u of live(side).filter(x=>all||x.ready)){
+   const add=(type,extra={})=>choices.push({type,actor:u.id,...extra});
+   const seen=new Set([u.at]),pending=[[u.at,0]];
+   for(const [at,n] of pending){
+    if(n===2)continue;
+    for(const to of around(at)){
+     if(seen.has(to)||blocked(to))continue;
+     seen.add(to);pending.push([to,n+1]);add('move',{to});
+    }
+   }
+   for(const v of live().filter(x=>x.side!==u.side)){
+    if(inRange(u,v))add('attack',{target:v.id});
+    if(u.role==='hammer'&&dist(u.at,v.at)===1&&!blocked(stepToward(u.at,v.at)))add('push',{target:v.id,to:stepToward(u.at,v.at)});
+    if(u.role==='caster'&&dist(u.at,v.at)<=3&&!v.blind)add('blind',{target:v.id});
+   }
+   if(u.role==='shield')for(const v of live(side).filter(x=>dist(u.at,x.at)===1&&!covering(x)))add('cover',{target:v.id});
+   add('guard');
+  }
+  return choices;
+ }
+ const chance=u=>Math.max(35,Math.min(95,76+Math.min(19,u.misses*10)-(u.blind?25:0)));
+ const log=(kind,actor,target,text,data={})=>events.push({round,kind,actor,target,text,...data});
+ function clean(){
+  for(const u of units)if(u.cover&&(!u.hp||!get(u.cover).hp||dist(u.at,get(u.cover).at)!==1))u.cover=null;
+ }
+ function perform(c){
+  const u=get(c.actor),v=get(c.target);
+  u.ready=false;
+  if(c.type==='flee'){
+   fled=u.id;
+   log('flee',u.id,null,u.id+' ucieka z pola.');
+   finish='win';
+   return;
+  }
+  if(c.type==='move'){u.at=c.to;log('move',u.id,null,u.id+' idzie na '+c.to+'.');}
+  if(c.type==='cover'){u.cover=v.id;log('cover',u.id,v.id,u.id+' osłania '+noun[v.id]+'.');}
+  if(c.type==='guard'){u.guard=true;log('guard',u.id,null,u.id+' zasłania się.');}
+  if(c.type==='blind'){v.blind=true;log('blind',u.id,v.id,u.id+' rzuca Oślep na '+noun[v.id]+'.');}
+  if(c.type==='push'){
+   const old=v.at, opened=v.cover??(covering(v)?.id?v.id:null);v.at=c.to;clean();
+   log('push',u.id,v.id,u.id+' odpycha '+noun[v.id]+' z '+old+' na '+c.to+'.',{from:old,to:c.to,opened:opened&&!covering(get(opened))?opened:null});
+  }
+  if(c.type==='attack'){
+   const to=covering(v)??v, odds=chance(u);
+   rollState=(Math.imul(1664525,rollState)+1013904223)>>>0;
+   const hit=(rollState/4294967296)*100<odds;
+   draws.push(rollState);
+   const dealt=hit?Math.max(1,stats[u.role].force-(to.guard?2:0)-(to!==v?1:0)):0;
+   if(hit){to.hp=Math.max(0,to.hp-dealt);to.guard=false;u.misses=0;}
+   else u.misses++;
+   u.blind=false;
+   log('attack',u.id,to.id,u.id+' uderza '+noun[to.id]+' ('+stats[u.role].weapon+') '+(hit?'−'+dealt+' PŻ'+(!to.hp?', poległ(a)':''):'pudło')+(to!==v?' — osłaniał(a): '+v.id:'')+'.',
+     {aim:v.id,damage:dealt,side:u.side});
+  }
+  clean();
+  if(!live('player').length)finish='loss';
+  else if(!live('enemy').length)finish='win';
+ }
+ function rankedEnemy(){
+  const [last,...others]=live('enemy');
+  const choices=legal('enemy');
+  if(last?.ready&&!others.length&&!choices.some(c=>c.type==='attack')){
+   return {type:'flee',actor:last.id};
+  }
+  const lastEnemy=events.findLast(e=>get(e.actor)?.side==='enemy');
+  const exposed=lastEnemy?.kind==='push'?lastEnemy.opened:null;
+  const score=c=>{
+   const u=get(c.actor),v=get(c.target);
+   if(c.type==='attack'){
+    const a=covering(v)??v;
+    return 40+(v.id===exposed&&a===v?35:0)+(a.hp<=stats[u.role].force&&!a.guard?18:0)+(a.role==='bow'?5:0)-(a.guard?12:0)-(a!==v?15:0)+(chance(u)-76)/8;
+   }
+   if(c.type==='push'){
+    // A real shove removes mutual adjacency and lets a ready ally use the opening.
+    const protects=v.cover&&get(v.cover).hp>0&&dist(c.to,get(v.cover).at)!==1;
+    const sheltered=covering(v)&&dist(c.to,covering(v).at)!==1;
+    const exposed=protects?get(v.cover):sheltered?v:null;
+    return exposed&&live('enemy').some(x=>x.id!==u.id&&x.ready&&inRange(x,exposed))?75:0;
+   }
+   if(c.type==='cover')return live('player').some(x=>x.ready&&inRange(x,v))&&v.hp<=5?51:7;
+   if(c.type==='blind')return v.ready&&live('enemy').some(x=>inRange(v,x))&&(v.role==='bow'||v.role==='hammer')?45:9;
+   if(c.type==='move'){
+    const foes=live('player');
+    const best=foes.reduce((s,x)=>Math.min(s,dist(x.at,c.to)),99);
+    const reach=foes.some(x=>inRange({...u,at:c.to},x));
+    const danger=foes.filter(x=>x.ready&&inRange(x,{at:c.to})).length;
+    return (reach?22:14)-best-(u.hp<4?danger*2:0);
+   }
+   return 4;
+  };
+  return choices.map((c,i)=>[c,score(c),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2])[0]?.[0];
+ }
+ function order(c){
+  const current=legal('player').find(a=>c&&same(a,c));
+  if(!current)throw Error('To nie jest dostępny rozkaz.');
+  tape.push(current);perform(current);
+  if(!finish){
+   const response=rankedEnemy();if(response)perform(response);
+  }
+  if(!finish&&!live('player').some(x=>x.ready)){
+   for(let c=rankedEnemy();c&&!finish;c=rankedEnemy())perform(c);
+   if(!finish){
+    round++;
+    for(const u of live()){u.ready=true;u.cover=null;u.guard=false;}
+   }
+  }
+ }
+ function label(c){
+  const u=get(c.actor),v=get(c.target);
+  if(c.type==='attack'){const t=covering(v);return 'Uderz: '+v.id+' · '+stats[u.role].weapon+' · '+chance(u)+'%'+(t?' · przejmie cios: '+t.id:'');}
+  if(c.type==='move')return 'Idź na '+c.to+' · bez ciosu w tej rundzie';
+  if(c.type==='cover')return 'Zasłoń: '+v.id+' · przejmujesz ciosy, nie atakujesz';
+  if(c.type==='push')return 'Odepchnij: '+v.id+' na '+c.to+' · bez obrażeń';
+  if(c.type==='blind')return 'Oślep: '+v.id+' · −25 pkt proc. celności następnego ciosu';
+  return 'Zasłoń się · następny trafiony cios słabszy, bez własnego ataku';
+ }
+ function fact(){
+  return {name,round,finish,fled,width,height,walls:[...walls],cells:[...cells],units:units.filter(u=>u.id!==fled).map(u=>({...u,...stats[u.role],range:[...stats[u.role].range],chance:chance(u)})),
+    threats:legal('enemy',true).filter(c=>c.type==='attack').map(c=>({...c,ready:get(c.actor).ready,cover:covering(get(c.target))?.id??null})),
+    last:events.slice(-7).map(e=>({...e}))};
+ }
+ function show(){
+  const p=fact();
+  const resolve=finish?[finish==='win'?'Wygrana: żaden wróg nie pozostał na polu.':'Przegrana: nikt z oddziału nie pozostał na polu.',
+    ...(fled?[fled+' ucieka z pola.']:[]),
+    'Polegli: '+(units.filter(x=>x.side==='player'&&!x.hp).map(x=>x.id).join(', ')||'nikt')+'.']:[];
+  let view=[name+' · runda '+round,'Wygra drużyna, która zostanie na polu. Każdy nasz rozkaz zużywa kolej osoby. Wróg odpowiada własnym rozkazem.'];
+  for(let y=1;y<=height;y++)view.push(cells.slice((y-1)*width,y*width).map(at=>{const u=live().find(x=>x.at===at);return at+':'+(u?u.id:walls.includes(at)?'■':'·');}).join(' '));
+  view.push(...p.units.filter(u=>u.hp).map(u=>{
+    const danger=p.threats.filter(x=>x.actor===u.id&&x.ready).map(x=>x.target);
+    return (u.side==='enemy'?'Wróg: ':'Nasz: ')+u.id+' '+u.at+' · '+u.hp+' PŻ · '+u.weapon+' ('+u.range.join('–')+' pól)'+
+      (u.skill?' · '+u.skill:'')+(u.ready?' · gotowy':' · już działał')+(u.cover?' · osłania '+u.cover:'')+
+      (u.blind?' · oślepiony':'')+(danger.length?' · teraz może uderzyć w: '+danger.join(', '):'');
+  }),...p.last.map(x=>x.text),...resolve);
+  return view.join('\n');
+ }
+ const actions=()=>legal('player');
+ function commands(full=true){
+  const available=actions();
+  if(full||scenario==='mala')return available.map((c,i)=>(i+1)+'. '+c.actor+' · '+label(c)).join('\n');
+  const byActor=new Map();
+  available.forEach((c,i)=>{
+   if(!byActor.has(c.actor))byActor.set(c.actor,{moves:[],choices:[]});
+   const list=byActor.get(c.actor);
+   if(c.type==='move')list.moves.push((i+1)+':'+c.to);
+   else list.choices.push((i+1)+'. '+label(c));
+  });
+  return [...byActor].map(([actor,list])=>[
+   actor+' — '+list.choices.join(' | '),
+   ...(list.moves.length?['  Idź (bez ciosu): '+list.moves.join(', ')]:[])
+  ].join('\n')).join('\n');
+ }
+ function step(text){
+  const s=String(text).trim().toLowerCase();
+  if(['stan','s'].includes(s))return show();
+  if(['rozkazy','r'].includes(s))return commands(false);
+  if(s==='pomoc')return 'Wpisz numer widocznego rozkazu albo stan, rozkazy, wyjdź.';
+  if(!/^[1-9]\d*$/.test(s)||!actions()[Number(s)-1])throw Error('To nie jest dostępny rozkaz.');
+  order(actions()[Number(s)-1]);return finish?show():null;
+ }
+ function audit(){return {finish,draws:[...draws],events:events.map(x=>({...x})),tape:tape.map(x=>({...x}))};}
+ return {show,commands,step,actions,order,fact,label,audit};
+}
+module.exports={create,dist};
+
+},
+"app/przy-mnie-scenariusze.cjs":function(module,exports,require){
+'use strict';
+
+const setup=[
+ ['Lena','shield','C2',10],['Ira','pike','C3',9],['Miran','bow','B1',7],['Nera','hammer','C5',9],['Ada','caster','B5',7],
+ ['Wit','shield','F1',8],['Ruda','bow','F2',7],['Grot','hammer','D2',8],['Kuna','pike','F5',8],['Sroka','caster','G5',6],['Borys','sword','E5',8]
+];
+const noun={Lena:'Lenę',Ira:'Irę',Miran:'Mirana',Nera:'Nerę',Ada:'Adę',Wit:'Wita',Ruda:'Rudą',Grot:'Grota',Kuna:'Kunę',Sroka:'Srokę',Borys:'Borysa'};
+const mala={
+ name:'Przy mnie',width:8,height:6,walls:['D3','E4'],
+ player:setup.slice(0,5),enemy:setup.slice(5),noun
+};
+
+// Dwa otwarte ramiona, wspólne przejście. Przeszkody utrudniają ruch, nie zatrzymują strzałów.
+const srednia={
+ name:'Przerzuć osłonę',width:13,height:9,
+ walls:['F2','E4','G4','G6','J5','J7','K6'],
+ player:[
+  ['Lena','shield','F4',10],['Ira','pike','F3',9],['Miran','bow','D2',7],['Nera','hammer','F5',9],
+  ['Ada','caster','E6',7],['Bogna','sword','H8',8],['Tola','pike','J8',8],['Olek','bow','E3',7]
+ ],
+ enemy:[
+  ['Wit','shield','H2',8],['Ruda','bow','G2',7],['Grot','hammer','G5',8],
+  ['Kuna','pike','H5',8],['Sroka','caster','K2',6],['Borys','sword','K8',8],
+  ['Łata','sword','G3',8],['Kret','pike','H7',8],['Jaga','caster','I7',6],
+  ['Cis','bow','H4',7],['Żar','hammer','I8',8],['Dzik','sword','J3',8]
+ ],
+ noun:{...noun,Bogna:'Bognę',Tola:'Tolę',Olek:'Olka',Łata:'Łatę',Kret:'Kreta',
+       Jaga:'Jagę',Cis:'Cisa',Żar:'Żara',Dzik:'Dzika'}
+};
+module.exports={mala,srednia};
+
+}},edges={"app/przy-mnie-scenariusze.cjs":{},"app/przy-mnie.cjs":{"./przy-mnie-scenariusze.cjs":"app/przy-mnie-scenariusze.cjs"},"app/przy-mnie-screen.cjs":{"./przy-mnie.cjs":"app/przy-mnie.cjs"}},cache=Object.create(null);function get(id){if(cache[id])return cache[id].exports;const m=cache[id]={exports:{}};registry[id](m,m.exports,dep=>get(edges[id][dep]));return m.exports;}return get("app/przy-mnie-screen.cjs");})().boot();</script></body></html>

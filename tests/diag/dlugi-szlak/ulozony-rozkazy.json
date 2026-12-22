@@ -1,0 +1,519 @@
+[
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "travel",
+    "to": "ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "houseCollect"
+  },
+  {
+    "type": "repairSquad",
+    "cost": 4
+  },
+  {
+    "type": "swapHome",
+    "stay": "dobek"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "dobek"
+  },
+  {
+    "type": "place",
+    "id": "miran",
+    "slot": 1
+  },
+  {
+    "type": "place",
+    "id": "runa",
+    "slot": 2
+  },
+  {
+    "type": "place",
+    "id": "dobek",
+    "slot": 5
+  },
+  {
+    "type": "houseRefuel"
+  },
+  {
+    "type": "houseRefuel"
+  },
+  {
+    "type": "moveHome",
+    "to": "mill",
+    "pause": true
+  },
+  {
+    "type": "wardPledge",
+    "place": "south",
+    "offerId": "southern-ford"
+  },
+  {
+    "type": "accept",
+    "offerId": "southern-ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "runa",
+    "to": "C4"
+  },
+  {
+    "type": "guard",
+    "actor": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "dobek",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "runa"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "runa",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "runa"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "runa"
+  },
+  {
+    "type": "rescue",
+    "actor": "miran",
+    "target": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "dobek"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "dobek"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "dobek"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "dobek"
+  },
+  {
+    "type": "disengage",
+    "actor": "dobek",
+    "to": "C4"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D5"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "dobek"
+  },
+  {
+    "type": "rescue",
+    "actor": "miran",
+    "target": "dobek"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "miran"
+  },
+  {
+    "type": "retreat"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "travel",
+    "to": "mill"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "houseCollect"
+  },
+  {
+    "type": "repairSquad",
+    "cost": 6
+  },
+  {
+    "type": "swapHome",
+    "stay": "runa"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "runa"
+  },
+  {
+    "type": "wardPledge",
+    "place": "mill",
+    "offerId": "salt-return"
+  },
+  {
+    "type": "accept",
+    "offerId": "salt-return"
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C3"
+  },
+  {
+    "type": "pickup",
+    "actor": "miran",
+    "parcel": "flask"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "D5"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:0",
+    "parcel": "barrel"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "F4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "disengage",
+    "actor": "miran",
+    "to": "B4"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "dobek",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "D4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "handoff",
+    "actor": "miran",
+    "target": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "runa"
+  },
+  {
+    "type": "deliver",
+    "actor": "runa"
+  },
+  {
+    "type": "handoff",
+    "actor": "foe:0",
+    "target": "foe:1"
+  },
+  {
+    "type": "retreat"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "swapHome",
+    "stay": "dobek"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "dobek"
+  }
+]

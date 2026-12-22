@@ -1,0 +1,407 @@
+{
+  "id": "ochrona",
+  "seed": 36,
+  "actions": [
+    {
+      "step": 1,
+      "round": 1,
+      "side": "player",
+      "type": "move",
+      "actor": "Lena",
+      "to": "D5",
+      "comment": "Lena idzie na D5."
+    },
+    {
+      "step": 2,
+      "round": 1,
+      "side": "player",
+      "type": "attack",
+      "actor": "Lena",
+      "target": "Płotka",
+      "at": "F5",
+      "comment": "Lena atakuje przeciwnika Płotka na F5."
+    },
+    {
+      "step": 3,
+      "round": 1,
+      "side": "enemy",
+      "type": "move",
+      "actor": "Rudy",
+      "to": "D4",
+      "comment": "Poczekaj na automatyczny ruch przeciwnika Rudy.",
+      "frame": "ruch-wroga"
+    },
+    {
+      "step": 4,
+      "round": 1,
+      "side": "enemy",
+      "type": "attack",
+      "actor": "Rudy",
+      "target": "Lena",
+      "at": "D5",
+      "hp": 0,
+      "armor": 2,
+      "hit": "graze",
+      "comment": "Poczekaj na automatyczny cios przeciwnika Rudy.",
+      "frame": "cios-wroga"
+    },
+    {
+      "step": 5,
+      "round": 1,
+      "side": "player",
+      "type": "move",
+      "actor": "Miran",
+      "to": "C4",
+      "comment": "Miran idzie na C4."
+    },
+    {
+      "step": 6,
+      "round": 1,
+      "side": "player",
+      "type": "attack",
+      "actor": "Miran",
+      "target": "Rudy",
+      "at": "D4",
+      "comment": "Miran atakuje przeciwnika Rudy na D4."
+    },
+    {
+      "step": 7,
+      "round": 1,
+      "side": "enemy",
+      "type": "move",
+      "actor": "Płotka",
+      "to": "D3",
+      "comment": "Poczekaj na automatyczny ruch przeciwnika Płotka."
+    },
+    {
+      "step": 8,
+      "round": 1,
+      "side": "enemy",
+      "type": "attack",
+      "actor": "Płotka",
+      "target": "Miran",
+      "at": "C4",
+      "hp": 0,
+      "armor": 0,
+      "hit": "miss",
+      "comment": "Poczekaj na automatyczny cios przeciwnika Płotka."
+    },
+    {
+      "step": 9,
+      "round": 1,
+      "side": "player",
+      "type": "move",
+      "actor": "Ira",
+      "to": "C3",
+      "comment": "Ira idzie na C3."
+    },
+    {
+      "step": 10,
+      "round": 1,
+      "side": "player",
+      "type": "guard",
+      "actor": "Ira",
+      "comment": "Ira osłania się."
+    },
+    {
+      "step": 11,
+      "round": 2,
+      "side": "player",
+      "type": "attack",
+      "actor": "Ira",
+      "target": "Płotka",
+      "at": "D3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 12,
+      "round": 2,
+      "side": "enemy",
+      "type": "attack",
+      "actor": "Rudy",
+      "target": "Miran",
+      "at": "C4",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 13,
+      "round": 2,
+      "side": "player",
+      "type": "attack",
+      "actor": "Lena",
+      "target": "Płotka",
+      "at": "D3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 14,
+      "round": 2,
+      "side": "enemy",
+      "type": "attack",
+      "actor": "Płotka",
+      "target": "Ira",
+      "at": "C3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 15,
+      "round": 2,
+      "side": "player",
+      "type": "guard",
+      "actor": "Miran",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 16,
+      "round": 3,
+      "side": "player",
+      "type": "attack",
+      "actor": "Lena",
+      "target": "Rudy",
+      "at": "D4",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 17,
+      "round": 3,
+      "side": "enemy",
+      "type": "attack",
+      "actor": "Rudy",
+      "target": "Miran",
+      "at": "C4",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 18,
+      "round": 3,
+      "side": "player",
+      "type": "attack",
+      "actor": "Ira",
+      "target": "Płotka",
+      "at": "D3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 19,
+      "round": 3,
+      "side": "player",
+      "type": "attack",
+      "actor": "Miran",
+      "target": "Rudy",
+      "at": "D4",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 20,
+      "round": 4,
+      "side": "player",
+      "type": "move",
+      "actor": "Miran",
+      "to": "D3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 21,
+      "round": 4,
+      "side": "player",
+      "type": "guard",
+      "actor": "Miran",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 22,
+      "round": 4,
+      "side": "enemy",
+      "type": "move",
+      "actor": "Łata",
+      "to": "G3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 23,
+      "round": 4,
+      "side": "enemy",
+      "type": "guard",
+      "actor": "Łata",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 24,
+      "round": 4,
+      "side": "player",
+      "type": "move",
+      "actor": "Ira",
+      "to": "B1",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 25,
+      "round": 4,
+      "side": "player",
+      "type": "guard",
+      "actor": "Ira",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 26,
+      "round": 4,
+      "side": "player",
+      "type": "move",
+      "actor": "Lena",
+      "to": "D4",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 27,
+      "round": 4,
+      "side": "player",
+      "type": "guard",
+      "actor": "Lena",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 28,
+      "round": 5,
+      "side": "player",
+      "type": "move",
+      "actor": "Miran",
+      "to": "F3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 29,
+      "round": 5,
+      "side": "player",
+      "type": "attack",
+      "actor": "Miran",
+      "target": "Łata",
+      "at": "G3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 30,
+      "round": 5,
+      "side": "enemy",
+      "type": "attack",
+      "actor": "Łata",
+      "target": "Miran",
+      "at": "F3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 31,
+      "round": 5,
+      "side": "player",
+      "type": "move",
+      "actor": "Lena",
+      "to": "E4",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 32,
+      "round": 5,
+      "side": "player",
+      "type": "attack",
+      "actor": "Lena",
+      "target": "Łata",
+      "at": "G3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 33,
+      "round": 5,
+      "side": "player",
+      "type": "move",
+      "actor": "Ira",
+      "to": "A3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 34,
+      "round": 5,
+      "side": "player",
+      "type": "guard",
+      "actor": "Ira",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 35,
+      "round": 6,
+      "side": "player",
+      "type": "attack",
+      "actor": "Miran",
+      "target": "Łata",
+      "at": "G3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 36,
+      "round": 6,
+      "side": "enemy",
+      "type": "attack",
+      "actor": "Łata",
+      "target": "Miran",
+      "at": "F3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 37,
+      "round": 6,
+      "side": "player",
+      "type": "attack",
+      "actor": "Lena",
+      "target": "Łata",
+      "at": "G3",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 38,
+      "round": 6,
+      "side": "player",
+      "type": "move",
+      "actor": "Ira",
+      "to": "B4",
+      "comment": "Legalny rozkaz kalibracyjny."
+    },
+    {
+      "step": 39,
+      "round": 6,
+      "side": "player",
+      "type": "guard",
+      "actor": "Ira",
+      "comment": "Legalny rozkaz kalibracyjny."
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "actor": "Lena",
+      "target": "Płotka",
+      "at": "D3",
+      "kind": "dziala",
+      "count": 1,
+      "eligible": true,
+      "bonus": 8
+    },
+    {
+      "after": 10,
+      "actor": "Lena",
+      "target": "Rudy",
+      "at": "D4",
+      "kind": "reset",
+      "count": 0,
+      "eligible": true,
+      "bonus": 0
+    },
+    {
+      "after": 39,
+      "actor": "Miran",
+      "target": "Łata",
+      "at": "G3",
+      "kind": "niska",
+      "count": 0,
+      "eligible": false,
+      "bonus": 0
+    }
+  ]
+}

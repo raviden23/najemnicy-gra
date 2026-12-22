@@ -1,0 +1,130 @@
+[
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "accept",
+    "offerId": "southern-ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "D5"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "F5"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:2"
+  }
+]

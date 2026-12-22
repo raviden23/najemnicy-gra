@@ -1,0 +1,203 @@
+[
+  {
+    "type": "begin"
+  },
+  {
+    "type": "disengage",
+    "actor": "lena",
+    "to": "B4"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E5"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:1",
+    "parcel": "seal"
+  },
+  {
+    "type": "move",
+    "actor": "nera",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:0"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:0",
+    "to": "C4"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C5"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:0",
+    "parcel": "ledger"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C4"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:2",
+    "parcel": "ledger"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:2"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "nera"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:1",
+    "to": "C2"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:2"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:2",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:2"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:1",
+    "to": "C1"
+  },
+  {
+    "type": "move",
+    "actor": "nera",
+    "to": "D3"
+  },
+  {
+    "type": "pickup",
+    "actor": "nera",
+    "parcel": "ledger"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "C4"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "nera",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "nera",
+    "target": "foe:1"
+  },
+  {
+    "type": "deliver",
+    "actor": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "B3"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D3"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "handoff",
+    "actor": "nera",
+    "target": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "B2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "deliver",
+    "actor": "lena"
+  },
+  {
+    "type": "closeReport"
+  }
+]

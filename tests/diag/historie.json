@@ -1,0 +1,700 @@
+[
+  {
+    "name": "D3",
+    "opts": {
+      "name": "Pod wspólną banderą",
+      "seed": 246013,
+      "homeMode": "mobile",
+      "stewardship": true,
+      "settlement": "crew"
+    },
+    "orders": [
+      {
+        "type": "hire",
+        "id": "nera"
+      },
+      {
+        "type": "accept",
+        "offerId": "first-ford"
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "lena",
+        "to": "D5"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "C3"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "C4"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "nera",
+        "to": "B4"
+      },
+      {
+        "type": "attack",
+        "actor": "nera",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E3"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "disengage",
+        "actor": "miran",
+        "to": "C5"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "D3"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "nera",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "nera"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "lena"
+      },
+      {
+        "type": "disengage",
+        "actor": "lena",
+        "to": "E5"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "lena"
+      },
+      {
+        "type": "guard",
+        "actor": "nera"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "nera"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "D5"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "lena"
+      },
+      {
+        "type": "disengage",
+        "actor": "lena",
+        "to": "F5"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "lena"
+      },
+      {
+        "type": "guard",
+        "actor": "nera"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "nera"
+      },
+      {
+        "type": "guard",
+        "actor": "lena"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "lena"
+      },
+      {
+        "type": "guard",
+        "actor": "nera"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "nera"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "guard",
+        "actor": "lena"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "lena"
+      },
+      {
+        "type": "guard",
+        "actor": "nera"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "nera"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      }
+    ]
+  },
+  {
+    "name": "501",
+    "opts": {
+      "name": "Próba wsparcia",
+      "seed": 501
+    },
+    "orders": [
+      {
+        "type": "hire",
+        "id": "ira"
+      },
+      {
+        "type": "accept",
+        "offerId": "first-ford"
+      },
+      {
+        "type": "tick",
+        "hours": 6
+      },
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "D3"
+      },
+      {
+        "type": "guard",
+        "actor": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "lena",
+        "to": "C4"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "lena"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "C5"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E2"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "D5"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E1"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      {
+        "type": "disengage",
+        "actor": "foe:1",
+        "to": "E5"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E4"
+      },
+      {
+        "type": "rescue",
+        "actor": "foe:0",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "D4"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "E3"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:0"
+      },
+      {
+        "type": "disengage",
+        "actor": "foe:0",
+        "to": "F5"
+      },
+      {
+        "type": "move",
+        "actor": "lena",
+        "to": "D5"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "E4"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "disengage",
+        "actor": "miran",
+        "to": "F3"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "E4"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:0"
+      }
+    ]
+  },
+  {
+    "name": "521",
+    "opts": {
+      "name": "Próba wsparcia",
+      "seed": 521
+    },
+    "orders": [
+      {
+        "type": "hire",
+        "id": "ira"
+      },
+      {
+        "type": "accept",
+        "offerId": "first-ford"
+      },
+      {
+        "type": "tick",
+        "hours": 6
+      },
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "D3"
+      },
+      {
+        "type": "guard",
+        "actor": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "lena",
+        "to": "C4"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "lena"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "C5"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E2"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "D5"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E1"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      {
+        "type": "disengage",
+        "actor": "foe:1",
+        "to": "E5"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E4"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "ira"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "rescue",
+        "actor": "foe:0",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "E3"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "ira"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E5"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      }
+    ]
+  }
+]

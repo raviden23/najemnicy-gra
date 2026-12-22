@@ -1,0 +1,829 @@
+{
+  "schema": 1,
+  "seed": 36,
+  "title": "Pierwsza przeprawa",
+  "start": "Zagraj",
+  "hover": {
+    "enemy": {
+      "hex": "F3",
+      "name": "Rudy"
+    },
+    "merc": {
+      "hex": "B5",
+      "name": "Lena"
+    },
+    "family": {
+      "hex": "B4"
+    },
+    "guard": "Osłoń się"
+  },
+  "scenarios": [
+    {
+      "id": "przeprawa",
+      "outcome": "win",
+      "ending": "Wygrałeś, bo wszystkie trzy grupy rodzin dotarły na drugi brzeg.",
+      "actions": [
+        {
+          "step": 1,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Lena",
+          "to": "D5",
+          "comment": "Natywna czynność Lena: move."
+        },
+        {
+          "step": 2,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "at": "F5",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Lena: attack."
+        },
+        {
+          "step": 3,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Rudy",
+          "to": "D4",
+          "comment": "Natywna czynność Rudy: move.",
+          "frame": "ruch-wroga"
+        },
+        {
+          "step": 4,
+          "round": 1,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "at": "D5",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Rudy: attack.",
+          "frame": "cios-wroga"
+        },
+        {
+          "step": 5,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Ira",
+          "to": "D3",
+          "comment": "Natywna czynność Ira: move."
+        },
+        {
+          "step": 6,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "at": "D4",
+          "target": "Rudy",
+          "targetId": "foe:0",
+          "comment": "Natywna czynność Ira: attack."
+        },
+        {
+          "step": 7,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Płotka",
+          "to": "E3",
+          "comment": "Natywna czynność Płotka: move."
+        },
+        {
+          "step": 8,
+          "round": 1,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 9,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "C4",
+          "comment": "Natywna czynność Miran: move."
+        },
+        {
+          "step": 10,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "D4",
+          "target": "Rudy",
+          "targetId": "foe:0",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 11,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "D4",
+          "target": "Rudy",
+          "targetId": "foe:0",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 12,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Rudy: attack."
+        },
+        {
+          "step": 13,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "at": "D4",
+          "target": "Rudy",
+          "targetId": "foe:0",
+          "comment": "Natywna czynność Ira: attack."
+        },
+        {
+          "step": 14,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 15,
+          "round": 2,
+          "side": "player",
+          "type": "move",
+          "actor": "Lena",
+          "to": "D4",
+          "comment": "Natywna czynność Lena: move."
+        },
+        {
+          "step": 16,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Lena: attack."
+        },
+        {
+          "step": 17,
+          "round": 3,
+          "side": "player",
+          "type": "lead",
+          "actor": "Lena",
+          "to": "D3",
+          "group": 1,
+          "comment": "Natywna czynność Lena: lead."
+        },
+        {
+          "step": 18,
+          "round": 3,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 19,
+          "round": 3,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Ira: attack."
+        },
+        {
+          "step": 20,
+          "round": 3,
+          "side": "player",
+          "type": "lead",
+          "actor": "Miran",
+          "to": "D3",
+          "group": 1,
+          "comment": "Natywna czynność Miran: lead."
+        },
+        {
+          "step": 21,
+          "round": 4,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Lena: attack."
+        },
+        {
+          "step": 22,
+          "round": 4,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 23,
+          "round": 4,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Ira: attack."
+        },
+        {
+          "step": 24,
+          "round": 4,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Łata",
+          "to": "G3",
+          "comment": "Natywna czynność Łata: move."
+        },
+        {
+          "step": 25,
+          "round": 4,
+          "side": "enemy",
+          "type": "guard",
+          "actor": "Łata",
+          "comment": "Natywna czynność Łata: guard."
+        },
+        {
+          "step": 26,
+          "round": 4,
+          "side": "player",
+          "type": "lead",
+          "actor": "Miran",
+          "to": "D3",
+          "group": 2,
+          "comment": "Natywna czynność Miran: lead."
+        },
+        {
+          "step": 27,
+          "round": 5,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Lena: attack."
+        },
+        {
+          "step": 28,
+          "round": 5,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Łata",
+          "to": "E3",
+          "comment": "Natywna czynność Łata: move."
+        },
+        {
+          "step": 29,
+          "round": 5,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Łata: attack."
+        },
+        {
+          "step": 30,
+          "round": 5,
+          "side": "player",
+          "type": "rescue",
+          "actor": "Miran",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Miran: rescue."
+        },
+        {
+          "step": 31,
+          "round": 6,
+          "side": "player",
+          "type": "lead",
+          "actor": "Lena",
+          "to": "D3",
+          "group": 3,
+          "comment": "Natywna czynność Lena: lead."
+        },
+        {
+          "step": 32,
+          "round": 6,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Łata: attack."
+        },
+        {
+          "step": 33,
+          "round": 6,
+          "side": "player",
+          "type": "lead",
+          "actor": "Miran",
+          "to": "D3",
+          "group": 3,
+          "comment": "Natywna czynność Miran: lead."
+        },
+        {
+          "step": 34,
+          "round": 7,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "D3",
+          "comment": "Natywna czynność Miran: move."
+        },
+        {
+          "step": 35,
+          "round": 7,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "E3",
+          "target": "Łata",
+          "targetId": "foe:2",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 36,
+          "round": 7,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Łata: attack."
+        },
+        {
+          "step": 37,
+          "round": 7,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "at": "E3",
+          "target": "Łata",
+          "targetId": "foe:2",
+          "comment": "Natywna czynność Lena: attack."
+        }
+      ]
+    },
+    {
+      "id": "porazka",
+      "outcome": "loss",
+      "ending": "Zapadł zmrok, zanim wszystkie rodziny dotarły na drugi brzeg: 0 z 3.",
+      "actions": [
+        {
+          "step": 1,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Lena",
+          "to": "D5",
+          "comment": "Natywna czynność Lena: move."
+        },
+        {
+          "step": 2,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Lena",
+          "at": "F5",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Lena: attack."
+        },
+        {
+          "step": 3,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Rudy",
+          "to": "D4",
+          "comment": "Natywna czynność Rudy: move."
+        },
+        {
+          "step": 4,
+          "round": 1,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "at": "D5",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Rudy: attack."
+        },
+        {
+          "step": 5,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Ira",
+          "to": "D3",
+          "comment": "Natywna czynność Ira: move."
+        },
+        {
+          "step": 6,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Ira",
+          "at": "D4",
+          "target": "Rudy",
+          "targetId": "foe:0",
+          "comment": "Natywna czynność Ira: attack."
+        },
+        {
+          "step": 7,
+          "round": 1,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Płotka",
+          "to": "E3",
+          "comment": "Natywna czynność Płotka: move."
+        },
+        {
+          "step": 8,
+          "round": 1,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 9,
+          "round": 1,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "C4",
+          "comment": "Natywna czynność Miran: move."
+        },
+        {
+          "step": 10,
+          "round": 1,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "D4",
+          "target": "Rudy",
+          "targetId": "foe:0",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 11,
+          "round": 2,
+          "side": "player",
+          "type": "lead",
+          "actor": "Ira",
+          "to": "D3",
+          "group": 1,
+          "comment": "Natywna czynność Ira: lead."
+        },
+        {
+          "step": 12,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Rudy",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Rudy: attack."
+        },
+        {
+          "step": 13,
+          "round": 2,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "D4",
+          "target": "Rudy",
+          "targetId": "foe:0",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 14,
+          "round": 2,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 15,
+          "round": 2,
+          "side": "player",
+          "type": "move",
+          "actor": "Lena",
+          "to": "D4",
+          "comment": "Natywna czynność Lena: move."
+        },
+        {
+          "step": 16,
+          "round": 2,
+          "side": "player",
+          "type": "lead",
+          "actor": "Lena",
+          "to": "D3",
+          "group": 1,
+          "comment": "Natywna czynność Lena: lead."
+        },
+        {
+          "step": 17,
+          "round": 3,
+          "side": "player",
+          "type": "lead",
+          "actor": "Ira",
+          "to": "D3",
+          "group": 2,
+          "comment": "Natywna czynność Ira: lead."
+        },
+        {
+          "step": 18,
+          "round": 3,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 19,
+          "round": 3,
+          "side": "player",
+          "type": "lead",
+          "actor": "Miran",
+          "to": "D3",
+          "group": 2,
+          "comment": "Natywna czynność Miran: lead."
+        },
+        {
+          "step": 20,
+          "round": 4,
+          "side": "player",
+          "type": "lead",
+          "actor": "Ira",
+          "to": "D3",
+          "group": 3,
+          "comment": "Natywna czynność Ira: lead."
+        },
+        {
+          "step": 21,
+          "round": 4,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 22,
+          "round": 4,
+          "side": "player",
+          "type": "lead",
+          "actor": "Lena",
+          "to": "D3",
+          "group": 3,
+          "comment": "Natywna czynność Lena: lead."
+        },
+        {
+          "step": 23,
+          "round": 4,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Łata",
+          "to": "F4",
+          "comment": "Natywna czynność Łata: move."
+        },
+        {
+          "step": 24,
+          "round": 4,
+          "side": "enemy",
+          "type": "guard",
+          "actor": "Łata",
+          "comment": "Natywna czynność Łata: guard."
+        },
+        {
+          "step": 25,
+          "round": 4,
+          "side": "player",
+          "type": "rescue",
+          "actor": "Miran",
+          "at": "D3",
+          "target": "Ira",
+          "targetId": "ira",
+          "comment": "Natywna czynność Miran: rescue."
+        },
+        {
+          "step": 26,
+          "round": 5,
+          "side": "player",
+          "type": "move",
+          "actor": "Miran",
+          "to": "D3",
+          "comment": "Natywna czynność Miran: move."
+        },
+        {
+          "step": 27,
+          "round": 5,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 28,
+          "round": 5,
+          "side": "enemy",
+          "type": "move",
+          "actor": "Łata",
+          "to": "E4",
+          "comment": "Natywna czynność Łata: move."
+        },
+        {
+          "step": 29,
+          "round": 5,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Łata: attack."
+        },
+        {
+          "step": 30,
+          "round": 5,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 31,
+          "round": 6,
+          "side": "player",
+          "type": "lead",
+          "actor": "Lena",
+          "to": "D3",
+          "group": 3,
+          "comment": "Natywna czynność Lena: lead."
+        },
+        {
+          "step": 32,
+          "round": 6,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Łata: attack."
+        },
+        {
+          "step": 33,
+          "round": 6,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 34,
+          "round": 6,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 35,
+          "round": 7,
+          "side": "player",
+          "type": "lead",
+          "actor": "Lena",
+          "to": "D3",
+          "group": 3,
+          "comment": "Natywna czynność Lena: lead."
+        },
+        {
+          "step": 36,
+          "round": 7,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Łata: attack."
+        },
+        {
+          "step": 37,
+          "round": 7,
+          "side": "player",
+          "type": "lead",
+          "actor": "Miran",
+          "to": "D3",
+          "group": 3,
+          "comment": "Natywna czynność Miran: lead."
+        },
+        {
+          "step": 38,
+          "round": 7,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Płotka",
+          "at": "D3",
+          "target": "Miran",
+          "targetId": "miran",
+          "comment": "Natywna czynność Płotka: attack."
+        },
+        {
+          "step": 39,
+          "round": 8,
+          "side": "player",
+          "type": "attack",
+          "actor": "Miran",
+          "at": "E3",
+          "target": "Płotka",
+          "targetId": "foe:1",
+          "comment": "Natywna czynność Miran: attack."
+        },
+        {
+          "step": 40,
+          "round": 8,
+          "side": "enemy",
+          "type": "attack",
+          "actor": "Łata",
+          "at": "D4",
+          "target": "Lena",
+          "targetId": "lena",
+          "comment": "Natywna czynność Łata: attack."
+        }
+      ]
+    }
+  ]
+}

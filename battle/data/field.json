@@ -1,0 +1,320 @@
+{
+  "millTrace": {
+    "offerId": "first-recover",
+    "route": ["B3","C3","C4","D4","E4","E5"]
+  },
+  "columns": 9,
+  "rows": 7,
+  "starts": [
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+  ],
+  "foes": [
+    "F3",
+    "F5",
+    "G2",
+    "G6",
+    "H4",
+    "H1",
+    "H7",
+    "I3"
+  ],
+  "terrains": {
+    "crossing": {
+      "blocked": [
+        "D1",
+        "D2",
+        "D6",
+        "D7"
+      ],
+      "mud": [
+        "C2",
+        "D4",
+        "E5",
+        "C6"
+      ],
+      "vein": [
+        "B3",
+        "C3",
+        "D3",
+        "E3",
+        "D4",
+        "D5",
+        "E4"
+      ]
+    },
+    "mill": {
+      "blocked": [
+        "E1",
+        "E2",
+        "E6",
+        "E7",
+        "G4"
+      ],
+      "mud": [
+        "D2",
+        "F6",
+        "H3"
+      ],
+      "soft": [
+        "C3",
+        "C6",
+        "D5"
+      ],
+      "vein": [
+        "B3",
+        "C3",
+        "C4",
+        "D4",
+        "E4",
+        "E5",
+        "F5",
+        "G5",
+        "H4"
+      ]
+    },
+    "road": {
+      "blocked": [
+        "E4",
+        "F1",
+        "F7"
+      ],
+      "mud": [
+        "C1",
+        "C7",
+        "F4"
+      ],
+      "soft": [
+        "C6",
+        "D5"
+      ],
+      "vein": [
+        "B3",
+        "C3",
+        "C2",
+        "D2",
+        "E2",
+        "B5",
+        "C5",
+        "C6",
+        "D6",
+        "E6",
+        "C4",
+        "D4"
+      ]
+    }
+  },
+  "missions": {
+    "ford": {
+      "objective": "D3",
+      "checkpoints": [
+        1,
+        3,
+        5
+      ],
+      "limit": 5
+    },
+    "recover": {
+      "limit": 7,
+      "starts": [
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "foes": [
+        "C5",
+        "H5",
+        "G2",
+        "G6",
+        "H2",
+        "H6",
+        "I5",
+        "I2"
+      ],
+      "foeGear": [
+        {
+          "armorId": "plate"
+        }
+      ],
+      "gates": {
+        "player": "B3",
+        "enemy": "C1"
+      },
+      "parcels": [
+        {
+          "id": "ledger",
+          "name": "Lista dłużników",
+          "at": "C4",
+          "mass": 1,
+          "icon": "ScrollText"
+        },
+        {
+          "id": "seal",
+          "name": "Matryca",
+          "at": "E5",
+          "mass": 1,
+          "icon": "Stamp"
+        }
+      ]
+    },
+    "toll": {
+      "targets": [
+        "D2",
+        "D6"
+      ],
+      "checkpoints": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "limit": 5,
+      "foes": [
+        "F2",
+        "H6",
+        "G3",
+        "H5",
+        "H4",
+        "H1",
+        "I6",
+        "I3"
+      ]
+    },
+    "relief": {
+      "objective": "C4",
+      "checkpoints": [
+        2,
+        3
+      ],
+      "limit": 3,
+      "required": 1,
+      "foes": [
+        "G3",
+        "G5",
+        "G2",
+        "G6",
+        "H4",
+        "H1",
+        "H7",
+        "I3"
+      ],
+      "maxFoes": 2
+    }
+  },
+  "variants": {
+    "salt-return": {
+      "missionId": "recover",
+      "title": "saltReturn",
+      "foes": [
+        "D6",
+        "F3",
+        "H6",
+        "H2",
+        "H4",
+        "I2",
+        "I4",
+        "I6"
+      ],
+      "foeGear": [
+        {
+          "armorId": "plate"
+        }
+      ],
+      "gates": {
+        "player": "B5",
+        "enemy": "B1"
+      },
+      "vein": [
+        "B5",
+        "C5",
+        "D5",
+        "E5",
+        "F5",
+        "G5",
+        "B3",
+        "C3",
+        "D3",
+        "E3"
+      ],
+      "parcels": [
+        {
+          "id": "barrel",
+          "name": "Beczka na solankę",
+          "at": "D5",
+          "mass": 2,
+          "icon": "Barrel"
+        },
+        {
+          "id": "flask",
+          "name": "Bukłak",
+          "at": "C3",
+          "mass": 1,
+          "icon": "Amphora"
+        }
+      ]
+    },
+    "sealed-recovery": {
+      "missionId": "recover",
+      "title": "sealedRecovery",
+      "foes": [
+        "F3",
+        "F5",
+        "H6",
+        "H2",
+        "H4",
+        "I2",
+        "I4",
+        "I6"
+      ],
+      "foeGear": [
+        {
+          "armorId": "mail"
+        }
+      ],
+      "gates": {
+        "player": "B4",
+        "enemy": "G5"
+      },
+      "vein": [
+        "B4",
+        "C4",
+        "C3",
+        "D3",
+        "E3",
+        "C5",
+        "C6",
+        "D6",
+        "E5",
+        "F5",
+        "G5"
+      ],
+      "parcels": [
+        {
+          "id": "seal",
+          "name": "Matryca",
+          "at": "D3",
+          "mass": 1,
+          "icon": "Stamp"
+        },
+        {
+          "id": "prints",
+          "name": "Plik odcisków",
+          "at": "D6",
+          "mass": 1,
+          "icon": "Files"
+        }
+      ]
+    }
+  }
+}

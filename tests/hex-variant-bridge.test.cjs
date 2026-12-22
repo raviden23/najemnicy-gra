@@ -1,0 +1,52 @@
+'use strict';
+const {test}=require('node:test'),A=require('node:assert/strict'),{create}=require('../app/hex-core.cjs');
+const {scenario,createCombo,describeBridgeEvent}=require('../app/hex-variant-bridge.cjs');
+const {makeBridge}=require('../app/hex-combo-kladka.cjs');
+const player=(id,q,r,w,s)=>[id,'player',q,r,w,30,0,s];
+const enemy=(id,q,r,w,s)=>[id,'enemy',q,r,w,30,0,s];
+const site='3,2';
+const fixture={...scenario,width:10,height:7,enemyGroups:[],equipment:{},skills:{},bridgeSites:[site],obstacles:[site],mages:{Mag:{manaMax:5}},units:[player('Mag',2,2,'dagger',100),player('Osłona',2,3,'hammer',30),enemy('Wróg',9,6,'dagger',7)]};
+const make=(s=fixture)=>create({seed:36,scenario:s,comboFactory:createCombo});
+const action=(g,k,t)=>g.actions().find(x=>x.type===k&&(t===undefined||x.to===t));
+const step=(g,k,t)=>{const c=action(g,k,t);A.ok(c,k+' '+String(t));g.step(String(g.idFor(c)));};
+const mark=g=>g.fact().cells.find(c=>c.id===site).bridge;
+const wait=(g,p)=>{for(let i=0;i<20&&!p()&&!g.fact().finish;i++)step(g,'end');A.ok(p(),'Nie powstał oczekiwany stan.');};
+const open=g=>{step(g,'prepare',site);A.equal(mark(g),undefined);wait(g,()=>!!mark(g));};
+const position=g=>g.fact().units.find(u=>u.id===g.fact().active)?.at;
+const observed=g=>({f:g.fact(),draws:g.audit().draws});
+test('podgląd nie stawia kładki, a zapowiedź nikomu nie publikuje koordynatów',()=>{
+ const g=make(),c=action(g,'prepare',site), before=observed(g);A.ok(c);
+ A.match(g.preview(c).spell.aftereffect,/dla obu stron/);A.deepEqual(observed(g),before);
+ step(g,'prepare',site);
+ const preparing=g.fact().units.find(u=>u.id==='Mag').magic.preparing;
+ const ev=g.fact().events.find(e=>e.type==='spellPrepare'&&e.actor==='Mag');
+ A.ok(!Object.hasOwn(preparing,'to')&&!Object.hasOwn(preparing,'target'));
+ A.ok(!Object.hasOwn(ev,'to')&&!Object.hasOwn(ev,'target'));
+ A.equal(mark(g),undefined);
+});
+test('cofalne wejście i wyjście przywraca PA, pozycję, dziennik, rzut i termin kładki',()=>{
+ const g=make();open(g);
+ const approach=observed(g), expiry=mark(g).expiresAt;
+ step(g,'move',site);A.equal(position(g),site);
+ A.ok(g.fact().events.some(e=>e.type==='bridgeCross'));
+ A.ok(action(g,'undo'));const across=observed(g);
+ step(g,'move','4,2');A.equal(position(g),'4,2');A.ok(action(g,'undo'));
+ step(g,'undo');A.deepEqual(observed(g),across);
+ step(g,'undo');A.deepEqual(observed(g),approach);A.equal(mark(g).expiresAt,expiry);
+});
+test('kładka znika pod stojącym bez zmiany pola; można zejść, ale nie wejść ponownie',()=>{
+ const g=make();open(g);step(g,'move',site);const rider=g.fact().active;
+ wait(g,()=>!mark(g)&&g.fact().active===rider);
+ A.equal(position(g),site);A.ok(!action(g,'undo'));
+ const event=g.fact().events.find(e=>e.type==='bridgeEnd');
+ A.match(describeBridgeEvent(event,String),/znika.*Wejście znów zamknięte/);
+ step(g,'move','2,2');A.ok(!action(g,'move',site));
+});
+test('zamknięcie pozostawia zwykłe obejścia, otwarcie ma inne legalne dojście',()=>{
+ const g=make(scenario),f=g.fact(), site=scenario.bridgeSites[0], branch=makeBridge(scenario.bridgeSites);
+ const actor={id:'Próbnik',at:'3,4',side:'player',hp:5};
+ const x={u:actor,units:[actor],tick:f.tick,cells:f.cells}, goals=new Set(['5,2']);
+ const plain=branch.distanceOnMap(x,actor.at,goals), shortcut=branch.distanceOnMap(x,actor.at,goals,site);
+ A.ok(Number.isFinite(plain)&&Number.isFinite(shortcut)&&plain>shortcut);
+ A.ok(f.cells.find(p=>p.id===site).obstacle);A.ok(!f.cells.find(p=>p.id===site).bridge);
+});

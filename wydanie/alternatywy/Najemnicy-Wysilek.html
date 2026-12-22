@@ -1,0 +1,174 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>Najemnicy · Wysiłek</title><style>body{margin:0;padding:10px;background:#23252d;color:#fff;font:16px system-ui}h1{font-size:1.15rem;margin:0}pre{white-space:pre-wrap;margin:8px 0;font:inherit}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:12px;height:calc(100dvh - 45px);max-width:1250px;margin:auto}.facts,.orders{min-width:0;min-height:0;overflow:auto}.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}.cell{border:1px solid #67697a;padding:3px;min-height:34px;font-size:.78rem;overflow-wrap:anywhere}.friend{background:#264853}.foe{background:#633747}.actions{display:grid;gap:4px;margin-top:8px}button,select{font:inherit;padding:5px;text-align:left;cursor:pointer}@media(max-width:720px){.layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}}</style><nav><button id="again">Nowa bitwa — szybcy</button> <button id="other">Nowa bitwa — dystans</button></nav><main class="layout"><section class="facts"><h1 id="head" tabindex="-1"></h1><pre id="info"></pre><div id="board" class="board" aria-label="Plansza 9 × 5"></div><pre id="roster"></pre></section><section class="orders"><label>Wybierz najemnika <select id="actor"></select></label><div id="actions" class="actions"></div></section></main><script>'use strict';
+const W=9,H=5;
+const kits={
+ miecz:{name:'Miecz',lo:1,hi:1,dmg:2,strong:'Ciężki cios'},
+ topor:{name:'Topór',lo:1,hi:1,dmg:3,strong:'Ciężkie cięcie'},
+ wlocznia:{name:'Włócznia',lo:1,hi:2,dmg:2,strong:'Pchnięcie'},
+ luk:{name:'Łuk',lo:2,hi:4,dmg:2,strong:'Napięta cięciwa'},
+ kostur:{name:'Kostur',lo:1,hi:2,dmg:1,strong:'Mocne uderzenie'}
+};
+const players=[['Lena','miecz',1,1,11,2],['Miran','topor',1,2,12,2],['Ira','luk',0,2,9,2],['Bor','wlocznia',1,3,11,2],['Nera','kostur',0,3,9,3]];
+const setups={
+ szybcy:[['Ruta','miecz',5,0,9,2],['Jaga','topor',5,1,10,2],['Kret','miecz',5,2,9,2],['Grot','wlocznia',6,3,10,2],['Łata','miecz',5,4,9,2],['Rosa','kostur',7,2,8,2]],
+ dystans:[['Ruta','wlocznia',5,0,9,2],['Jaga','wlocznia',5,1,10,2],['Kret','miecz',5,2,9,2],['Grot','luk',7,3,9,2],['Łata','luk',7,4,8,2],['Rosa','kostur',6,0,8,3]]
+};
+const pos=u=>String.fromCharCode(65+u.x)+(u.y+1);
+const d=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+const clamp=v=>Math.max(0,Math.min(4,v));
+function create({seed=36,name='Najemnicy',sklad='szybcy'}={}){
+ if(!Object.hasOwn(setups,sklad))throw Error('Nieznany skład przeciwnika.');
+ let rng=Number(seed)>>>0,round=1,used=0,ended=null;let tape=[],feed=[],draws=0;
+ const build=(rows,side)=>rows.map(([name,kit,x,y,hp,energy],i)=>({id:side+i,side,name,kit,x,y,hp,energy,ready:true,resting:false,misses:0}));
+ const fighters=[...build(players.map(([n,k,x,y,h,e])=>[n,k,x,y,h+2,e+1]),'p'),...build(setups[sklad],'r')];
+ const alive=u=>u.hp>0, side=s=>fighters.filter(u=>u.side===s&&alive(u)), opposite=u=>side(u.side==='p'?'r':'p');
+ const at=(x,y)=>fighters.find(u=>alive(u)&&u.x===x&&u.y===y);
+ const valid=(x,y)=>x>=0&&x<W&&y>=0&&y<H&&!at(x,y);
+ const add=line=>{feed.push(line);tape.push(line);};
+ function odds(u){
+  const weak=u.misses>=2?28:20;
+  return {hit:55,graze:weak,miss:45-weak};
+ }
+ function canHit(u,v){const k=kits[u.kit],dd=d(u,v);return dd>=k.lo&&dd<=k.hi;}
+ function moves(u){
+  const visited=new Set([u.x+','+u.y]),out=[];let queue=[u];
+  for(let dist=1;dist<=2;dist++){
+   const next=[];
+   for(const p of queue)for(const [x,y] of [[p.x+1,p.y],[p.x,p.y-1],[p.x-1,p.y],[p.x,p.y+1]]){
+    const key=x+','+y;if(visited.has(key)||!valid(x,y))continue;
+    visited.add(key);next.push({x,y});out.push({x,y});
+   }
+   queue=next;
+  }
+  return out;
+ }
+ function list(u){
+  if(!alive(u)||!u.ready)return [];
+  const out=[],k=kits[u.kit];
+  const push=(type,v,to)=>out.push({type,u,v,to});
+  for(const v of opposite(u)){
+   if(canHit(u,v)){push('hit',v);if(u.energy>=2)push('strong',v);}
+   if(u.kit==='kostur'&&u.energy>=2&&d(u,v)<=3&&v.energy>0)push('drain',v);
+  }
+  if(u.kit==='kostur'&&u.energy>=2)for(const v of side(u.side))if(v!==u&&d(u,v)<=3&&v.energy<=2)push('aid',v);
+  for(const to of moves(u))push('move',null,to);
+  if(u.energy<=2)push('rest');
+  push('wait');
+  return out;
+ }
+ function options(){return ended?[]:side('p').flatMap(list);}
+ function roll(){
+  draws++;rng=(Math.imul(rng,1664525)+1013904223)>>>0;
+  return rng%100;
+ }
+ function hit(u,v,strong){
+  const q=odds(u),r=roll(),full=r<q.hit,graze=r<q.hit+q.graze;
+  const amount=full?kits[u.kit].dmg+(strong?2:0)+(v.resting?1:0):graze?1:0;
+  u.misses=amount?0:u.misses+1;v.hp=Math.max(0,v.hp-amount);
+  add(u.name+' → '+v.name+': '+(amount?amount+' obrażeń'+(full&&v.resting?' (w trakcie odpoczynku)':''):'pudło')+(!alive(v)?'; poległ':''));
+ }
+ function act(c){
+  const {type,u,v,to}=c;
+  u.ready=false;
+  if(u.resting)u.resting=false;
+  if(['strong','aid','drain'].includes(type))u.energy-=2;
+  if(type==='hit'||type==='strong')hit(u,v,type==='strong');
+  if(type==='move'){Object.assign(u,to);add(u.name+' przechodzi na '+pos(u)+'.');}
+  if(type==='rest'){u.energy=clamp(u.energy+2);u.resting=true;add(u.name+' odpoczywa: +2 siły; mocne trafienie w odpoczywającego zada 1 obrażenie więcej.');}
+  if(type==='aid'){v.energy=clamp(v.energy+2);add(u.name+' rzuca Wytchnienie na '+v.name+': +2 siły.');}
+  if(type==='drain'){v.energy=clamp(v.energy-1);add(u.name+' rzuca Ciężkie ręce na '+v.name+': −1 siły.');}
+  if(type==='wait')add(u.name+' zostaje na miejscu.');
+  if(!side('r').length)ended='Wygrana: żaden przeciwnik nie został na nogach.';
+  else if(!side('p').length)ended='Przegrana: nikt z oddziału nie został na nogach.';
+ }
+ function enemy(){
+  const options=side('r').flatMap(list);
+  if(!options.length)return false;
+  const score=c=>{
+   const {u,v,to,type}=c;
+   if(type==='strong'||type==='hit')return 22+(v.resting?12:0)+(type==='strong'?4:0)+(v.hp<=2?5:0)-v.hp/16;
+   if(type==='drain')return v.energy>=2?21:8;
+   if(type==='aid')return v.energy===0&&side('p').some(p=>canHit(v,p))?20:6;
+   if(type==='rest')return u.energy===0?13:7;
+   if(type==='move'){
+    const ds=opposite(u),p=ds.slice().sort((x,y)=>(d(u,x)-(x.resting?2:0))-(d(u,y)-(y.resting?2:0)))[0];
+    const k=kits[u.kit],fit=q=>Math.max(0,d(q,p)-k.hi,k.lo-d(q,p));
+    return (fit(to)<fit(u)?12+fit(u)-fit(to):5)+(p.resting?1:0);
+   }
+   return -1;
+  };
+  options.sort((a,b)=>score(b)-score(a));act(options[0]);return true;
+ }
+ function label(c){
+  const {u,v,to,type}=c,q=odds(u),k=kits[u.kit];
+  const chance=q.hit+'/'+q.graze+'/'+q.miss+'% trafienie/muśnięcie/pudło';
+  if(type==='hit')return u.name+' · Uderz: '+v.name+' (0 siły; '+chance+')';
+  if(type==='strong')return u.name+' · '+k.strong+': '+v.name+' (−2 siły; +2 obrażenia przy trafieniu; '+chance+')';
+  if(type==='move')return u.name+' · Podejdź na '+pos(to)+' (bez ataku; kończy kolej)';
+  if(type==='rest')return u.name+' · Odpocznij (+2 siły; pełny cios w tę osobę +1 obrażenie)';
+  if(type==='aid')return u.name+' · Wytchnienie: '+v.name+' (−2 siły rzucającego; +2 sojusznika)';
+  if(type==='drain')return u.name+' · Ciężkie ręce: '+v.name+' (−2 siły rzucającego; −1 wroga)';
+  return u.name+' · Zostań (kończy kolej)';
+ }
+ function commands(query){
+  const only=typeof query==='string'?query.toLocaleLowerCase('pl'):null;
+  return options().flatMap((c,i)=>!only||c.u.name.toLocaleLowerCase('pl')===only?[(i+1)+'. '+label(c)]:[]).join('\n');
+ }
+ function show(){
+  if(ended)return [name+' · Koniec, runda '+round,ended,'Polegli: '+(fighters.filter(u=>u.side==='p'&&!alive(u)).map(u=>u.name).join(', ')||'nikt')+'.',...feed].join('\n');
+  const grid=['  A B C D E F G H I',...Array.from({length:H},(_,y)=>(y+1)+' '+Array.from({length:W},(_,x)=>{const u=at(x,y);return u?(u.side==='p'?'N':'w'):'.';}).join(' '))];
+  return [name+' · Wysiłek · runda '+round,'Pokonaj oddział przeciwnika. Mocna czynność używa 2 siły; odpoczynek naraża na mocniejsze trafienie.','Po dwóch pudłach część szansy następnego pudła staje się szansą muśnięcia. Nadal można chybić.',...grid,'N — najemnik, w — wróg',...fighters.filter(alive).map(u=>{
+   const ready=u.ready?' • gotowy':'',rest=u.resting?' • odpoczywa':'',k=kits[u.kit],targets=u.side==='r'&&u.ready?opposite(u).filter(v=>canHit(u,v)).map(v=>v.name):[];
+   return (u.side==='p'?'Nasz ':'Wróg ')+u.name+' '+pos(u)+' • '+k.name+' '+k.lo+'–'+k.hi+' pól • '+u.hp+' PŻ • siła '+u.energy+'/4'+ready+rest+(targets.length?' • teraz dosięga: '+targets.join(', '):'');
+  }),...feed].join('\n');
+ }
+ function step(input){
+  const key=String(input).trim().toLocaleLowerCase('pl');
+  if(key==='stan')return show();
+  if(key==='rozkazy')return commands(true);
+  if(key.startsWith('rozkazy '))return commands(key.slice(8));
+  if(key==='pomoc')return 'Wpisz numer widocznego rozkazu albo „rozkazy Imię”. Przy czynności widać koszt.';
+  const i=/^[1-9]\d*$/u.test(key)?Number(key)-1:-1,c=options()[i];
+  if(!c)throw Error('Nie ma takiego rozkazu; stan nie zmienił się.');
+  used++;feed=[];act(c);if(!ended)enemy();
+  if(!ended&&!side('p').some(u=>u.ready)){
+   while(!ended&&enemy()){}
+   if(!ended){round++;for(const u of fighters)if(alive(u))u.ready=true;}
+  }
+  return show();
+ }
+ return {show,commands,step,inspect:()=>JSON.parse(JSON.stringify({fighters,round,used,ended,draws,tape})),
+  options:()=>options().map(c=>({...c,u:{...c.u},v:c.v?{...c.v}:null,to:c.to?{...c.to}:undefined}))};
+}
+
+
+
+const q=x=>document.querySelector(x);
+let game=create({seed:36}), actor=null;
+function setup(sklad){game=create({seed:36,sklad});actor=null;draw();}
+function draw(focus=false){
+ const opts=game.options(),state=game.inspect(),lines=game.show().split('\n'),ready=[...new Set(opts.map(o=>o.u.name))];
+ q('#head').textContent=lines[0];q('#info').textContent=state.ended?lines.slice(1).join('\n'):lines.slice(1,3).join('\n');
+ q('#roster').textContent=state.ended?'':lines.slice(10).join('\n');
+ const dots=[];
+ for(let y=0;y<5;y++)for(let x=0;x<9;x++){
+  const u=state.fighters.find(f=>f.x===x&&f.y===y&&f.hp>0);
+  const el=document.createElement('span');el.className='cell '+(u?.side==='p'?'friend':u?'foe':'');
+  if(u){el.append(u.name+' · '+u.hp+' PŻ');el.setAttribute('aria-label',u.name+' '+u.hp+' żyć');}
+  else el.textContent=String.fromCharCode(65+x)+(y+1);
+  dots.push(el);
+ }
+ q('#board').replaceChildren(...dots);
+ if(!ready.includes(actor))actor=ready[0]??null;
+ q('#actor').replaceChildren(...ready.map(x=>new Option(x,x)));
+ if(actor)q('#actor').value=actor;
+ q('#actor').disabled=!actor;
+ const labels=game.commands(true).split('\n'),commands=[];
+ opts.forEach((v,i)=>{if(v.u.name!==actor)return;const b=document.createElement('button');b.textContent=labels[i];b.dataset.order=i+1;
+  b.onclick=()=>{game.step(String(i+1));draw(true);};commands.push(b);});
+ q('#actions').replaceChildren(...commands);
+ if(focus)(q('#actions').firstElementChild??q('#head')).focus({preventScroll:true});
+}
+q('#actor').onchange=()=>{actor=q('#actor').value;draw();q('#actor').focus({preventScroll:true});};
+q('#other').onclick=()=>setup('dystans');
+q('#again').onclick=()=>setup('szybcy');
+draw();</script>

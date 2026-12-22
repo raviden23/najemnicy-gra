@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const vm=require('node:vm');
+const {source}=require('./build.cjs');
+const file=process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname,'../dist/Najemnicy.html');
+const js=source('app/przy-mnie-screen.cjs')+'.boot();';
+new vm.Script(js);
+fs.mkdirSync(path.dirname(file),{recursive:true});
+fs.writeFileSync(file,'<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';script-src \'unsafe-inline\';style-src \'unsafe-inline\'"><title>Najemnicy · Przy mnie</title><style>body{background:#242023;color:#ffefe0;font:16px system-ui;margin:1rem}button{background:#353b45;color:inherit;padding:.45rem;margin:.13rem;border:1px solid #a68f81}button:focus-visible,button[aria-pressed="true"]{outline:2px solid #fff}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:1056px}.board div{border:1px solid #886d67;min-height:32px;padding:.2rem;font-size:12px}.board b{display:block}.player{background:#26504b}.enemy{background:#6d3440}.wall{background:#110f11}nav{margin:.5rem 0}section h2{margin:.5rem 0}details{margin:.5rem 0}</style></head><body><main id="gra"></main><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>');
+console.log(file);

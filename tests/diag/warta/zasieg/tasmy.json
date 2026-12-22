@@ -1,0 +1,1085 @@
+[
+  [
+    "D8",
+    "{\"format\":\"najemnicy.campaign\",\"version\":11,\"rules\":1,\"data\":11,\"state\":{\"name\":\"Pod innym dachem\",\"seed\":36,\"growth\":\"history\",\"format\":11,\"hour\":26,\"quay\":{\"from\":1,\"boat\":null},\"fordFromBattle\":1,\"fordGroupsFromBattle\":1,\"maryna\":null,\"serials\":{\"battle\":1},\"companyId\":\"company-1\",\"partyId\":\"party-1\",\"homeId\":\"home-1\",\"home\":{\"mode\":\"mobile\",\"place\":\"ford\",\"travel\":null,\"mass\":6,\"fuel\":12,\"stock\":{\"brine\":0,\"compound\":0,\"food\":0},\"crew\":[],\"deck\":{\"schema\":3,\"modules\":[{\"kind\":\"still\"}],\"charter\":false},\"work\":{\"policy\":\"food\",\"elapsed\":0,\"lesson\":null,\"pasteCarrierId\":null,\"reserveFuelTo\":null},\"jobs\":{\"levels\":{\"care\":2,\"teach\":1,\"food\":1,\"fuel\":2},\"draw\":{\"food\":2,\"fuel\":0},\"care\":{},\"log\":[{\"hour\":12,\"code\":\"arrive\",\"id\":null,\"amount\":0,\"place\":\"ford\"},{\"hour\":14,\"code\":\"wounded\",\"id\":\"lena\",\"amount\":0,\"place\":\"ford\"},{\"hour\":14,\"code\":\"priority\",\"id\":\"fuel\",\"amount\":2,\"place\":\"ford\"},{\"hour\":14,\"code\":\"stay\",\"id\":\"miran\",\"amount\":0,\"place\":\"ford\"},{\"hour\":18,\"code\":\"fuel\",\"id\":null,\"amount\":5,\"place\":\"ford\"},{\"hour\":22,\"code\":\"heal\",\"id\":\"lena\",\"amount\":9,\"place\":\"ford\"},{\"hour\":22,\"code\":\"fuel\",\"id\":null,\"amount\":5,\"place\":\"ford\"},{\"hour\":22,\"code\":\"dry\",\"id\":null,\"amount\":0,\"place\":\"ford\"},{\"hour\":22,\"code\":\"join\",\"id\":\"lena\",\"amount\":0,\"place\":\"ford\"},{\"hour\":22,\"code\":\"join\",\"id\":\"miran\",\"amount\":0,\"place\":\"ford\"}],\"changes\":1}},\"h2\":{\"active\":true,\"sites\":{\"home\":{\"used\":0,\"right\":null},\"ford\":{\"used\":2,\"right\":null},\"mill\":{\"used\":0,\"right\":null},\"south\":{\"used\":0,\"right\":null}},\"pledge\":null,\"operating\":true},\"place\":\"mill\",\"gold\":29,\"rations\":8,\"arrears\":0,\"renown\":2,\"roster\":{\"lena\":{\"id\":\"lena\",\"name\":\"Lena\",\"origin\":\"ferrymen\",\"look\":{\"face\":3,\"hair\":6,\"skin\":1,\"tint\":3},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":7,\"alert\":6,\"endurance\":6,\"resolve\":7},\"equipment\":{\"weaponId\":\"spear\",\"armorId\":\"plate\",\"durability\":8},\"wage\":2,\"skills\":[],\"startSlot\":2,\"xp\":2},\"miran\":{\"id\":\"miran\",\"name\":\"Miran\",\"origin\":\"smiths\",\"look\":{\"face\":4,\"hair\":3,\"skin\":3,\"tint\":4},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":4,\"endurance\":7,\"resolve\":5},\"equipment\":{\"weaponId\":\"hammer\",\"armorId\":\"mail\",\"durability\":5},\"wage\":2,\"skills\":[],\"startSlot\":3,\"xp\":2},\"ira\":{\"id\":\"ira\",\"name\":\"Ira\",\"origin\":\"smiths\",\"look\":{\"face\":0,\"hair\":5,\"skin\":2,\"tint\":0},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":4,\"alert\":4,\"endurance\":5,\"resolve\":7},\"equipment\":{\"weaponId\":\"blade\",\"armorId\":\"mail\",\"durability\":5},\"wage\":2,\"skills\":[],\"startSlot\":0,\"xp\":2}},\"trials\":{},\"rescue\":{\"attempts\":0,\"introduced\":0,\"localRecruits\":null,\"dynamic\":[],\"grantPending\":false},\"cargo\":{\"buckle\":1,\"salvage\":1},\"dispositions\":{\"sold\":{\"buckle\":0,\"salvage\":0},\"lessons\":[],\"training\":[],\"crafted\":0,\"abandonedLessons\":0},\"travel\":null,\"paused\":true,\"undertaking\":{\"offerId\":\"first-recover\",\"acceptedAt\":22,\"early\":false},\"pending\":null,\"completed\":[{\"battleId\":\"bt-1-c753ee0981b51919\",\"offerId\":\"first-ford\",\"outcome\":\"win\",\"rounds\":6,\"progress\":{\"done\":3,\"total\":3},\"units\":[{\"id\":\"ira\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":3,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\",\"rescued\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"lena\",\"hp\":1,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":8,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"fought\",\"held\",\"hurt\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\"],\"xp\":2,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"buckle\",\"qty\":1},{\"itemId\":\"salvage\",\"qty\":1},{\"itemId\":\"rations\",\"qty\":2}],\"hour\":14,\"location\":\"ford\",\"payout\":26,\"punctual\":0,\"debtPaid\":0,\"renown\":2,\"gold\":50,\"rations\":11,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0},\"fordSummary\":{\"groups\":[1,2,3],\"lastRound\":6,\"clocked\":3,\"cleared\":0,\"stranded\":0,\"enemyCleared\":false}}],\"report\":null}}\n",
+    [
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "C4"
+      },
+      {
+        "type": "pickup",
+        "actor": "ira",
+        "parcel": "ledger"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "E5"
+      },
+      {
+        "type": "pickup",
+        "actor": "foe:1",
+        "parcel": "seal"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "ira"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E3"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "disengage",
+        "actor": "ira",
+        "to": "C3"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "disengage",
+        "actor": "lena",
+        "to": "B4"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "C2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "ira"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "rescue",
+        "actor": "lena",
+        "target": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "C3"
+      },
+      {
+        "type": "pickup",
+        "actor": "foe:2",
+        "parcel": "ledger"
+      },
+      {
+        "type": "retreat"
+      }
+    ]
+  ],
+  [
+    "A37",
+    "{\"format\":\"najemnicy.campaign\",\"version\":10,\"rules\":1,\"data\":10,\"state\":{\"name\":\"Pod wspólną banderą\",\"seed\":246013,\"growth\":\"history\",\"format\":10,\"hour\":48,\"fordFromBattle\":1,\"fordGroupsFromBattle\":1,\"maryna\":\"joined\",\"serials\":{\"battle\":1},\"companyId\":\"company-1\",\"partyId\":\"party-1\",\"homeId\":\"home-1\",\"home\":{\"mode\":\"mobile\",\"place\":\"home\",\"travel\":null,\"mass\":6,\"fuel\":10,\"stock\":{\"brine\":0,\"compound\":0,\"food\":6},\"crew\":[],\"deck\":{\"schema\":3,\"modules\":[{\"kind\":\"still\"}],\"charter\":false},\"work\":{\"policy\":\"food\",\"elapsed\":0,\"lesson\":null,\"pasteCarrierId\":null,\"reserveFuelTo\":null},\"jobs\":{\"levels\":{\"care\":2,\"teach\":1,\"food\":1,\"fuel\":1},\"draw\":{\"food\":4,\"fuel\":0},\"care\":{},\"log\":[{\"hour\":14,\"code\":\"wounded\",\"id\":\"lena\",\"amount\":0,\"place\":\"home\"},{\"hour\":15,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":15,\"code\":\"dry\",\"id\":null,\"amount\":0,\"place\":\"home\"},{\"hour\":22,\"code\":\"heal\",\"id\":\"nera\",\"amount\":9,\"place\":\"home\"},{\"hour\":30,\"code\":\"heal\",\"id\":\"lena\",\"amount\":4,\"place\":\"home\"},{\"hour\":30,\"code\":\"join\",\"id\":\"nera\",\"amount\":0,\"place\":\"home\"},{\"hour\":30,\"code\":\"join\",\"id\":\"lena\",\"amount\":0,\"place\":\"home\"},{\"hour\":30,\"code\":\"wounded\",\"id\":\"miran\",\"amount\":0,\"place\":\"home\"},{\"hour\":38,\"code\":\"heal\",\"id\":\"miran\",\"amount\":3,\"place\":\"home\"},{\"hour\":38,\"code\":\"join\",\"id\":\"miran\",\"amount\":0,\"place\":\"home\"},{\"hour\":42,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":46,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"}],\"changes\":0}},\"h2\":{\"active\":true,\"sites\":{\"home\":{\"used\":2,\"right\":\"paid\"},\"ford\":{\"used\":0,\"right\":null},\"mill\":{\"used\":0,\"right\":null},\"south\":{\"used\":0,\"right\":null}},\"pledge\":null,\"operating\":true},\"place\":\"mill\",\"gold\":5,\"rations\":5,\"arrears\":0,\"renown\":2,\"roster\":{\"lena\":{\"id\":\"lena\",\"name\":\"Lena\",\"origin\":\"ferrymen\",\"look\":{\"face\":3,\"hair\":6,\"skin\":1,\"tint\":3},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":7,\"alert\":6,\"endurance\":6,\"resolve\":7},\"equipment\":{\"weaponId\":\"spear\",\"armorId\":\"plate\",\"durability\":8},\"wage\":2,\"skills\":[],\"startSlot\":2,\"xp\":2},\"miran\":{\"id\":\"miran\",\"name\":\"Miran\",\"origin\":\"smiths\",\"look\":{\"face\":4,\"hair\":3,\"skin\":3,\"tint\":4},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":4,\"endurance\":7,\"resolve\":5},\"equipment\":{\"weaponId\":\"hammer\",\"armorId\":\"mail\",\"durability\":5},\"wage\":2,\"skills\":[],\"startSlot\":3,\"xp\":2},\"nera\":{\"id\":\"nera\",\"name\":\"Nera\",\"origin\":\"dykers\",\"look\":{\"face\":3,\"hair\":7,\"skin\":3,\"tint\":1},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":5,\"endurance\":6,\"resolve\":7},\"equipment\":{\"weaponId\":\"spear\",\"armorId\":\"mail\",\"durability\":5},\"wage\":2,\"skills\":[],\"startSlot\":4,\"xp\":2}},\"trials\":{},\"rescue\":{\"attempts\":0,\"introduced\":0,\"localRecruits\":null,\"dynamic\":[],\"grantPending\":false},\"cargo\":{\"buckle\":1,\"salvage\":1},\"dispositions\":{\"sold\":{\"buckle\":0,\"salvage\":0},\"lessons\":[],\"training\":[],\"crafted\":0,\"abandonedLessons\":0},\"travel\":null,\"paused\":true,\"undertaking\":{\"offerId\":\"first-recover\",\"acceptedAt\":38,\"early\":false},\"pending\":null,\"completed\":[{\"battleId\":\"bt-1-23c8ce75d1e2f8ed\",\"offerId\":\"first-ford\",\"outcome\":\"win\",\"rounds\":6,\"progress\":{\"done\":3,\"total\":3},\"units\":[{\"id\":\"lena\",\"hp\":6,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":8,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\",\"hurt\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":7,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\",\"hurt\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"nera\",\"hp\":1,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"fought\",\"hurt\"],\"xp\":2,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"buckle\",\"qty\":1},{\"itemId\":\"salvage\",\"qty\":1},{\"itemId\":\"rations\",\"qty\":2}],\"hour\":8,\"location\":\"ford\",\"payout\":26,\"punctual\":0,\"debtPaid\":0,\"renown\":2,\"gold\":45,\"rations\":14,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0},\"fordSummary\":{\"groups\":[1,2,3],\"lastRound\":6,\"clocked\":3,\"cleared\":0,\"stranded\":0,\"enemyCleared\":false}}],\"report\":null}}",
+    [
+      {
+        "type": "place",
+        "id": "nera",
+        "slot": 0
+      },
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "nera",
+        "to": "C4"
+      },
+      {
+        "type": "pickup",
+        "actor": "nera",
+        "parcel": "ledger"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "E5"
+      },
+      {
+        "type": "pickup",
+        "actor": "foe:1",
+        "parcel": "seal"
+      },
+      {
+        "type": "disengage",
+        "actor": "lena",
+        "to": "B4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "nera"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E3"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "handoff",
+        "actor": "nera",
+        "target": "lena"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "nera"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "lena"
+      },
+      {
+        "type": "disengage",
+        "actor": "lena",
+        "to": "B3"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "D3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "nera"
+      },
+      {
+        "type": "deliver",
+        "actor": "lena"
+      },
+      {
+        "type": "handoff",
+        "actor": "foe:1",
+        "target": "foe:2"
+      },
+      {
+        "type": "retreat"
+      }
+    ]
+  ],
+  [
+    "A49",
+    "{\"format\":\"najemnicy.campaign\",\"version\":10,\"rules\":1,\"data\":10,\"state\":{\"name\":\"Pod wspólną banderą\",\"seed\":246013,\"growth\":\"history\",\"format\":10,\"hour\":81,\"fordFromBattle\":1,\"fordGroupsFromBattle\":1,\"maryna\":\"joined\",\"serials\":{\"battle\":3},\"companyId\":\"company-1\",\"partyId\":\"party-1\",\"homeId\":\"home-1\",\"home\":{\"mode\":\"mobile\",\"place\":\"home\",\"travel\":null,\"mass\":6,\"fuel\":20,\"stock\":{\"brine\":0,\"compound\":0,\"food\":12},\"crew\":[],\"deck\":{\"schema\":3,\"modules\":[{\"kind\":\"still\"}],\"charter\":false},\"work\":{\"policy\":\"food\",\"elapsed\":0,\"lesson\":null,\"pasteCarrierId\":null,\"reserveFuelTo\":null},\"jobs\":{\"levels\":{\"care\":2,\"teach\":1,\"food\":1,\"fuel\":1},\"draw\":{\"food\":0,\"fuel\":6},\"care\":{},\"log\":[{\"hour\":38,\"code\":\"heal\",\"id\":\"miran\",\"amount\":3,\"place\":\"home\"},{\"hour\":38,\"code\":\"join\",\"id\":\"miran\",\"amount\":0,\"place\":\"home\"},{\"hour\":42,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":46,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":50,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":54,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":58,\"code\":\"fuel\",\"id\":null,\"amount\":5,\"place\":\"home\"},{\"hour\":64,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":68,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":72,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":76,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"home\"},{\"hour\":78,\"code\":\"fuel\",\"id\":null,\"amount\":5,\"place\":\"home\"}],\"changes\":0}},\"h2\":{\"active\":true,\"sites\":{\"home\":{\"used\":2,\"right\":\"paid\"},\"ford\":{\"used\":0,\"right\":null},\"mill\":{\"used\":0,\"right\":null},\"south\":{\"used\":0,\"right\":null}},\"pledge\":null,\"operating\":true},\"place\":\"home\",\"gold\":14,\"rations\":9,\"arrears\":0,\"renown\":5,\"roster\":{\"lena\":{\"id\":\"lena\",\"name\":\"Lena\",\"origin\":\"ferrymen\",\"look\":{\"face\":3,\"hair\":6,\"skin\":1,\"tint\":3},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":7,\"alert\":6,\"endurance\":6,\"resolve\":7},\"equipment\":{\"weaponId\":\"spear\",\"armorId\":\"plate\",\"durability\":8},\"wage\":2,\"skills\":[\"steady\",\"relay\"],\"startSlot\":2,\"xp\":4},\"miran\":{\"id\":\"miran\",\"name\":\"Miran\",\"origin\":\"smiths\",\"look\":{\"face\":4,\"hair\":3,\"skin\":3,\"tint\":4},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":4,\"endurance\":7,\"resolve\":5},\"equipment\":{\"weaponId\":\"hammer\",\"armorId\":\"mail\",\"durability\":2},\"wage\":2,\"skills\":[\"lungs\"],\"startSlot\":3,\"xp\":4},\"nera\":{\"id\":\"nera\",\"name\":\"Nera\",\"origin\":\"dykers\",\"look\":{\"face\":3,\"hair\":7,\"skin\":3,\"tint\":1},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":5,\"endurance\":6,\"resolve\":7},\"equipment\":{\"weaponId\":\"spear\",\"armorId\":\"coat\",\"durability\":2},\"wage\":2,\"skills\":[\"steady\"],\"startSlot\":0,\"xp\":4},\"dobek\":{\"id\":\"dobek\",\"name\":\"Dobek\",\"origin\":\"keepers\",\"look\":{\"face\":1,\"hair\":1,\"skin\":3,\"tint\":4},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":7,\"alert\":5,\"endurance\":5,\"resolve\":4},\"equipment\":{\"weaponId\":\"bow\",\"armorId\":\"coat\",\"durability\":2},\"wage\":2,\"skills\":[],\"startSlot\":5,\"xp\":0}},\"trials\":{},\"rescue\":{\"attempts\":0,\"introduced\":0,\"localRecruits\":null,\"dynamic\":[],\"grantPending\":false},\"cargo\":{\"buckle\":1,\"salvage\":2},\"dispositions\":{\"sold\":{\"buckle\":0,\"salvage\":0},\"lessons\":[\"lena\"],\"training\":[{\"id\":\"lena\",\"skill\":\"relay\",\"method\":\"paid\"}],\"crafted\":0,\"abandonedLessons\":0},\"travel\":null,\"paused\":true,\"undertaking\":null,\"pending\":null,\"completed\":[{\"battleId\":\"bt-1-23c8ce75d1e2f8ed\",\"offerId\":\"first-ford\",\"outcome\":\"win\",\"rounds\":6,\"progress\":{\"done\":3,\"total\":3},\"units\":[{\"id\":\"lena\",\"hp\":6,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":8,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\",\"hurt\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":7,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\",\"hurt\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"nera\",\"hp\":1,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"fought\",\"hurt\"],\"xp\":2,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"buckle\",\"qty\":1},{\"itemId\":\"salvage\",\"qty\":1},{\"itemId\":\"rations\",\"qty\":2}],\"hour\":8,\"location\":\"ford\",\"payout\":26,\"punctual\":0,\"debtPaid\":0,\"renown\":2,\"gold\":45,\"rations\":14,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0},\"fordSummary\":{\"groups\":[1,2,3],\"lastRound\":6,\"clocked\":3,\"cleared\":0,\"stranded\":0,\"enemyCleared\":false}},{\"battleId\":\"bt-2-627f5196633dd121\",\"offerId\":\"first-recover\",\"outcome\":\"retreat\",\"rounds\":4,\"progress\":{\"done\":1,\"total\":2},\"units\":[{\"id\":\"lena\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":8,\"beforeArmor\":8,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"carried\"],\"xp\":1,\"gainedSkills\":[\"steady\"]},{\"id\":\"miran\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":5,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\"],\"xp\":1,\"gainedSkills\":[\"lungs\"]},{\"id\":\"nera\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":3,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"carried\",\"handed\"],\"xp\":1,\"gainedSkills\":[\"steady\"]}],\"loot\":[{\"itemId\":\"buckle\",\"qty\":1}],\"hour\":50,\"location\":\"mill\",\"payout\":12,\"punctual\":0,\"debtPaid\":0,\"renown\":1,\"gold\":17,\"rations\":5,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0}},{\"battleId\":\"bt-3-69e7d5f692e98000\",\"offerId\":\"road-toll\",\"outcome\":\"win\",\"rounds\":2,\"progress\":{\"done\":2,\"total\":2},\"units\":[{\"id\":\"nera\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":2,\"beforeArmor\":2,\"injury\":null,\"dead\":false,\"marks\":[\"held\"],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"lena\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":8,\"beforeArmor\":8,\"injury\":null,\"dead\":false,\"marks\":[],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":2,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"held\"],\"xp\":1,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"salvage\",\"qty\":1}],\"hour\":65,\"location\":\"north\",\"payout\":24,\"punctual\":0,\"debtPaid\":0,\"renown\":2,\"gold\":39,\"rations\":13,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0}}],\"report\":null}}",
+    [
+      {
+        "type": "swapHome",
+        "stay": "lena"
+      },
+      {
+        "type": "place",
+        "id": "dobek",
+        "slot": 1
+      },
+      {
+        "type": "place",
+        "id": "nera",
+        "slot": 0
+      },
+      {
+        "type": "place",
+        "id": "miran",
+        "slot": 3
+      },
+      {
+        "type": "accept",
+        "offerId": "sealed-recovery"
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "dobek",
+        "to": "D3"
+      },
+      {
+        "type": "pickup",
+        "actor": "dobek",
+        "parcel": "seal"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D6"
+      },
+      {
+        "type": "pickup",
+        "actor": "foe:1",
+        "parcel": "prints"
+      },
+      {
+        "type": "move",
+        "actor": "nera",
+        "to": "C3"
+      },
+      {
+        "type": "guard",
+        "actor": "nera"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "dobek"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "F4"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "handoff",
+        "actor": "dobek",
+        "target": "nera"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "G5"
+      },
+      {
+        "type": "deliver",
+        "actor": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "nera",
+        "to": "B4"
+      },
+      {
+        "type": "deliver",
+        "actor": "nera"
+      }
+    ]
+  ],
+  [
+    "D5",
+    "{\"format\":\"najemnicy.campaign\",\"version\":10,\"rules\":1,\"data\":10,\"state\":{\"name\":\"Wielki Przewóz\",\"seed\":246013,\"growth\":\"history\",\"format\":10,\"hour\":20,\"fordFromBattle\":1,\"fordGroupsFromBattle\":1,\"maryna\":null,\"serials\":{\"battle\":1},\"companyId\":\"company-1\",\"partyId\":\"party-1\",\"homeId\":\"home-1\",\"home\":{\"mode\":\"mobile\",\"place\":\"mill\",\"travel\":null,\"mass\":6,\"fuel\":1,\"stock\":{\"brine\":0,\"compound\":0,\"food\":0},\"crew\":[],\"deck\":{\"schema\":3,\"modules\":[{\"kind\":\"still\"}],\"charter\":false},\"work\":{\"policy\":\"food\",\"elapsed\":0,\"lesson\":null,\"pasteCarrierId\":null,\"reserveFuelTo\":null},\"jobs\":{\"levels\":{\"care\":2,\"teach\":1,\"food\":1,\"fuel\":1},\"draw\":{\"food\":0,\"fuel\":0},\"care\":{},\"log\":[{\"hour\":12,\"code\":\"arrive\",\"id\":null,\"amount\":0,\"place\":\"ford\"},{\"hour\":20,\"code\":\"arrive\",\"id\":null,\"amount\":0,\"place\":\"mill\"}],\"changes\":0}},\"h2\":{\"active\":true,\"sites\":{\"home\":{\"used\":0,\"right\":null},\"ford\":{\"used\":0,\"right\":\"bt-1-820a673850674cad\"},\"mill\":{\"used\":0,\"right\":null},\"south\":{\"used\":0,\"right\":null}},\"pledge\":null,\"operating\":true},\"place\":\"mill\",\"gold\":29,\"rations\":10,\"arrears\":0,\"renown\":2,\"roster\":{\"lena\":{\"id\":\"lena\",\"name\":\"Lena\",\"origin\":\"ferrymen\",\"look\":{\"face\":3,\"hair\":6,\"skin\":1,\"tint\":3},\"hp\":3,\"injury\":\"wound\",\"dead\":false,\"stats\":{\"skill\":7,\"alert\":6,\"endurance\":6,\"resolve\":7},\"equipment\":{\"weaponId\":\"spear\",\"armorId\":\"plate\",\"durability\":0},\"wage\":2,\"skills\":[],\"startSlot\":2,\"xp\":2},\"miran\":{\"id\":\"miran\",\"name\":\"Miran\",\"origin\":\"smiths\",\"look\":{\"face\":4,\"hair\":3,\"skin\":3,\"tint\":4},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":4,\"endurance\":7,\"resolve\":5},\"equipment\":{\"weaponId\":\"hammer\",\"armorId\":\"mail\",\"durability\":0},\"wage\":2,\"skills\":[],\"startSlot\":3,\"xp\":2},\"ira\":{\"id\":\"ira\",\"name\":\"Ira\",\"origin\":\"smiths\",\"look\":{\"face\":0,\"hair\":5,\"skin\":2,\"tint\":0},\"hp\":9,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":7,\"endurance\":5,\"resolve\":3},\"equipment\":{\"weaponId\":\"blade\",\"armorId\":\"mail\",\"durability\":0},\"wage\":2,\"skills\":[],\"startSlot\":0,\"xp\":1},\"olin\":{\"id\":\"olin\",\"name\":\"Olin\",\"origin\":\"runners\",\"look\":{\"face\":2,\"hair\":2,\"skin\":0,\"tint\":1},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":7,\"alert\":6,\"endurance\":5,\"resolve\":7},\"equipment\":{\"weaponId\":\"bow\",\"armorId\":\"coat\",\"durability\":2},\"wage\":3,\"skills\":[],\"startSlot\":1,\"xp\":2}},\"trials\":{},\"rescue\":{\"attempts\":0,\"introduced\":0,\"localRecruits\":null,\"dynamic\":[],\"grantPending\":false},\"cargo\":{\"buckle\":1,\"salvage\":0},\"dispositions\":{\"sold\":{\"buckle\":0,\"salvage\":0},\"lessons\":[],\"training\":[],\"crafted\":0,\"abandonedLessons\":0},\"travel\":null,\"paused\":true,\"undertaking\":{\"offerId\":\"first-recover\",\"acceptedAt\":12,\"early\":true},\"pending\":null,\"completed\":[{\"battleId\":\"bt-1-820a673850674cad\",\"offerId\":\"first-ford\",\"outcome\":\"win\",\"rounds\":7,\"progress\":{\"done\":3,\"total\":3},\"units\":[{\"id\":\"ira\",\"hp\":9,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"hurt\",\"held\"],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"olin\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":2,\"beforeArmor\":2,\"injury\":null,\"dead\":false,\"marks\":[\"fought\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"lena\",\"hp\":3,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":8,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"fought\",\"hurt\",\"held\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\"],\"xp\":2,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"buckle\",\"qty\":1},{\"itemId\":\"salvage\",\"qty\":1},{\"itemId\":\"rations\",\"qty\":2}],\"hour\":9,\"location\":\"ford\",\"payout\":26,\"punctual\":0,\"debtPaid\":0,\"renown\":2,\"gold\":34,\"rations\":14,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0},\"wardPledge\":\"ford\",\"wardGiven\":true,\"fordSummary\":{\"groups\":[1,2,3],\"lastRound\":7,\"clocked\":0,\"cleared\":3,\"stranded\":0,\"enemyCleared\":true}}],\"report\":null}}\n",
+    [
+      {
+        "type": "swapHome",
+        "stay": "lena",
+        "join": null
+      },
+      {
+        "type": "begin",
+        "houseTrace": true
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "C3"
+      },
+      {
+        "type": "guard",
+        "actor": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "E5"
+      },
+      {
+        "type": "pickup",
+        "actor": "foe:1",
+        "parcel": "seal"
+      },
+      {
+        "type": "disengage",
+        "actor": "olin",
+        "to": "C4"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E3"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "disengage",
+        "actor": "miran",
+        "to": "B5"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "pickup",
+        "actor": "olin",
+        "parcel": "ledger"
+      },
+      {
+        "type": "return",
+        "actor": "foe:1",
+        "trace": "trace:house",
+        "to": "B3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "disengage",
+        "actor": "ira",
+        "to": "D3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "olin"
+      },
+      {
+        "type": "disengage",
+        "actor": "miran",
+        "to": "B4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "ira"
+      },
+      {
+        "type": "rescue",
+        "actor": "olin",
+        "target": "ira"
+      },
+      {
+        "type": "disengage",
+        "actor": "foe:1",
+        "to": "B2"
+      },
+      {
+        "type": "disengage",
+        "actor": "miran",
+        "to": "C3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "olin"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "D3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "olin"
+      },
+      {
+        "type": "handoff",
+        "actor": "olin",
+        "target": "miran"
+      },
+      {
+        "type": "disengage",
+        "actor": "foe:1",
+        "to": "C1"
+      },
+      {
+        "type": "disengage",
+        "actor": "miran",
+        "to": "B3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "olin"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "olin"
+      },
+      {
+        "type": "deliver",
+        "actor": "miran"
+      },
+      {
+        "type": "deliver",
+        "actor": "foe:1"
+      },
+      {
+        "type": "closeReport"
+      }
+    ]
+  ],
+  [
+    "A63",
+    "{\"format\":\"najemnicy.campaign\",\"version\":10,\"rules\":1,\"data\":10,\"state\":{\"name\":\"Wielki Przewóz\",\"seed\":246013,\"growth\":\"history\",\"format\":10,\"hour\":82,\"fordFromBattle\":1,\"fordGroupsFromBattle\":1,\"maryna\":null,\"serials\":{\"battle\":6},\"companyId\":\"company-1\",\"partyId\":\"party-1\",\"homeId\":\"home-1\",\"home\":{\"mode\":\"mobile\",\"place\":\"ford\",\"travel\":null,\"mass\":7,\"fuel\":2,\"stock\":{\"brine\":0,\"compound\":0,\"food\":6},\"crew\":[],\"deck\":{\"schema\":3,\"modules\":[{\"kind\":\"still\"},{\"kind\":\"yard\"}],\"charter\":false},\"work\":{\"policy\":\"food\",\"elapsed\":0,\"lesson\":null,\"pasteCarrierId\":null,\"reserveFuelTo\":null},\"jobs\":{\"levels\":{\"care\":2,\"teach\":1,\"food\":1,\"fuel\":1},\"draw\":{\"food\":0,\"fuel\":1},\"care\":{},\"log\":[{\"hour\":47,\"code\":\"join\",\"id\":\"ira\",\"amount\":0,\"place\":\"ford\"},{\"hour\":49,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"},{\"hour\":53,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"},{\"hour\":57,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"},{\"hour\":61,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"},{\"hour\":62,\"code\":\"wounded\",\"id\":\"miran\",\"amount\":0,\"place\":\"ford\"},{\"hour\":70,\"code\":\"heal\",\"id\":\"miran\",\"amount\":9,\"place\":\"ford\"},{\"hour\":72,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"},{\"hour\":74,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"},{\"hour\":74,\"code\":\"join\",\"id\":\"miran\",\"amount\":0,\"place\":\"ford\"},{\"hour\":78,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"},{\"hour\":82,\"code\":\"food\",\"id\":null,\"amount\":3,\"place\":\"ford\"}],\"changes\":0}},\"h2\":{\"active\":true,\"sites\":{\"home\":{\"used\":0,\"right\":null},\"ford\":{\"used\":0,\"right\":\"bt-1-820a673850674cad\"},\"mill\":{\"used\":0,\"right\":null},\"south\":{\"used\":0,\"right\":null}},\"pledge\":null,\"operating\":true},\"place\":\"north\",\"gold\":16,\"rations\":18,\"arrears\":0,\"renown\":5,\"roster\":{\"lena\":{\"id\":\"lena\",\"name\":\"Lena\",\"origin\":\"ferrymen\",\"look\":{\"face\":3,\"hair\":6,\"skin\":1,\"tint\":3},\"hp\":1,\"injury\":\"wound\",\"dead\":false,\"stats\":{\"skill\":7,\"alert\":6,\"endurance\":6,\"resolve\":7},\"equipment\":{\"weaponId\":\"spear\",\"armorId\":\"mail\",\"durability\":0},\"wage\":2,\"skills\":[\"steady\",\"relay\"],\"startSlot\":0,\"xp\":5},\"miran\":{\"id\":\"miran\",\"name\":\"Miran\",\"origin\":\"smiths\",\"look\":{\"face\":4,\"hair\":3,\"skin\":3,\"tint\":4},\"hp\":10,\"injury\":null,\"dead\":false,\"stats\":{\"skill\":6,\"alert\":4,\"endurance\":7,\"resolve\":5},\"equipment\":{\"weaponId\":\"hammer\",\"armorId\":\"mail\",\"durability\":3},\"wage\":2,\"skills\":[\"lungs\"],\"startSlot\":3,\"xp\":5},\"ira\":{\"id\":\"ira\",\"name\":\"Ira\",\"origin\":\"smiths\",\"look\":{\"face\":0,\"hair\":5,\"skin\":2,\"tint\":0},\"hp\":4,\"injury\":\"wound\",\"dead\":false,\"stats\":{\"skill\":6,\"alert\":7,\"endurance\":5,\"resolve\":3},\"equipment\":{\"weaponId\":\"blade\",\"armorId\":\"plate\",\"durability\":0},\"wage\":2,\"skills\":[\"steady\"],\"startSlot\":2,\"xp\":3},\"olin\":{\"id\":\"olin\",\"name\":\"Olin\",\"origin\":\"runners\",\"look\":{\"face\":2,\"hair\":2,\"skin\":0,\"tint\":1},\"hp\":0,\"injury\":\"wound\",\"dead\":true,\"stats\":{\"skill\":7,\"alert\":6,\"endurance\":5,\"resolve\":7},\"equipment\":{\"weaponId\":\"bow\",\"armorId\":\"coat\",\"durability\":0},\"wage\":3,\"skills\":[\"keen\"],\"startSlot\":1,\"xp\":4}},\"trials\":{},\"rescue\":{\"attempts\":0,\"introduced\":0,\"localRecruits\":null,\"dynamic\":[],\"grantPending\":false},\"cargo\":{\"buckle\":1,\"salvage\":1},\"dispositions\":{\"sold\":{\"buckle\":0,\"salvage\":0},\"lessons\":[\"lena\"],\"training\":[{\"id\":\"lena\",\"skill\":\"relay\",\"method\":\"paid\"}],\"crafted\":0,\"abandonedLessons\":0},\"travel\":null,\"paused\":true,\"undertaking\":null,\"pending\":null,\"completed\":[{\"battleId\":\"bt-1-820a673850674cad\",\"offerId\":\"first-ford\",\"outcome\":\"win\",\"rounds\":7,\"progress\":{\"done\":3,\"total\":3},\"units\":[{\"id\":\"ira\",\"hp\":9,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"hurt\",\"held\"],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"olin\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":2,\"beforeArmor\":2,\"injury\":null,\"dead\":false,\"marks\":[\"fought\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"lena\",\"hp\":3,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":8,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"fought\",\"hurt\",\"held\"],\"xp\":2,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\"],\"xp\":2,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"buckle\",\"qty\":1},{\"itemId\":\"salvage\",\"qty\":1},{\"itemId\":\"rations\",\"qty\":2}],\"hour\":9,\"location\":\"ford\",\"payout\":26,\"punctual\":0,\"debtPaid\":0,\"renown\":2,\"gold\":34,\"rations\":14,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0},\"wardPledge\":\"ford\",\"wardGiven\":true,\"fordSummary\":{\"groups\":[1,2,3],\"lastRound\":7,\"clocked\":0,\"cleared\":3,\"stranded\":0,\"enemyCleared\":true}},{\"battleId\":\"bt-2-8b7f2aacf85d5f44\",\"offerId\":\"first-recover\",\"outcome\":\"loss\",\"rounds\":6,\"progress\":{\"done\":0,\"total\":2},\"units\":[{\"id\":\"ira\",\"hp\":4,\"beforeHp\":9,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"rescued\",\"hurt\",\"fought\"],\"xp\":1,\"gainedSkills\":[\"steady\"]},{\"id\":\"olin\",\"hp\":1,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":2,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"hurt\",\"carried\"],\"xp\":0,\"gainedSkills\":[\"keen\"]},{\"id\":\"lena\",\"hp\":1,\"beforeHp\":3,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"fought\",\"hurt\"],\"xp\":1,\"gainedSkills\":[\"steady\"]},{\"id\":\"miran\",\"hp\":8,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"rescued\",\"hurt\"],\"xp\":1,\"gainedSkills\":[\"lungs\"]}],\"loot\":[],\"hour\":15,\"location\":\"mill\",\"payout\":0,\"punctual\":0,\"debtPaid\":0,\"renown\":-1,\"gold\":34,\"rations\":10,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0}},{\"battleId\":\"bt-3-266f3e6023b0851d\",\"offerId\":\"road-toll\",\"outcome\":\"win\",\"rounds\":2,\"progress\":{\"done\":2,\"total\":2},\"units\":[{\"id\":\"olin\",\"hp\":9,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":2,\"injury\":null,\"dead\":false,\"marks\":[\"hurt\",\"held\"],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"ira\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":5,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"lena\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":null,\"dead\":false,\"marks\":[],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":1,\"beforeHp\":8,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"hurt\",\"held\"],\"xp\":1,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"salvage\",\"qty\":1}],\"hour\":55,\"location\":\"north\",\"payout\":24,\"punctual\":0,\"debtPaid\":7,\"renown\":2,\"gold\":17,\"rations\":7,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0}},{\"battleId\":\"bt-4-76b80eed5988ea50\",\"offerId\":\"sealed-recovery\",\"outcome\":\"partial\",\"rounds\":2,\"progress\":{\"done\":1,\"total\":2},\"units\":[{\"id\":\"lena\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"carried\",\"handed\"],\"xp\":0,\"gainedSkills\":[]},{\"id\":\"olin\",\"hp\":9,\"beforeHp\":9,\"armorLeft\":2,\"beforeArmor\":2,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"carried\"],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"ira\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":null,\"dead\":false,\"marks\":[],\"xp\":0,\"gainedSkills\":[]}],\"loot\":[{\"itemId\":\"buckle\",\"qty\":1}],\"hour\":67,\"location\":\"mill\",\"payout\":9,\"punctual\":6,\"debtPaid\":0,\"renown\":1,\"gold\":30,\"rations\":15,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0}},{\"battleId\":\"bt-5-fd33cf15c8cee453\",\"offerId\":\"second-ford\",\"outcome\":\"retreat\",\"rounds\":7,\"progress\":{\"done\":0,\"total\":3},\"units\":[{\"id\":\"lena\",\"hp\":3,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":5,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"held\",\"hurt\"],\"xp\":0,\"gainedSkills\":[]},{\"id\":\"olin\",\"hp\":0,\"beforeHp\":9,\"armorLeft\":0,\"beforeArmor\":2,\"injury\":\"wound\",\"dead\":true,\"marks\":[\"hurt\",\"held\"],\"xp\":0,\"gainedSkills\":[]},{\"id\":\"ira\",\"hp\":8,\"beforeHp\":10,\"armorLeft\":0,\"beforeArmor\":8,\"injury\":null,\"dead\":false,\"marks\":[\"hurt\"],\"xp\":0,\"gainedSkills\":[]}],\"loot\":[],\"hour\":74,\"location\":\"ford\",\"payout\":0,\"punctual\":0,\"debtPaid\":0,\"renown\":0,\"gold\":11,\"rations\":12,\"upkeep\":{\"gold\":6,\"rations\":3,\"unpaid\":0},\"fordSummary\":{\"groups\":[],\"lastRound\":7,\"clocked\":0,\"cleared\":0,\"stranded\":3,\"enemyCleared\":false}},{\"battleId\":\"bt-6-c36944434228fab7\",\"offerId\":\"late-toll\",\"outcome\":\"retreat\",\"rounds\":3,\"progress\":{\"done\":1,\"total\":2},\"units\":[{\"id\":\"lena\",\"hp\":1,\"beforeHp\":3,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"hurt\",\"fought\"],\"xp\":1,\"gainedSkills\":[]},{\"id\":\"ira\",\"hp\":4,\"beforeHp\":8,\"armorLeft\":0,\"beforeArmor\":0,\"injury\":\"wound\",\"dead\":false,\"marks\":[\"rescued\",\"hurt\"],\"xp\":0,\"gainedSkills\":[]},{\"id\":\"miran\",\"hp\":10,\"beforeHp\":10,\"armorLeft\":3,\"beforeArmor\":5,\"injury\":null,\"dead\":false,\"marks\":[\"fought\",\"held\"],\"xp\":1,\"gainedSkills\":[]}],\"loot\":[],\"hour\":82,\"location\":\"north\",\"payout\":10,\"punctual\":0,\"debtPaid\":0,\"renown\":1,\"gold\":16,\"rations\":18,\"upkeep\":{\"gold\":0,\"rations\":0,\"unpaid\":0}}],\"report\":\"bt-6-c36944434228fab7\"}}",
+    [
+      {
+        "type": "closeReport"
+      },
+      {
+        "type": "travel",
+        "to": "ford"
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "swapHome",
+        "stay": "lena"
+      },
+      {
+        "type": "swapHome",
+        "stay": "ira"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "fieldJoin",
+        "id": "lena"
+      },
+      {
+        "type": "fieldJoin",
+        "id": "ira"
+      },
+      {
+        "type": "houseCollect"
+      },
+      {
+        "type": "repair",
+        "id": "lena"
+      },
+      {
+        "type": "accept",
+        "offerId": "southern-ford"
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "lena",
+        "to": "D3"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "E3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "lena"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "D5"
+      },
+      {
+        "type": "guard",
+        "actor": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "E5"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "C5"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "E4"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "lena"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:1"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "D4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:2",
+        "target": "lena"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "C4"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "lena"
+      },
+      {
+        "type": "rescue",
+        "actor": "miran",
+        "target": "lena"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "ira"
+      },
+      {
+        "type": "rescue",
+        "actor": "miran",
+        "target": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "D3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D5"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "miran"
+      },
+      {
+        "type": "closeReport"
+      },
+      {
+        "type": "travel",
+        "to": "ford"
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "swapHome",
+        "stay": "lena"
+      },
+      {
+        "type": "swapHome",
+        "stay": "ira"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "waitHour"
+      },
+      {
+        "type": "fieldJoin",
+        "id": "lena"
+      },
+      {
+        "type": "fieldJoin",
+        "id": "ira"
+      },
+      {
+        "type": "houseCollect"
+      },
+      {
+        "type": "accept",
+        "offerId": "salt-return"
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "tick",
+        "hours": 1
+      },
+      {
+        "type": "place",
+        "id": "lena",
+        "slot": 0
+      },
+      {
+        "type": "place",
+        "id": "miran",
+        "slot": 1
+      },
+      {
+        "type": "place",
+        "id": "ira",
+        "slot": 2
+      },
+      {
+        "type": "begin"
+      },
+      {
+        "type": "move",
+        "actor": "lena",
+        "to": "C3"
+      },
+      {
+        "type": "relay",
+        "actor": "lena",
+        "parcel": "flask",
+        "target": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "D5"
+      },
+      {
+        "type": "pickup",
+        "actor": "foe:0",
+        "parcel": "barrel"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "A4"
+      },
+      {
+        "type": "guard",
+        "actor": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:1",
+        "to": "D3"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:1",
+        "target": "lena"
+      },
+      {
+        "type": "move",
+        "actor": "ira",
+        "to": "B4"
+      },
+      {
+        "type": "guard",
+        "actor": "ira"
+      },
+      {
+        "type": "move",
+        "actor": "foe:2",
+        "to": "F4"
+      },
+      {
+        "type": "guard",
+        "actor": "foe:2"
+      },
+      {
+        "type": "move",
+        "actor": "miran",
+        "to": "B5"
+      },
+      {
+        "type": "deliver",
+        "actor": "miran"
+      },
+      {
+        "type": "move",
+        "actor": "foe:0",
+        "to": "C4"
+      },
+      {
+        "type": "attack",
+        "actor": "foe:0",
+        "target": "lena"
+      },
+      {
+        "type": "retreat"
+      }
+    ]
+  ]
+]

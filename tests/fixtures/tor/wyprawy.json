@@ -1,0 +1,712 @@
+{
+ "prefixes": {
+  "D3-zapowiedz": {
+   "start": {
+    "name": "Pod wspólną banderą",
+    "seed": 246013,
+    "homeMode": "mobile",
+    "stewardship": true,
+    "settlement": "crew"
+   },
+   "orders": [
+    {
+     "type": "hire",
+     "id": "nera"
+    },
+    {
+     "type": "moveHome",
+     "to": "ford",
+     "pause": true
+    },
+    {
+     "type": "wardPledge",
+     "place": "ford",
+     "offerId": "first-ford"
+    },
+    {
+     "type": "accept",
+     "offerId": "first-ford"
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "begin"
+    },
+    {
+     "type": "move",
+     "actor": "lena",
+     "to": "D5"
+    },
+    {
+     "type": "attack",
+     "actor": "lena",
+     "target": "foe:1"
+    },
+    {
+     "type": "move",
+     "actor": "foe:0",
+     "to": "C3"
+    },
+    {
+     "type": "guard",
+     "actor": "foe:0"
+    },
+    {
+     "type": "move",
+     "actor": "miran",
+     "to": "C4"
+    },
+    {
+     "type": "guard",
+     "actor": "miran"
+    },
+    {
+     "type": "move",
+     "actor": "foe:1",
+     "to": "D4"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:1",
+     "target": "miran"
+    },
+    {
+     "type": "move",
+     "actor": "nera",
+     "to": "B4"
+    },
+    {
+     "type": "attack",
+     "actor": "nera",
+     "target": "foe:1"
+    },
+    {
+     "type": "move",
+     "actor": "foe:2",
+     "to": "E3"
+    },
+    {
+     "type": "guard",
+     "actor": "foe:2"
+    },
+    {
+     "type": "disengage",
+     "actor": "miran",
+     "to": "C5"
+    },
+    {
+     "type": "move",
+     "actor": "foe:2",
+     "to": "D3"
+    },
+    {
+     "type": "guard",
+     "actor": "foe:2"
+    },
+    {
+     "type": "attack",
+     "actor": "nera",
+     "target": "foe:1"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:0",
+     "target": "nera"
+    },
+    {
+     "type": "attack",
+     "actor": "lena",
+     "target": "foe:1"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:1",
+     "target": "lena"
+    },
+    {
+     "type": "disengage",
+     "actor": "lena",
+     "to": "E5"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:1",
+     "target": "lena"
+    },
+    {
+     "type": "guard",
+     "actor": "nera"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:0",
+     "target": "nera"
+    },
+    {
+     "type": "move",
+     "actor": "miran",
+     "to": "D5"
+    },
+    {
+     "type": "attack",
+     "actor": "miran",
+     "target": "foe:1"
+    },
+    {
+     "type": "move",
+     "actor": "foe:2",
+     "to": "E4"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:2",
+     "target": "lena"
+    },
+    {
+     "type": "disengage",
+     "actor": "lena",
+     "to": "F5"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:1",
+     "target": "miran"
+    },
+    {
+     "type": "attack",
+     "actor": "miran",
+     "target": "foe:1"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:2",
+     "target": "lena"
+    },
+    {
+     "type": "guard",
+     "actor": "nera"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:0",
+     "target": "nera"
+    },
+    {
+     "type": "guard",
+     "actor": "lena"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:2",
+     "target": "lena"
+    },
+    {
+     "type": "guard",
+     "actor": "nera"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:0",
+     "target": "nera"
+    },
+    {
+     "type": "guard",
+     "actor": "miran"
+    },
+    {
+     "type": "guard",
+     "actor": "lena"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:2",
+     "target": "lena"
+    },
+    {
+     "type": "guard",
+     "actor": "nera"
+    },
+    {
+     "type": "attack",
+     "actor": "foe:0",
+     "target": "nera"
+    },
+    {
+     "type": "guard",
+     "actor": "miran"
+    }
+   ],
+   "justPlayer": false
+  },
+  "Olin": {
+   "start": {
+    "settlement": "crew",
+    "homeMode": "mobile",
+    "stewardship": true,
+    "name": "Wielki Przewóz",
+    "seed": 246013
+   },
+   "orders": [
+    {
+     "type": "hire",
+     "id": "ira"
+    },
+    {
+     "type": "hire",
+     "id": "olin"
+    },
+    {
+     "type": "moveHome",
+     "to": "ford",
+     "pause": true
+    },
+    {
+     "type": "wardPledge",
+     "offerId": "first-ford",
+     "place": "ford"
+    },
+    {
+     "type": "accept",
+     "offerId": "first-ford"
+    },
+    {
+     "type": "tick",
+     "hours": 24
+    },
+    {
+     "type": "begin"
+    },
+    {
+     "type": "move",
+     "actor": "ira",
+     "to": "D3",
+     "round": 1
+    },
+    {
+     "type": "guard",
+     "actor": "ira",
+     "round": 1
+    },
+    {
+     "type": "move",
+     "actor": "lena",
+     "to": "C4",
+     "round": 1
+    },
+    {
+     "type": "guard",
+     "actor": "lena",
+     "round": 1
+    },
+    {
+     "type": "move",
+     "actor": "miran",
+     "to": "C5",
+     "round": 1
+    },
+    {
+     "type": "guard",
+     "actor": "miran",
+     "round": 1
+    },
+    {
+     "type": "move",
+     "actor": "olin",
+     "to": "C3",
+     "round": 1
+    },
+    {
+     "type": "guard",
+     "actor": "olin",
+     "round": 1
+    },
+    {
+     "type": "guard",
+     "actor": "ira",
+     "round": 2
+    },
+    {
+     "type": "attack",
+     "actor": "lena",
+     "target": "foe:1",
+     "round": 2,
+     "aim": "D4"
+    },
+    {
+     "type": "attack",
+     "actor": "olin",
+     "target": "foe:1",
+     "round": 2,
+     "aim": "D4"
+    },
+    {
+     "type": "attack",
+     "actor": "miran",
+     "target": "foe:3",
+     "round": 2,
+     "aim": "D5"
+    },
+    {
+     "type": "guard",
+     "actor": "ira",
+     "round": 3
+    },
+    {
+     "type": "attack",
+     "actor": "miran",
+     "target": "foe:3",
+     "round": 3,
+     "aim": "D5"
+    },
+    {
+     "type": "attack",
+     "actor": "olin",
+     "target": "foe:3",
+     "round": 3,
+     "aim": "D5"
+    },
+    {
+     "type": "attack",
+     "actor": "lena",
+     "target": "foe:1",
+     "round": 3,
+     "aim": "D4"
+    },
+    {
+     "type": "guard",
+     "actor": "ira",
+     "round": 4
+    },
+    {
+     "type": "attack",
+     "actor": "olin",
+     "target": "foe:1",
+     "round": 4,
+     "aim": "D4"
+    },
+    {
+     "type": "attack",
+     "actor": "lena",
+     "target": "foe:1",
+     "round": 4,
+     "aim": "D4"
+    },
+    {
+     "type": "guard",
+     "actor": "miran",
+     "round": 4
+    },
+    {
+     "type": "guard",
+     "actor": "lena",
+     "round": 5
+    },
+    {
+     "type": "move",
+     "actor": "miran",
+     "to": "D5",
+     "round": 5
+    },
+    {
+     "type": "attack",
+     "actor": "miran",
+     "target": "foe:1",
+     "round": 5,
+     "aim": "E5"
+    },
+    {
+     "type": "guard",
+     "actor": "ira",
+     "round": 5
+    },
+    {
+     "type": "attack",
+     "actor": "olin",
+     "target": "foe:0",
+     "round": 5,
+     "aim": "E4"
+    },
+    {
+     "type": "move",
+     "actor": "miran",
+     "to": "D4",
+     "round": 6
+    },
+    {
+     "type": "attack",
+     "actor": "miran",
+     "target": "foe:0",
+     "round": 6,
+     "aim": "E4"
+    },
+    {
+     "type": "guard",
+     "actor": "ira",
+     "round": 6
+    },
+    {
+     "type": "attack",
+     "actor": "lena",
+     "target": "foe:2",
+     "round": 6,
+     "aim": "E3"
+    },
+    {
+     "type": "attack",
+     "actor": "olin",
+     "target": "foe:2",
+     "round": 6,
+     "aim": "E3"
+    },
+    {
+     "type": "disengage",
+     "actor": "miran",
+     "to": "E5",
+     "round": 7
+    },
+    {
+     "type": "guard",
+     "actor": "ira",
+     "round": 7
+    },
+    {
+     "type": "attack",
+     "actor": "lena",
+     "target": "foe:2",
+     "round": 7,
+     "aim": "E3"
+    },
+    {
+     "type": "attack",
+     "actor": "olin",
+     "target": "foe:2",
+     "round": 7,
+     "aim": "E3"
+    }
+   ],
+   "justPlayer": true
+  }
+ },
+ "trips": {
+  "D3-dom": {
+   "origin": "D3-zapowiedz",
+   "orders": [
+    {
+     "type": "closeReport"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "houseRefuel"
+    },
+    {
+     "type": "moveHome",
+     "to": "mill",
+     "pause": true
+    },
+    {
+     "type": "accept",
+     "offerId": "first-recover"
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "pause",
+     "paused": false
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    }
+   ]
+  },
+  "Olin-pusto": {
+   "origin": "Olin",
+   "orders": [
+    {
+     "type": "closeReport"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "houseRefuel"
+    },
+    {
+     "type": "moveHome",
+     "to": "mill",
+     "pause": true
+    },
+    {
+     "type": "accept",
+     "offerId": "first-recover"
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "pause",
+     "paused": false
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    }
+   ]
+  },
+  "Olin-dom": {
+   "origin": "Olin",
+   "orders": [
+    {
+     "type": "closeReport"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "houseRefuel"
+    },
+    {
+     "type": "moveHome",
+     "to": "mill",
+     "pause": true
+    },
+    {
+     "type": "travel",
+     "to": "mill"
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "tick",
+     "hours": 1
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "waitHour"
+    },
+    {
+     "type": "swapHome",
+     "stay": "lena"
+    },
+    {
+     "type": "accept",
+     "offerId": "first-recover"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1173 @@
+[
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "accept",
+    "offerId": "first-recover"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E5"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:1",
+    "parcel": "seal"
+  },
+  {
+    "type": "disengage",
+    "actor": "olin",
+    "to": "C4"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "E4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:3"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "olin"
+  },
+  {
+    "type": "rescue",
+    "actor": "miran",
+    "target": "lena"
+  },
+  {
+    "type": "return",
+    "actor": "foe:2",
+    "trace": "trace:13",
+    "to": "E5"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "pickup",
+    "actor": "olin",
+    "parcel": "ledger"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "olin"
+  },
+  {
+    "type": "disengage",
+    "actor": "olin",
+    "to": "C3"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D2"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "B2"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "miran"
+  },
+  {
+    "type": "rescue",
+    "actor": "ira",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "C1"
+  },
+  {
+    "type": "deliver",
+    "actor": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C3"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:2",
+    "parcel": "ledger"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "C2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:2"
+  },
+  {
+    "type": "handoff",
+    "actor": "foe:2",
+    "target": "foe:3"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "B5"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:3"
+  },
+  {
+    "type": "handoff",
+    "actor": "foe:3",
+    "target": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "B3"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:2"
+  },
+  {
+    "type": "deliver",
+    "actor": "foe:1"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "travel",
+    "to": "ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "swapHome",
+    "stay": "lena"
+  },
+  {
+    "type": "swapHome",
+    "stay": "olin"
+  },
+  {
+    "type": "swapHome",
+    "stay": "ira"
+  },
+  {
+    "type": "deck",
+    "op": "build",
+    "kind": "yard"
+  },
+  {
+    "type": "yardTrain",
+    "id": "lena",
+    "skill": "relay"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "waitHour"
+  },
+  {
+    "type": "houseCollect"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "lena"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "olin"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "ira"
+  },
+  {
+    "type": "repair",
+    "id": "olin"
+  },
+  {
+    "type": "repair",
+    "id": "ira"
+  },
+  {
+    "type": "place",
+    "id": "olin",
+    "slot": 0
+  },
+  {
+    "type": "place",
+    "id": "ira",
+    "slot": 1
+  },
+  {
+    "type": "place",
+    "id": "lena",
+    "slot": 2
+  },
+  {
+    "type": "place",
+    "id": "miran",
+    "slot": 3
+  },
+  {
+    "type": "accept",
+    "offerId": "road-toll"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "D2"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "E2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D6"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E6"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "foe:3",
+    "to": "E5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:3",
+    "target": "miran"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "travel",
+    "to": "ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "houseCollect"
+  },
+  {
+    "type": "swapHome",
+    "stay": "miran"
+  },
+  {
+    "type": "swap",
+    "kind": "armor",
+    "id": "lena",
+    "other": "ira"
+  },
+  {
+    "type": "repair",
+    "id": "olin"
+  },
+  {
+    "type": "place",
+    "id": "lena",
+    "slot": 0
+  },
+  {
+    "type": "place",
+    "id": "olin",
+    "slot": 1
+  },
+  {
+    "type": "place",
+    "id": "ira",
+    "slot": 3
+  },
+  {
+    "type": "accept",
+    "offerId": "sealed-recovery"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "D3"
+  },
+  {
+    "type": "pickup",
+    "actor": "lena",
+    "parcel": "seal"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D6"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:1",
+    "parcel": "prints"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "E3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "C4"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "F4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "handoff",
+    "actor": "lena",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "G5"
+  },
+  {
+    "type": "deliver",
+    "actor": "foe:1"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "B4"
+  },
+  {
+    "type": "deliver",
+    "actor": "olin"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "travel",
+    "to": "ford"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "repair",
+    "id": "lena"
+  },
+  {
+    "type": "repair",
+    "id": "ira"
+  },
+  {
+    "type": "place",
+    "id": "ira",
+    "slot": 2
+  },
+  {
+    "type": "accept",
+    "offerId": "second-ford"
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "lena",
+    "to": "D3"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "D5"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "E2"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:0"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "E1"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:0"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:1",
+    "to": "E5"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "E4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:0"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "D4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "D5"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "ira"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "ira"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "sell",
+    "itemId": "buckle"
+  },
+  {
+    "type": "houseCollect"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "miran"
+  },
+  {
+    "type": "hire",
+    "id": "runa"
+  },
+  {
+    "type": "hire",
+    "id": "dobek"
+  },
+  {
+    "type": "repair",
+    "id": "miran"
+  },
+  {
+    "type": "place",
+    "id": "dobek",
+    "slot": 0
+  },
+  {
+    "type": "place",
+    "id": "runa",
+    "slot": 1
+  },
+  {
+    "type": "place",
+    "id": "miran",
+    "slot": 3
+  },
+  {
+    "type": "accept",
+    "offerId": "late-toll"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "dobek",
+    "to": "D2"
+  },
+  {
+    "type": "guard",
+    "actor": "dobek"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "E2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "dobek"
+  },
+  {
+    "type": "move",
+    "actor": "runa",
+    "to": "D6"
+  },
+  {
+    "type": "guard",
+    "actor": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E6"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "runa"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "dobek"
+  },
+  {
+    "type": "guard",
+    "actor": "dobek"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "dobek"
+  },
+  {
+    "type": "guard",
+    "actor": "runa"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "dobek"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "runa"
+  }
+]

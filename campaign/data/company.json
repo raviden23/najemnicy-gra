@@ -1,0 +1,972 @@
+{
+  "id": "company-1",
+  "partyId": "party-1",
+  "homeId": "home-1",
+  "startHour": 0,
+  "gold": 32,
+  "rations": 12,
+  "minimumSquad": 3,
+  "wagesEveryHours": 24,
+  "rationsEveryHours": 12,
+  "starting": [
+    "lena",
+    "miran"
+  ],
+  "people": {
+    "lena": {
+      "name": "Lena",
+      "origin": "ferrymen",
+      "stats": {
+        "skill": 7,
+        "alert": 6,
+        "endurance": 6,
+        "resolve": 7
+      },
+      "look": {
+        "face": 3,
+        "hair": 6,
+        "skin": 1,
+        "tint": 3
+      },
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "plate"
+      },
+      "cost": 0,
+      "wage": 2,
+      "slot": 2,
+      "potential": "steady"
+    },
+    "miran": {
+      "name": "Miran",
+      "origin": "smiths",
+      "stats": {
+        "skill": 6,
+        "alert": 4,
+        "endurance": 7,
+        "resolve": 5
+      },
+      "look": {
+        "face": 4,
+        "hair": 3,
+        "skin": 3,
+        "tint": 4
+      },
+      "equipment": {
+        "weaponId": "hammer",
+        "armorId": "mail"
+      },
+      "cost": 0,
+      "wage": 2,
+      "slot": 3,
+      "potential": "lungs"
+    },
+    "ira": {
+      "name": "Ira",
+      "origin": "smiths",
+      "ranges": {
+        "skill": [
+          4,
+          6
+        ],
+        "alert": [
+          4,
+          7
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          3,
+          8
+        ]
+      },
+      "look": {
+        "face": 0,
+        "hair": 5,
+        "skin": 2,
+        "tint": 0
+      },
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail"
+      },
+      "cost": 8,
+      "wage": 2,
+      "slot": 0,
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "olin": {
+      "name": "Olin",
+      "origin": "runners",
+      "ranges": {
+        "skill": [
+          5,
+          7
+        ],
+        "alert": [
+          6,
+          8
+        ],
+        "endurance": [
+          3,
+          5
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 2,
+        "hair": 2,
+        "skin": 0,
+        "tint": 1
+      },
+      "equipment": {
+        "weaponId": "bow",
+        "armorId": "coat"
+      },
+      "cost": 16,
+      "wage": 3,
+      "slot": 1,
+      "potential": "keen",
+      "trialFocus": "skill"
+    },
+    "nera": {
+      "name": "Nera",
+      "origin": "dykers",
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "mail"
+      },
+      "slot": 4,
+      "cost": 13,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          4,
+          6
+        ],
+        "alert": [
+          3,
+          6
+        ],
+        "endurance": [
+          5,
+          8
+        ],
+        "resolve": [
+          7,
+          8
+        ]
+      },
+      "look": {
+        "face": 3,
+        "hair": 7,
+        "skin": 3,
+        "tint": 1
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "dobek": {
+      "name": "Dobek",
+      "origin": "keepers",
+      "equipment": {
+        "weaponId": "bow",
+        "armorId": "coat"
+      },
+      "slot": 5,
+      "cost": 11,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          4,
+          7
+        ],
+        "alert": [
+          5,
+          7
+        ],
+        "endurance": [
+          3,
+          6
+        ],
+        "resolve": [
+          4,
+          6
+        ]
+      },
+      "look": {
+        "face": 1,
+        "hair": 1,
+        "skin": 3,
+        "tint": 4
+      },
+      "potential": "keen",
+      "trialFocus": "skill"
+    },
+    "sil": {
+      "name": "Sil",
+      "origin": "drovers",
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "coat"
+      },
+      "slot": 6,
+      "cost": 10,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          4,
+          6
+        ],
+        "alert": [
+          5,
+          8
+        ],
+        "endurance": [
+          6,
+          8
+        ],
+        "resolve": [
+          4,
+          5
+        ]
+      },
+      "look": {
+        "face": 5,
+        "hair": 4,
+        "skin": 1,
+        "tint": 4
+      },
+      "potential": "lungs",
+      "trialFocus": "endurance"
+    },
+    "runa": {
+      "name": "Runa",
+      "origin": "wrecks",
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "coat"
+      },
+      "slot": 7,
+      "cost": 6,
+      "wage": 1,
+      "ranges": {
+        "skill": [
+          3,
+          5
+        ],
+        "alert": [
+          4,
+          5
+        ],
+        "endurance": [
+          4,
+          7
+        ],
+        "resolve": [
+          5,
+          7
+        ]
+      },
+      "look": {
+        "face": 2,
+        "hair": 3,
+        "skin": 2,
+        "tint": 4
+      },
+      "potential": "lungs",
+      "trialFocus": "endurance"
+    },
+    "elmet": {
+      "name": "Elmet",
+      "origin": "ferrymen",
+      "equipment": {
+        "weaponId": "hammer",
+        "armorId": "plate"
+      },
+      "slot": 4,
+      "cost": 14,
+      "wage": 3,
+      "ranges": {
+        "skill": [
+          5,
+          8
+        ],
+        "alert": [
+          3,
+          5
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          7
+        ]
+      },
+      "look": {
+        "face": 5,
+        "hair": 6,
+        "skin": 1,
+        "tint": 0
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "wika": {
+      "name": "Wika",
+      "origin": "dykers",
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail"
+      },
+      "slot": 5,
+      "cost": 8,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          6,
+          7
+        ],
+        "endurance": [
+          5,
+          6
+        ],
+        "resolve": [
+          5,
+          6
+        ]
+      },
+      "look": {
+        "face": 0,
+        "hair": 1,
+        "skin": 0,
+        "tint": 3
+      },
+      "potential": "keen",
+      "trialFocus": "skill"
+    },
+    "jada": {
+      "name": "Jada",
+      "origin": "ferrymen",
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "mail"
+      },
+      "slot": 0,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 0,
+        "hair": 4,
+        "skin": 1,
+        "tint": 3
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "mora": {
+      "name": "Mora",
+      "origin": "dykers",
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail"
+      },
+      "slot": 1,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 1,
+        "hair": 5,
+        "skin": 2,
+        "tint": 4
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "toren": {
+      "name": "Toren",
+      "origin": "keepers",
+      "equipment": {
+        "weaponId": "bow",
+        "armorId": "coat"
+      },
+      "slot": 2,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 2,
+        "hair": 6,
+        "skin": 3,
+        "tint": 5
+      },
+      "potential": "keen",
+      "trialFocus": "resolve"
+    },
+    "sava": {
+      "name": "Sava",
+      "origin": "wrecks",
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "mail"
+      },
+      "slot": 3,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 3,
+        "hair": 7,
+        "skin": 4,
+        "tint": 0
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "arkan": {
+      "name": "Arkan",
+      "origin": "smiths",
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail"
+      },
+      "slot": 4,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 4,
+        "hair": 0,
+        "skin": 0,
+        "tint": 1
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "nela": {
+      "name": "Nela",
+      "origin": "drovers",
+      "equipment": {
+        "weaponId": "bow",
+        "armorId": "coat"
+      },
+      "slot": 5,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 5,
+        "hair": 1,
+        "skin": 1,
+        "tint": 2
+      },
+      "potential": "keen",
+      "trialFocus": "resolve"
+    },
+    "celik": {
+      "name": "Celik",
+      "origin": "runners",
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "mail"
+      },
+      "slot": 6,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 0,
+        "hair": 2,
+        "skin": 2,
+        "tint": 3
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "dara": {
+      "name": "Dara",
+      "origin": "ferrymen",
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail"
+      },
+      "slot": 7,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 1,
+        "hair": 3,
+        "skin": 3,
+        "tint": 4
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "bol": {
+      "name": "Bol",
+      "origin": "dykers",
+      "equipment": {
+        "weaponId": "bow",
+        "armorId": "coat"
+      },
+      "slot": 0,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 2,
+        "hair": 4,
+        "skin": 4,
+        "tint": 5
+      },
+      "potential": "keen",
+      "trialFocus": "resolve"
+    },
+    "ila": {
+      "name": "Ila",
+      "origin": "keepers",
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "mail"
+      },
+      "slot": 1,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 3,
+        "hair": 5,
+        "skin": 0,
+        "tint": 0
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "runo": {
+      "name": "Runo",
+      "origin": "wrecks",
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail"
+      },
+      "slot": 2,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 4,
+        "hair": 6,
+        "skin": 1,
+        "tint": 1
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    "meda": {
+      "name": "Meda",
+      "origin": "smiths",
+      "equipment": {
+        "weaponId": "bow",
+        "armorId": "coat"
+      },
+      "slot": 3,
+      "cost": 6,
+      "wage": 2,
+      "ranges": {
+        "skill": [
+          5,
+          6
+        ],
+        "alert": [
+          4,
+          6
+        ],
+        "endurance": [
+          4,
+          6
+        ],
+        "resolve": [
+          6,
+          8
+        ]
+      },
+      "look": {
+        "face": 5,
+        "hair": 7,
+        "skin": 2,
+        "tint": 2
+      },
+      "potential": "keen",
+      "trialFocus": "resolve"
+    }
+  },
+  "clinic": {
+    "cost": 10,
+    "hours": 6
+  },
+  "lesson": {
+    "cost": 8,
+    "hours": 12,
+    "skill": "relay",
+    "item": "buckle"
+  },
+  "candidateWaves": {
+    "initial": [
+      "ira",
+      "olin",
+      "nera",
+      "dobek"
+    ],
+    "afterOne": [
+      "sil",
+      "runa",
+      "elmet",
+      "wika"
+    ],
+    "relief": [
+      "jada",
+      "mora",
+      "toren",
+      "sava",
+      "arkan",
+      "nela",
+      "celik",
+      "dara",
+      "bol",
+      "ila",
+      "runo",
+      "meda"
+    ]
+  },
+  "trial": {
+    "cost": 1,
+    "hours": 1,
+    "focus": "resolve",
+    "traits": {
+      "calm": 7,
+      "fit": 7,
+      "sharp": 7
+    }
+  },
+  "rescue": {
+    "crewSize": 3,
+    "minimumGoldReserve": 26,
+    "minimumRations": 12,
+    "stepHours": 2
+  },
+  "loanees": [
+    {
+      "name": "Gras",
+      "origin": "ferrymen",
+      "equipment": {
+        "weaponId": "spear",
+        "armorId": "mail"
+      },
+      "slot": 0,
+      "cost": 0,
+      "wage": 0,
+      "ranges": {
+        "skill": [
+          6,
+          6
+        ],
+        "alert": [
+          5,
+          5
+        ],
+        "endurance": [
+          6,
+          6
+        ],
+        "resolve": [
+          7,
+          7
+        ]
+      },
+      "look": {
+        "face": 1,
+        "hair": 1,
+        "skin": 3,
+        "tint": 0
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    {
+      "name": "Roa",
+      "origin": "dykers",
+      "equipment": {
+        "weaponId": "blade",
+        "armorId": "mail"
+      },
+      "slot": 1,
+      "cost": 0,
+      "wage": 0,
+      "ranges": {
+        "skill": [
+          6,
+          6
+        ],
+        "alert": [
+          5,
+          5
+        ],
+        "endurance": [
+          6,
+          6
+        ],
+        "resolve": [
+          7,
+          7
+        ]
+      },
+      "look": {
+        "face": 4,
+        "hair": 7,
+        "skin": 1,
+        "tint": 4
+      },
+      "potential": "steady",
+      "trialFocus": "resolve"
+    },
+    {
+      "name": "Tess",
+      "origin": "keepers",
+      "equipment": {
+        "weaponId": "bow",
+        "armorId": "coat"
+      },
+      "slot": 2,
+      "cost": 0,
+      "wage": 0,
+      "ranges": {
+        "skill": [
+          6,
+          6
+        ],
+        "alert": [
+          5,
+          5
+        ],
+        "endurance": [
+          6,
+          6
+        ],
+        "resolve": [
+          7,
+          7
+        ]
+      },
+      "look": {
+        "face": 2,
+        "hair": 2,
+        "skin": 1,
+        "tint": 2
+      },
+      "potential": "keen",
+      "trialFocus": "resolve"
+    }
+  ]
+}

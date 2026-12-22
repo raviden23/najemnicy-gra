@@ -1,0 +1,340 @@
+[
+  {
+    "type": "place",
+    "id": "ira",
+    "slot": 0
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "ira",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "D4"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:1"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "C4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "C5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "B4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "rescue",
+    "actor": "ira",
+    "target": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "guard",
+    "actor": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "ira"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:0"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:2",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "attack",
+    "actor": "lena",
+    "target": "foe:1"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "lena"
+  },
+  {
+    "type": "closeReport"
+  },
+  {
+    "type": "houseCollect"
+  },
+  {
+    "type": "fieldJoin",
+    "id": "miran"
+  },
+  {
+    "type": "hire",
+    "id": "runa"
+  },
+  {
+    "type": "repair",
+    "id": "miran"
+  },
+  {
+    "type": "place",
+    "id": "olin",
+    "slot": 0
+  },
+  {
+    "type": "place",
+    "id": "miran",
+    "slot": 3
+  },
+  {
+    "type": "accept",
+    "offerId": "late-toll"
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "tick",
+    "hours": 1
+  },
+  {
+    "type": "begin"
+  },
+  {
+    "type": "move",
+    "actor": "olin",
+    "to": "D2"
+  },
+  {
+    "type": "attack",
+    "actor": "olin",
+    "target": "foe:0"
+  },
+  {
+    "type": "move",
+    "actor": "foe:0",
+    "to": "E2"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "miran",
+    "to": "D6"
+  },
+  {
+    "type": "guard",
+    "actor": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "runa",
+    "to": "C3"
+  },
+  {
+    "type": "guard",
+    "actor": "runa"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E6"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  },
+  {
+    "type": "move",
+    "actor": "runa",
+    "to": "D2"
+  },
+  {
+    "type": "attack",
+    "actor": "runa",
+    "target": "foe:0"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "runa"
+  },
+  {
+    "type": "attack",
+    "actor": "miran",
+    "target": "foe:1"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "miran"
+  }
+]

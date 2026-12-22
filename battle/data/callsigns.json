@@ -1,0 +1,9 @@
+{
+  "first-recover": ["Osad", "Rynka", "Klin", "Gont", "Mączka", "Zadzior", "Zasuwka", "Pyłek"],
+  "second-ford": ["Brodacz", "Łoza", "Wir", "Mielizna", "Mułek", "Wiązka", "Nurt", "Wiosło"],
+  "road-toll": ["Karbowy", "Rysa", "Grosik", "Waga", "Miedziak", "Sznurek", "Odważka", "Bramka"],
+  "sealed-recovery": ["Stempel", "Wosk", "Nitka", "Oprawa", "Żłobek", "Krążek", "Cecha", "Gryfel"],
+  "late-toll": ["Trzask", "Zgryz", "Łuskot", "Draska", "Chrząst", "Cierń", "Pędrak", "Zgrzyta"],
+  "salt-return": ["Szczapa", "Klepka", "Korek", "Chlup", "Baryłka", "Hołda", "Solik", "Szumek"],
+  "relief-*": ["Zawias", "Osęka", "Zbójka", "Trzos", "Kołek", "Knot", "Puklerz", "Sękata"]
+}

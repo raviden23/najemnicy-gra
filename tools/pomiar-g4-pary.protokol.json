@@ -1,0 +1,27 @@
+{
+  "schema": "g4r-pary/1",
+  "publicznyInterfejs": "g4r-public/1",
+  "bazaRoboczaPrzed32": "108e34aeec427e160c1dd3af2b9959acbdf7376d",
+  "pakietTestowy": "narzędzie używa ośmiu historycznych ziaren testowych z tools/pomiar-g4-ziarna.json, bez zmiany ich składu",
+  "strumien": "pierwsze cztery draws() z pomiar-g4-los.cjs, natywny percent i kolejność odczytu, bez uzgadniania sprawcy/celu po rzucie",
+  "rzutowNaStart": 4,
+  "alfa": 0.05,
+  "metoda": "dokładny dwustronny test znaku, odrębnie nominalnie pary niezgodne i niezależne ziarna planszy po zsumowaniu dwóch składów i czterech strumieni; remisy to zero informacji o kierunku, p=1 przy samych remisach",
+  "holdout": {
+    "etykieta": "G4-R/49/holdout/world/1..8",
+    "generowanie": "pierwsze 4 bajty SHA-256 ASCII jako uint32 big-endian",
+    "ziarna": [
+      4177823651,
+      1474176065,
+      1447161520,
+      2253437660,
+      1131203703,
+      4261451539,
+      1215994942,
+      301242530
+    ],
+    "warunek": "nie uruchamiać przed zamrożeniem polityki i progów na main po #32; jawne odrębne wejście poza Actions, raz w odbiorze"
+  },
+  "zwyciestwo": "3/3 grup i zero poległych, natywne rozliczenie",
+  "planKandydat": null
+}

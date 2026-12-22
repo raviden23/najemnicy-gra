@@ -1,0 +1,807 @@
+{
+  "cel": [
+    {
+      "type": "pause",
+      "paused": false
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "pause",
+      "paused": false
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "fieldJoin",
+      "id": "miran"
+    },
+    {
+      "type": "fieldJoin",
+      "id": "dobek"
+    },
+    {
+      "type": "sell",
+      "itemId": "salvage"
+    },
+    {
+      "type": "repairSquad",
+      "cost": 12
+    }
+  ],
+  "pilne": [
+    {
+      "type": "reserveFuel",
+      "to": null
+    },
+    {
+      "type": "priority",
+      "job": "fuel",
+      "level": 2
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "fieldJoin",
+      "id": "miran"
+    },
+    {
+      "type": "fieldJoin",
+      "id": "dobek"
+    },
+    {
+      "type": "priority",
+      "job": "fuel",
+      "level": 1
+    },
+    {
+      "type": "sell",
+      "itemId": "salvage"
+    },
+    {
+      "type": "repairSquad",
+      "cost": 12
+    }
+  ],
+  "wspolne": [
+    {
+      "type": "moveHome",
+      "to": "mill",
+      "pause": true
+    },
+    {
+      "type": "place",
+      "id": "dobek",
+      "slot": 0
+    },
+    {
+      "type": "accept",
+      "offerId": "road-toll"
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "begin"
+    },
+    {
+      "type": "move",
+      "actor": "dobek",
+      "to": "D2"
+    },
+    {
+      "type": "guard",
+      "actor": "dobek"
+    },
+    {
+      "type": "move",
+      "actor": "foe:0",
+      "to": "E2"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "dobek"
+    },
+    {
+      "type": "move",
+      "actor": "miran",
+      "to": "D6"
+    },
+    {
+      "type": "guard",
+      "actor": "miran"
+    },
+    {
+      "type": "move",
+      "actor": "foe:1",
+      "to": "E6"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:1",
+      "target": "miran"
+    },
+    {
+      "type": "guard",
+      "actor": "nera"
+    },
+    {
+      "type": "move",
+      "actor": "foe:2",
+      "to": "E3"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:2",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "dobek"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "miran"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:2",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "nera"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:1",
+      "target": "miran"
+    },
+    {
+      "type": "closeReport"
+    },
+    {
+      "type": "accept",
+      "offerId": "sealed-recovery"
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "begin"
+    },
+    {
+      "type": "move",
+      "actor": "dobek",
+      "to": "D3"
+    },
+    {
+      "type": "pickup",
+      "actor": "dobek",
+      "parcel": "seal"
+    },
+    {
+      "type": "move",
+      "actor": "foe:1",
+      "to": "D6"
+    },
+    {
+      "type": "pickup",
+      "actor": "foe:1",
+      "parcel": "prints"
+    },
+    {
+      "type": "move",
+      "actor": "nera",
+      "to": "C3"
+    },
+    {
+      "type": "guard",
+      "actor": "nera"
+    },
+    {
+      "type": "move",
+      "actor": "foe:0",
+      "to": "E3"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "miran"
+    },
+    {
+      "type": "move",
+      "actor": "foe:2",
+      "to": "F4"
+    },
+    {
+      "type": "guard",
+      "actor": "foe:2"
+    },
+    {
+      "type": "handoff",
+      "actor": "dobek",
+      "target": "nera"
+    },
+    {
+      "type": "move",
+      "actor": "foe:1",
+      "to": "G5"
+    },
+    {
+      "type": "deliver",
+      "actor": "foe:1"
+    },
+    {
+      "type": "move",
+      "actor": "nera",
+      "to": "B4"
+    },
+    {
+      "type": "deliver",
+      "actor": "nera"
+    },
+    {
+      "type": "closeReport"
+    },
+    {
+      "type": "pause",
+      "paused": false
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "fieldJoin",
+      "id": "lena"
+    }
+  ],
+  "B95": [
+    {
+      "type": "reserveFuel",
+      "to": null
+    },
+    {
+      "type": "priority",
+      "job": "fuel",
+      "level": 2
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "fieldJoin",
+      "id": "miran"
+    },
+    {
+      "type": "fieldJoin",
+      "id": "dobek"
+    },
+    {
+      "type": "priority",
+      "job": "fuel",
+      "level": 1
+    },
+    {
+      "type": "sell",
+      "itemId": "salvage"
+    },
+    {
+      "type": "repairSquad",
+      "cost": 12
+    },
+    {
+      "type": "moveHome",
+      "to": "mill",
+      "pause": true
+    },
+    {
+      "type": "place",
+      "id": "dobek",
+      "slot": 0
+    },
+    {
+      "type": "accept",
+      "offerId": "road-toll"
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "begin"
+    },
+    {
+      "type": "move",
+      "actor": "dobek",
+      "to": "D2"
+    },
+    {
+      "type": "guard",
+      "actor": "dobek"
+    },
+    {
+      "type": "move",
+      "actor": "foe:0",
+      "to": "E2"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "dobek"
+    },
+    {
+      "type": "move",
+      "actor": "miran",
+      "to": "D6"
+    },
+    {
+      "type": "guard",
+      "actor": "miran"
+    },
+    {
+      "type": "move",
+      "actor": "foe:1",
+      "to": "E6"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:1",
+      "target": "miran"
+    },
+    {
+      "type": "guard",
+      "actor": "nera"
+    },
+    {
+      "type": "move",
+      "actor": "foe:2",
+      "to": "E3"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:2",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "dobek"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "miran"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:2",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "nera"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:1",
+      "target": "miran"
+    },
+    {
+      "type": "closeReport"
+    },
+    {
+      "type": "accept",
+      "offerId": "sealed-recovery"
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "tick",
+      "hours": 1
+    },
+    {
+      "type": "begin"
+    },
+    {
+      "type": "move",
+      "actor": "dobek",
+      "to": "D3"
+    },
+    {
+      "type": "pickup",
+      "actor": "dobek",
+      "parcel": "seal"
+    },
+    {
+      "type": "move",
+      "actor": "foe:1",
+      "to": "D6"
+    },
+    {
+      "type": "pickup",
+      "actor": "foe:1",
+      "parcel": "prints"
+    },
+    {
+      "type": "guard",
+      "actor": "nera"
+    },
+    {
+      "type": "move",
+      "actor": "foe:0",
+      "to": "E3"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "miran"
+    },
+    {
+      "type": "move",
+      "actor": "foe:2",
+      "to": "F4"
+    },
+    {
+      "type": "guard",
+      "actor": "foe:2"
+    },
+    {
+      "type": "disengage",
+      "actor": "dobek",
+      "to": "C3"
+    },
+    {
+      "type": "move",
+      "actor": "foe:1",
+      "to": "G5"
+    },
+    {
+      "type": "deliver",
+      "actor": "foe:1"
+    },
+    {
+      "type": "guard",
+      "actor": "nera"
+    },
+    {
+      "type": "move",
+      "actor": "foe:0",
+      "to": "D3"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "dobek"
+    },
+    {
+      "type": "guard",
+      "actor": "miran"
+    },
+    {
+      "type": "move",
+      "actor": "foe:2",
+      "to": "C4"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:2",
+      "target": "dobek"
+    },
+    {
+      "type": "handoff",
+      "actor": "dobek",
+      "target": "nera"
+    },
+    {
+      "type": "attack",
+      "actor": "foe:2",
+      "target": "nera"
+    },
+    {
+      "type": "deliver",
+      "actor": "nera"
+    },
+    {
+      "type": "closeReport"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "waitHour"
+    },
+    {
+      "type": "fieldJoin",
+      "id": "lena"
+    },
+    {
+      "type": "accept",
+      "offerId": "first-recover"
+    }
+  ]
+}

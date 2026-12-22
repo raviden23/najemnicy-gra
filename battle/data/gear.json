@@ -1,0 +1,14 @@
+{
+  "weapons": {
+    "blade":  {"name":"Miecz — atakuje z sąsiedniego pola","icon":"Sword","min":1,"range":1,"hit":53,"graze":25,"damage":5,"chip":2,"effort":2},
+    "hammer": {"name":"Młot — silniejsze, rzadsze trafienia","icon":"Hammer","min":1,"range":1,"hit":43,"graze":26,"damage":7,"chip":3,"effort":4},
+    "spear":  {"name":"Włócznia — sięga dwóch pól","icon":"MoveUpRight","min":1,"range":2,"hit":45,"graze":25,"damage":4,"chip":2,"effort":2},
+    "bow":    {"name":"Łuk — strzela z odległości od dwóch do czterech pól","icon":"BowArrow","min":2,"range":4,"hit":40,"graze":27,"damage":4,"chip":2,"effort":3}
+  },
+  "armors": {
+    "shell":   {"name":"Łuska solna — do 6 punktów ochrony","icon":"Shield","mass":3,"durability":6,"stride":2,"craftOnly":true,"stages":[{"min":5,"mass":3,"stride":2},{"min":3,"mass":2,"stride":2},{"min":0,"mass":1,"stride":3}]},
+    "coat":  {"name":"Kaftan — do 2 punktów ochrony","icon":"Shirt","mass":1,"durability":2,"stride":3},
+    "mail":  {"name":"Kolczuga — do 5 punktów ochrony","icon":"ShieldHalf","mass":2,"durability":5,"stride":2},
+    "plate": {"name":"Płyty — do 8 punktów ochrony","icon":"Shield","mass":3,"durability":8,"stride":2}
+  }
+}

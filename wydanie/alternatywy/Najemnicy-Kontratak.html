@@ -1,0 +1,431 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>Najemnicy · kontratak</title><style>
+body{font:16px system-ui;background:#211e25;color:#fff4e6;margin:1rem}main{max-width:1170px;margin:auto;padding-bottom:2rem}h1,h2,p{margin:.45rem 0}h2{font-size:1.05rem}button{font:inherit;color:inherit;background:#364253;border:1px solid #b2aba5;border-radius:4px;padding:.35rem .5rem;margin:.15rem;cursor:pointer}button:focus-visible{outline:3px solid #ffe062}button[aria-pressed="true"]{background:#694520}.queue ol{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;list-style:none;margin:.35rem 0}.queue li{padding:.2rem .45rem;border:1px solid #a5a0a0}.queue li[aria-current]{outline:2px solid #ffe062}.queue li.player{background:#21495a}.queue li.enemy{background:#63363b}.board-viewport{overflow:auto}.board{position:relative;margin:.55rem 0}.hex{position:absolute;box-sizing:border-box;width:92px;height:91px;text-align:center;font-size:11px;line-height:1.13;padding:18px 6px 8px;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:center;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:#35343d;border:0;color:inherit}.hex strong{font-size:13px}.hex.player{background:#21495a}.hex.enemy{background:#63363b}.hex.active{background:#315d45}.hex.reach{box-shadow:inset 0 0 0 4px #ffad52}.hex.route{background:#514b27;color:#fff2a0}button.hex{background:#45566c;color:#fff}button.hex.route{background:#776329}button.hex:focus-visible{background:#776329;outline:0}.coord{font-weight:700}.choices,.preview,.threats,.queue{padding:.35rem .55rem;border-bottom:1px solid #514956;margin:.35rem 0}.preview{border:1px solid #ae9562}.warning{color:#ffe08a;font-weight:700}</style></head><body><main id="gra"></main><script>(()=>{const registry={"app/hex-screen.cjs":function(module,exports,require){
+'use strict';
+
+const {create,distance,weapons}=require('./hex-core.cjs');
+const legacyScene=require('./hex-scene.cjs');
+const {weaponText}=require('./hex-readout.cjs');
+
+const pct=odds=>'Trafienie '+odds.hit+'% · draśnięcie '+odds.graze+'% · pudło '+odds.miss+'%'+(odds.protection?' · ochrona po pudłach: +'+odds.protection+' pkt proc. trafienia':'');
+const poolText=ap=>ap?.mode==='split'?'Ruch: '+ap.move+' PA · działania: '+ap.act+' PA':(ap?.shared??0)+' PA na ruch i działania';
+const coord=id=>{
+ const [q,r]=String(id).split(',').map(Number);
+ return Number.isInteger(q)&&Number.isInteger(r)?String.fromCharCode(65+q)+(r+1):String(id);
+};
+
+const specials={push:'Odepchnij',pull:'Przyciągnij',swap:'Zamień miejsca'};
+function characterLines(person){
+ const equipped=(person.equipment??[]).map(id=>specials[id]??id);
+ if(person.weapon==='pike')equipped.push('Nastaw włócznię');
+ const skills=(person.skills??[]).map(id=>id==='swap'?'Zamiana miejsc':id);
+ return ['Ruchy wyposażenia: '+(equipped.join(', ')||'brak'),'Umiejętności postaci: '+(skills.join(', ')||'brak')];
+}
+function responseEvents(events,start){
+ return Number.isInteger(start)&&start>=0&&start<events.length?events.slice(start):events.slice(-7);
+}
+function positionLines(d){
+ const c=d.action, rows=[];
+   if(d.effect&&specials[c.type]){
+    const effect=d.effect, origin=coord(effect.from), landing=coord(effect.to);
+    rows.push(c.type==='swap'?'Umiejętność postaci.':'Ruch wyposażenia.');
+    rows.push(c.target+': '+(effect.from===effect.to?'pozostaje na '+origin:origin+' → '+landing)+'.');
+    if(c.type==='swap'&&effect.actorTo)rows.push(c.actor+' → '+coord(effect.actorTo)+'.');
+    if(effect.blockedBy){
+     const x=effect.blockedBy;
+     rows.push('Zderzenie na '+coord(x.at)+': '+(x.type==='unit'?x.id:'przeszkoda')+'.');
+    }
+    for(const impact of effect.impact??[]){
+     const changes=[impact.armorLoss?'pancerz −'+impact.armorLoss:null,impact.hpLoss?'PŻ −'+impact.hpLoss:null].filter(Boolean);
+     if(changes.length)rows.push(impact.id+': '+changes.join(' · ')+'.');
+    }
+    if(c.type!=='swap'&&effect.alliesInRange)
+     rows.push(effect.alliesInRange.length?'Po tym ustawieniu w zasięgu broni: '+effect.alliesInRange.join(', ')+'. Zasięg nie gwarantuje kolejki ani ataku.':'Po tym ustawieniu żaden inny sojusznik nie ma celu w zasięgu broni.');
+   }
+ return rows;
+}
+
+function boot({root=document.getElementById('gra'),pool='shared',seed=36,legacy=false,scenario=legacy?legacyScene:legacyScene.formationsScene,counterattack=false}={}){
+ const scene=scenario;
+ const isNew=Boolean(scene.formations);
+ const g=create({seed,name:scene.name,scenario:scene,pool,counterattack:isNew&&counterattack});
+ let selected=null, threat=null, inspected=null, latestStart=null;
+ const add=(parent,tag,txt='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;};
+ const control=(parent,txt,fn)=>{const b=add(parent,'button',txt);b.type='button';b.addEventListener('click',fn);return b;};
+ const aim=(c)=>{selected=g.preview(c);render('[data-preview-heading]');};
+ const actionName=c=>specials[c.type]?specials[c.type]+': '+c.target+' ('+coord(c.to)+')':c.type==='attack'?'Atak: '+c.target:c.type==='move'?'Krok na '+coord(c.to):c.type==='undo'?'Cofnij próbny krok i działania od niego':c.type==='end'?'Zakończ kolej':'Nastaw włócznię (ruch broni)';
+ const live=v=>v.hp>0&&!v.escaped;
+ const render=focus=>{
+  const f=g.fact(),actions=g.actions(),byId=new Map(f.units.map(u=>[u.id,u])), field=new Map(f.units.filter(live).map(u=>[u.at,u]));
+  if(threat&&!live(byId.get(threat)??{}))threat=null;
+  const reach=new Set(threat?g.reach(threat):[]);
+  const available=new Map(actions.filter(c=>c.type==='move').map(c=>[c.to,c]));
+  root.replaceChildren();
+  add(root,'h1',f.name);
+  if(isNew&&counterattack)add(root,'p','Kontrataki włączone.');
+  const sceneSwitch=add(root,'nav');
+  sceneSwitch.setAttribute('aria-label','Wybór bitwy');
+  const other=isNew?legacyScene:legacyScene.formationsScene;
+  control(sceneSwitch,'Rozpocznij osobno: '+other.name,()=>boot({root,pool,seed,scenario:other,counterattack}));
+  add(root,'p','Wygrywa strona, która zostanie na polu.');
+  const queue=add(root,'section','','queue');queue.setAttribute('aria-label','Kolejka obu stron');
+  add(queue,'h2','Kolejka');
+  if(f.finish){
+   add(queue,'p',f.finish==='win'?'Wygrana.':'Przegrana.');
+   if(f.escaped)add(queue,'p',f.escaped+' ucieka z pola.');
+  }else{
+   add(queue,'p','Kolej: '+f.active+' · '+poolText(f.ap)).dataset.ap='true';
+   const ol=add(queue,'ol');
+   for(const [i,x] of f.queue.entries()){
+    const side=byId.get(x.id)?.side;
+    const li=add(ol,'li',x.id+' · '+(side==='player'?'nasi':'wróg')+' · '+x.tick,side);
+    if(i===0)li.setAttribute('aria-current','step');
+   }
+  }
+  const previewSlot=add(root,'div');
+  const person=byId.get(inspected);
+  if(person&&live(person)){
+   const card=add(root,'section','','preview');
+   card.setAttribute('aria-label','Wyposażenie postaci');
+   add(card,'h2','Wyposażenie: '+person.id).dataset.weaponHeading='true';
+   add(card,'p',weaponText(weapons[person.weapon]));
+   if(isNew)for(const line of characterLines(person))add(card,'p',line);
+  }
+  const threatBar=add(root,'section','','threats');
+  threatBar.setAttribute('aria-label','Podgląd zasięgu');
+  add(threatBar,'p',threat?'Podświetlony zasięg broni: '+threat+'. To nie zapowiedź celu.':'Możesz pokazać zasięg wybranego przeciwnika.');
+  if(threat)control(threatBar,'Ukryj zasięg',()=>{threat=null;render('[data-range]');});
+  if(!f.finish)for(const u of f.units.filter(u=>live(u)&&u.side==='enemy')){
+   const b=control(threatBar,'Zasięg: '+u.id,()=>{threat=threat===u.id?null:u.id;render('[data-range="'+u.id+'"]');});
+   b.dataset.range=u.id;b.setAttribute('aria-pressed',String(threat===u.id));
+  }
+  const boardViewport=add(root,'div','','board-viewport');
+  const board=add(boardViewport,'section','','board');
+  board.setAttribute('aria-label','Plansza sześciokątów');
+  const maxX=Math.max(...f.cells.map(p=>p.q+p.r/2)), maxR=Math.max(...f.cells.map(p=>p.r));
+  board.style.width=(maxX*94+92)+'px';board.style.height=(maxR*68+91)+'px';
+  const route=new Set([...(selected?.route??[]),selected?.effect?.to,selected?.effect?.actorTo].filter(Boolean));
+  for(const p of f.cells){
+   const u=field.get(p.id),move=available.get(p.id), classes=['hex',u?.side,reach.has(p.id)?'reach':'',route.has(p.id)?'route':'',u?.id===f.active?'active':''].filter(Boolean).join(' ');
+   const el=move?control(board,'',()=>aim(move)):u?control(board,'',()=>{inspected=u.id;render('[data-weapon-heading]');}):add(board,'div');
+   el.className=classes+(p.obstacle?' obstacle':'');
+   if(p.obstacle){el.style.border='2px dashed currentColor';el.style.fontWeight='700';}el.dataset.hex=p.id;el.style.left=((p.q+p.r/2)*94)+'px';el.style.top=(p.r*68)+'px';
+   const state=u?[u.id,(u.side==='player'?'nasi':'wróg'),u.hp+' PŻ',u.armor+' pancerza',weapons[u.weapon]?.name??u.weapon].filter(Boolean):[];
+   el.setAttribute('aria-label',[move?'Podgląd kroku':u?'Wyposażenie '+u.id:null,coord(p.id),p.obstacle?'przeszkoda, pole niedostępne':null,...state,reach.has(p.id)?'w zasięgu '+threat:null].filter(Boolean).join(' · '));
+   add(el,'span',coord(p.id)+(p.obstacle?' · skała':'')+(reach.has(p.id)?' · zasięg':'')+(p.moveCost>1?' · '+p.moveCost+' PA':''),'coord');
+   if(u){
+    add(el,'strong',u.id);
+    add(el,'span',u.hp+' PŻ · '+u.armor+' pancerza');
+    add(el,'span',weapons[u.weapon]?.name??u.weapon);
+   }
+  }
+  const choices=add(root,'section','','choices');choices.setAttribute('aria-label','Rozkazy');
+  add(choices,'h2','Rozkazy');
+  const active=byId.get(f.active);
+  if(active?.cooldownAt>f.tick)add(choices,'p','Włócznię można nastawić od czasu '+active.cooldownAt+'.');
+  if(active?.braceUntil>f.tick)add(choices,'p','Włócznia nastawiona do czasu '+active.braceUntil+'.');
+  for(const c of actions){
+   const b=control(choices,'Podgląd: '+actionName(c)+(c.cost?' · '+c.cost+' PA':''),()=>aim(c));b.dataset.order=String(g.idFor(c));b.dataset.kind=c.type;
+  }
+  if(selected){
+   const preview=add(previewSlot,'section','','preview');preview.setAttribute('aria-label','Podgląd rozkazu');preview.setAttribute('aria-live','polite');
+   const d=selected,c=d.action;
+   add(preview,'h2','Podgląd: '+actionName(c)).dataset.previewHeading='true';
+   if(d.route.length)add(preview,'p','Trasa: '+d.route.map(coord).join(' → '));
+   if(c.type==='undo')add(preview,'p','Wrócisz do stanu sprzed ostatniego próbnego kroku.');
+   else if(c.type==='end')add(preview,'p','Niewydane PA przepadają. Kolej przechodzi dalej.');
+   else add(preview,'p','Koszt: '+d.cost+' PA. Po zatwierdzeniu: '+poolText(d.remaining)+'.');
+   if(c.type==='attack'){
+    const a=byId.get(c.actor),target=byId.get(c.target);
+    if(a&&target){const at=id=>f.cells.find(cell=>cell.id===id);const span=distance(at(a.at),at(target.at));add(preview,'p','Odległość do celu w polach: '+span+'.');}
+   }
+   for(const line of positionLines(d))add(preview,'p',line);
+   if(c.odds)add(preview,'p',pct(c.odds));
+   if(isNew&&counterattack&&c.type==='attack')add(preview,'p',d.counterattack?'Kontratak: '+d.counterattack.actor+' (jeśli przeżyje) · '+pct(d.counterattack.odds)+'.':'Bez kontrataku.');
+   for(const r of c.reactions??[])add(preview,'p',(r.kind==='entry'?'Cios przy wejściu w zasięg włóczni — ':'Cios przy odejściu — ')+r.actor+': '+pct(r.odds)+'. Pełne trafienie zatrzyma ruch. Draśnięcie nie zatrzyma.');
+   if(d.irreversible||c.type==='end'||c.type==='special'){
+    add(preview,'p',c.reactions?.length?'Po zatwierdzeniu i ujawnieniu odpowiedzi wroga nie cofniesz tego kroku.':'Po zatwierdzeniu nie wrócisz do wcześniejszych kroków.').className='warning';
+   }else if(c.type==='move'){
+    add(preview,'p','Tego kroku jeszcze nie wykonano. Po wykonaniu możesz go cofnąć, o ile gra nadal pokazuje Cofnij próbny krok i działania od niego.');
+   }
+   control(preview,'Anuluj podgląd',()=>{selected=null;render('[data-order]');});
+   control(preview,'Zatwierdź: '+actionName(c),()=>{const before=g.fact().events.length;g.order(c);latestStart=c.type==='undo'?null:before;selected=null;render('[data-ap]');}).dataset.confirm='true';
+  }
+  const log=add(root,'section');log.setAttribute('aria-label','Dziennik walki');
+  add(log,'h2',isNew&&latestStart!==null?'Ostatni rozkaz i odpowiedzi':'Dziennik walki');
+  for(const event of (isNew?responseEvents(f.events,latestStart):f.events.slice(-12)))add(log,'p',g.explain(event));
+  const toFocus=focus&&root.querySelector(focus);
+  if(toFocus){if(!toFocus.matches('button'))toFocus.tabIndex=-1;toFocus.focus({preventScroll:!toFocus.dataset.previewHeading&&!toFocus.dataset.weaponHeading});}
+ };
+ render();
+ return g;
+}
+module.exports={boot,pct,poolText,coord,positionLines,characterLines,responseEvents};
+
+},
+"app/hex-core.cjs":function(module,exports,require){
+'use strict';
+const {weaponText}=require('./hex-readout.cjs');
+const dirs=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+const key=(q,r)=>q+','+r;
+const distance=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
+const weapons={
+ hook:{name:'Hak',min:1,max:2,cost:2,power:4,armor:.5},
+ sword:{name:'Miecz',min:1,max:1,cost:2,power:5,armor:.75},
+ pike:{name:'Włócznia',min:1,max:2,cost:2,power:4,armor:.75},
+ bow:{name:'Łuk',min:2,max:4,cost:2,power:4,armor:.75},
+ dagger:{name:'Sztylet',min:1,max:1,cost:2,power:4,armor:0},
+ hammer:{name:'Młot',min:1,max:1,cost:3,power:7,armor:1}
+};
+const copy=x=>JSON.parse(JSON.stringify(x));
+const sample={width:8,height:6,units:[
+ ['Lena','player',1,1,'sword',13,7,10],['Ira','player',1,2,'pike',12,3,12],
+ ['Miran','player',1,3,'bow',10,1,13],['Nera','player',1,4,'hammer',14,6,10],
+ ['Wit','enemy',5,1,'sword',12,5,12],['Ruda','enemy',5,2,'bow',10,2,12],
+ ['Grot','enemy',6,1,'hammer',12,5,10],['Kuna','enemy',5,3,'pike',11,3,12],
+ ['Sroka','enemy',6,3,'dagger',10,0,13],['Marek','enemy',5,4,'sword',11,3,12]
+]};
+function create({seed=36,name='Szkielet walki',scenario=sample,pool='shared',counterattack=false}={}){
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Nieprawidłowe ziarno.');
+ if(!['shared','split'].includes(pool))throw Error('Nieznana pula.');
+ const formations=scenario.formations===true, counterEnabled=formations&&counterattack===true;
+ const blocked=new Set(formations?scenario.obstacles??[]:[]);
+ const cells=[],by=new Map();
+ for(let r=0;r<scenario.height;r++)for(let q=0;q<scenario.width;q++){const id=key(q,r),p={id,q,r,moveCost:scenario.terrain?.[id]??1,...(formations?{obstacle:blocked.has(id)}:{})};cells.push(p);by.set(id,p);}
+ let units=scenario.units.map(([id,side,q,r,weapon,hp,armor,speed])=>({id,side,at:key(q,r),weapon,hp,maxHp:hp,armor,maxArmor:armor,initiative:Math.max(5,speed-Math.floor(armor/3)),misses:0,due:0,braceUntil:0,cooldownAt:0,moveStopped:false,...(formations?{equipment:[...(scenario.equipment?.[id]?.shield?['push']:[]),...(weapon==='hammer'&&!scenario.equipment?.[id]?.shield?['push']:[]),...(weapon==='hook'?['pull']:[])],skills:[...(scenario.skills?.[id]??[])],counterUsed:false}:{})}));
+ let events=[],draws=[],tape=[],roll=seed,tick=0,active=null,ap=null,finish=null,escaped=null,last=null,streak=0,rollback=[];
+ const ids=new Map(),copyView=copy;
+ const get=id=>units.find(u=>u.id===id),alive=(side)=>units.filter(u=>u.hp>0&&!u.escaped&&(!side||u.side===side));
+ const cell=u=>by.get(u.at), dist=(a,b)=>distance(cell(a),cell(b));
+ const weapon=u=>weapons[u.weapon], enemy=u=>alive().filter(v=>v.side!==u.side);
+ const occupied=at=>alive().some(u=>u.at===at);
+ const targets=u=>enemy(u).filter(v=>{let d=dist(u,v),w=weapon(u);return d>=w.min&&d<=w.max;});
+ const log=(type,data)=>events.push({type,tick,...data});
+ const wait=u=>Math.ceil(100/u.initiative);
+ const peek=(list,prior,n)=>{let q=list.slice().sort((a,b)=>a.due-b.due||b.initiative-a.initiative||a.id.localeCompare(b.id));return n>=2&&q[0]?.id===prior&&q.length>1?q[1]:q[0];};
+ const freshAP=()=>pool==='shared'?{mode:pool,shared:5}:{mode:pool,move:2,act:3};
+ const category=t=>pool==='shared'?'shared':t==='move'?'move':'act';
+ const pay=(t,n)=>{ap[category(t)]-=n;};
+ const afford=(t,n)=>ap[category(t)]>=n;
+ function queue(){
+  const q=alive().map(u=>({...u})),ret=[];let p=last,n=streak,t=tick;
+  if(active){const row=q.find(x=>x.id===active);if(row){ret.push({id:active,tick});row.due=t+wait(row);}}
+  while(ret.length<7&&q.length){let u=peek(q,p,n);t=Math.max(t,u.due);ret.push({id:u.id,tick:t});n=u.id===p?n+1:1;p=u.id;u.due=t+wait(u);}
+  return ret;
+ }
+ function begin(){
+  const u=peek(alive(),last,streak);if(!u)return;
+  tick=Math.max(tick,u.due);
+  if(formations)for(const v of alive())if(v.braceUntil&&v.braceUntil<=tick){log('braceExpired',{actor:v.id,used:!!v.braceUsed});v.braceUntil=0;}
+  streak=u.id===last?streak+1:1;last=active=u.id;u.moveStopped=false;if(counterEnabled)u.counterUsed=false;ap=freshAP();rollback=[];
+  log('turn',{actor:u.id});
+ }
+ function settle(){if(!alive('player').length)finish='loss';else if(!alive('enemy').length)finish='win';if(finish)active=null;}
+ function end(){const u=get(active);u.due=tick+wait(u);active=null;rollback=[];settle();if(!finish)begin();}
+ const odds=u=>{let protection=Math.min(15,u.misses*5),hit=62+protection,graze=22;return {hit,graze,miss:100-hit-graze,protection};};
+ function strike(u,v,reaction,kind){
+  const chance=odds(u);roll=(Math.imul(1664525,roll)+1013904223)>>>0;draws.push(roll);
+  const n=roll/4294967296*100,outcome=n<chance.hit?'hit':n<chance.hit+chance.graze?'graze':'miss';
+  let a=0,h=0;
+  if(outcome==='miss')u.misses++;else {
+   u.misses=0;const w=weapon(u),power=outcome==='hit'?w.power:Math.max(1,Math.floor(w.power/2));
+   a=Math.min(v.armor,Math.ceil(power*w.armor));h=Math.min(v.hp,power-a);v.armor-=a;v.hp-=h;
+  }
+  log('attack',{actor:u.id,target:v.id,outcome,reaction,...(kind?{kind}:{}),armorLoss:a,hpLoss:h,fallen:v.hp===0});settle();return outcome;
+ }
+ function leaving(u,to){
+  const a=cell(u),b=by.get(to);
+  return enemy(u).flatMap(v=>{
+   if(weapon(v).min!==1)return [];
+   const braced=v.braceUntil>tick, radius=braced?2:1;
+   const before=distance(a,cell(v)),after=distance(b,cell(v));
+   if(before<=radius&&after>radius)return [{actor:v.id,odds:odds(v),...(formations?{kind:'departure'}:{})}];
+   if(formations&&braced&&before>radius&&after<=radius)return [{actor:v.id,odds:odds(v),kind:'entry'}];
+   return [];
+  });
+ }
+ function counter(u,v){
+  return counterEnabled&&!v.counterUsed&&targets(v).some(t=>t.id===u.id)?{actor:v.id,odds:odds(v),conditional:'survives'}:null;
+ }
+ const displaced=t=>t==='push'||t==='pull'||t==='swap';
+ const collision=u=>({id:u.id,armorLoss:Math.min(u.armor,2),hpLoss:Math.min(u.hp,Math.max(0,2-u.armor))});
+ function positional(u){
+  const p=cell(u),w=weapon(u),out=[];
+  for(const v of alive().filter(v=>v.id!==u.id)){
+   const q=cell(v),d=dist(u,v);
+   if(v.side===u.side){
+    if(d===1&&u.skills.includes('swap')&&afford('swap',1))out.push({type:'swap',actor:u.id,target:v.id,to:u.at,cost:1});
+    continue;
+   }
+   if(d===1&&u.equipment.includes('push')&&afford('push',w.cost)){
+    const to=key(2*q.q-p.q,2*q.r-p.r);
+    if(by.has(to))out.push({type:'push',actor:u.id,target:v.id,to,cost:w.cost});
+   }
+   if(d===2&&u.equipment.includes('pull')&&afford('pull',w.cost)){
+    for(const [dq,dr] of dirs){
+     const to=by.get(key(q.q+dq,q.r+dr));
+     if(to&&!to.obstacle&&!occupied(to.id)&&distance(p,to)===1)out.push({type:'pull',actor:u.id,target:v.id,to:to.id,cost:w.cost});
+    }
+   }
+  }
+  return out;
+ }
+ function effect(c){
+  const u=get(c.actor),v=get(c.target),other=alive().find(x=>x.at===c.to);
+  const blockedBy=c.type==='push'?(by.get(c.to).obstacle?{type:'obstacle',at:c.to}:other?{type:'unit',id:other.id,at:c.to}:null):null;
+  const to=blockedBy?v.at:c.to,actorTo=c.type==='swap'?v.at:u.at;
+  const impact=blockedBy?[collision(v),...(other?[collision(other)]:[])]:[];
+  const falls=new Set(impact.filter(i=>i.hpLoss>=get(i.id).hp).map(i=>i.id));
+  const alliesInRange=(c.type==='swap'||falls.has(v.id)?[]:alive(u.side).filter(x=>x.id!==u.id&&!falls.has(x.id))).filter(x=>{
+   const w=weapon(x),d=distance(cell(x),by.get(to));return d>=w.min&&d<=w.max;
+  }).map(x=>x.id);
+  return {from:v.at,to,actorTo,blockedBy,impact,alliesInRange};
+ }
+ function actions(){
+  if(finish||!active)return [];const u=get(active),w=weapon(u),p=cell(u),list=[];
+  for(const [dq,dr] of dirs){const at=by.get(key(p.q+dq,p.r+dr));if(!u.moveStopped&&at&&!at.obstacle&&!occupied(at.id)&&afford('move',at.moveCost))list.push({type:'move',actor:u.id,to:at.id,cost:at.moveCost,reactions:leaving(u,at.id)});}
+  if(afford('attack',w.cost))for(const v of targets(u))list.push({type:'attack',actor:u.id,target:v.id,cost:w.cost,odds:odds(u),...(counterEnabled?{counterattack:counter(u,v)}:{})});
+  if(formations)list.push(...positional(u));
+  if(u.weapon==='pike'&&tick>=u.cooldownAt&&afford('special',2))list.push({type:'special',actor:u.id,cost:2});
+  if(rollback.length&&u.side==='player')list.push({type:'undo',actor:u.id,cost:0});
+  list.push({type:'end',actor:u.id,cost:0});return list;
+ }
+ const sig=c=>JSON.stringify([c.type,c.actor,c.to??null,c.target??null]);
+ // Index every legal action on committed transitions, never while reading the UI.
+ function indexActions(){for(const c of actions()){const k=sig(c);if(!ids.has(k))ids.set(k,ids.size+1);}}
+ function idFor(c){return ids.get(sig(c));}
+ function perform(c){
+  const u=get(c.actor);
+  if(c.type==='end'){end();return;}
+  if(c.type==='undo'){const s=rollback.pop();({units,events,draws,roll,ap,finish,active}=s);return;}
+  if(c.type==='move'){
+   if(c.reactions.length)rollback=[];
+   else if(u.side==='player')rollback.push(copy({units,events,draws,roll,ap,finish,active}));
+   pay('move',c.cost);const from=u.at;u.at=c.to;log('move',{actor:u.id,from,to:c.to,cost:c.cost});
+   for(const r of c.reactions){if(!u.hp)break;const v=get(r.actor);if(!v.hp)continue;
+    if(formations&&v.braceUntil>tick)v.braceUsed=true;
+    const out=strike(v,u,true,r.kind==='entry'?'entry':undefined);if(out==='hit'){u.moveStopped=true;log('stopped',{actor:u.id,by:v.id,at:u.at});break;}}
+   if(!finish&&!u.hp)end();
+   return;
+  }
+  if(c.type==='attack'){
+   rollback=[];pay('attack',c.cost);
+   const v=get(c.target),reply=counter(u,v);
+   strike(u,v,false);
+   if(reply&&u.hp&&v.hp&&!finish){v.counterUsed=true;strike(v,u,true,'counterattack');if(!finish&&!u.hp)end();}
+   return;
+  }
+  if(displaced(c.type)){
+   const e=effect(c),v=get(c.target);
+   if(c.type==='swap'&&u.side==='player')rollback.push(copy({units,events,draws,roll,ap,finish,active}));
+   else rollback=[];
+   pay(c.type,c.cost);v.at=e.to;u.at=e.actorTo;
+   log(c.type,{actor:u.id,target:v.id,from:e.from,to:e.to,actorTo:e.actorTo,blockedBy:e.blockedBy});
+   for(const i of e.impact){
+    const x=get(i.id);x.armor-=i.armorLoss;x.hp-=i.hpLoss;
+    log('collision',{actor:u.id,target:x.id,at:c.to,armorLoss:i.armorLoss,hpLoss:i.hpLoss,fallen:x.hp===0});
+   }
+   settle();return;
+  }
+  if(c.type==='special'){pay('special',c.cost);u.braceUntil=tick+12;u.cooldownAt=tick+20;if(formations)u.braceUsed=false;log('brace',{actor:u.id,until:u.braceUntil,readyAt:u.cooldownAt});}
+ }
+ function driveEnemy(){
+  while(!finish&&get(active)?.side==='enemy'){
+   const u=get(active),legal=actions();
+   if(alive('enemy').length===1&&!targets(u).length){u.escaped=true;escaped=u.id;log('flee',{actor:u.id});settle();break;}
+   const attack=legal.filter(c=>c.type==='attack').sort((a,b)=>get(a.target).hp-get(b.target).hp)[0];
+   const position=formations?legal.find(c=>c.type==='push'&&effect(c).impact.some(i=>get(i.id).side!==u.side)&&!effect(c).impact.some(i=>get(i.id).side===u.side))??legal.find(c=>c.type==='pull'&&effect(c).alliesInRange.length>0)??(!attack?legal.find(c=>c.type==='pull'||c.type==='push'):null):null;
+   if(position||attack){perform(position??attack);continue;}
+   const d=at=>Math.min(...enemy(u).map(v=>{let n=distance(by.get(at),cell(v)),w=weapon(u);return Math.max(0,w.min-n,n-w.max);}));
+   const moves=legal.filter(c=>c.type==='move').sort((a,b)=>d(a.to)-d(b.to)||a.reactions.length-b.reactions.length);
+   const brace=formations?legal.find(c=>c.type==='special'):null;
+   if(brace&&enemy(u).some(v=>dist(u,v)===3&&weapon(v).max<=2)){perform(brace);perform(legal.find(c=>c.type==='end'));continue;}
+   if(moves[0]&&d(moves[0].to)<d(u.at)){perform(moves[0]);continue;}
+   perform(legal.find(c=>c.type==='end'));
+  }
+ }
+ function order(c){const a=actions().find(x=>c&&sig(x)===sig(c));if(!a||get(active)?.side!=='player')throw Error('To nie jest dostępny rozkaz.');tape.push(copy(a));perform(a);driveEnemy();indexActions();return fact();}
+ function reach(id){const u=get(id);if(!u||!u.hp||u.escaped)return [];const w=weapon(u);return cells.filter(p=>{let d=distance(cell(u),p);return d>=w.min&&d<=w.max}).map(p=>p.id);}
+ function fact(){return copyView({name,tick,finish,cells,units,active,queue:finish?[]:queue(),ap,events,escaped,undoable:rollback.length>0});}
+ function label(c){return displaced(c.type)?({push:'Odepchnij',pull:'Przyciągnij',swap:'Zamień miejsca z'})[c.type]+': '+c.target+' · '+c.cost+' PA · '+coord(effect(c).to):c.type==='move'?'Krok na '+coord(c.to)+' · '+c.cost+' PA'+(c.reactions.length?' · ryzyko ciosu: '+c.reactions.map(x=>x.actor).join(', ')+' · po ujawnieniu ciosu nie można cofnąć':''):
+  c.type==='attack'?'Uderz: '+c.target+' · '+c.cost+' PA · odległość w polach: '+dist(get(c.actor),get(c.target))+' · trafienie '+c.odds.hit+'%, draśnięcie '+c.odds.graze+'%, pudło '+c.odds.miss+'%'+(c.odds.protection?' · ochrona przed pechem +'+c.odds.protection:''):
+  c.type==='undo'?'Cofnij próbny krok i działania od niego':c.type==='special'?'Nastaw włócznię · '+c.cost+' PA · '+(formations?'przez chwilę grozi ciosem przy wejściu i odejściu na granicy dwóch pól':'przez chwilę zagrażasz odchodzącym również z dwóch pól'):'Zakończ kolej';}
+ function commands(){return actions().map(c=>idFor(c)+'. '+label(c)).join('\n');}
+ const coord=id=>{const p=by.get(id);return p?String.fromCharCode(65+p.q)+(p.r+1):id;};
+ function explain(e){
+  if(e.type==='attack')return (e.kind==='counterattack'?'Kontratak: ':e.kind==='entry'?'Cios przy wejściu: ':e.reaction?'Cios przy odejściu: ':'')+e.actor+' → '+e.target+': '+({hit:'trafienie',graze:'draśnięcie',miss:'pudło'}[e.outcome])+(e.armorLoss?' · pancerz −'+e.armorLoss:'')+(e.hpLoss?' · PŻ −'+e.hpLoss:'')+(e.fallen?' · poległ(a)':'')+'.';
+  if(displaced(e.type))return e.actor+' → '+e.target+': '+({push:'odepchnięcie',pull:'przyciągnięcie',swap:'zamiana'})[e.type]+' · '+coord(e.from)+' → '+coord(e.to)+(e.blockedBy?' · zderzenie':'')+'.';
+  if(e.type==='collision')return e.target+' · zderzenie na '+coord(e.at)+' · pancerz −'+e.armorLoss+' · PŻ −'+e.hpLoss+(e.fallen?' · poległ(a)':'')+'.';
+  if(e.type==='move')return e.actor+' idzie na '+coord(e.to)+' ('+e.cost+' PA).';
+  if(e.type==='braceExpired')return e.actor+' kończy nastawienie włóczni'+(e.used?'.':' bez ciosu.') ;
+  if(e.type==='brace')return e.actor+' nastawia włócznię do chwili '+e.until+'; ponownie dostępna od '+e.readyAt+'.';
+  if(e.type==='stopped')return e.by+' zatrzymuje '+e.actor+' na '+coord(e.at)+'.';
+  if(e.type==='flee')return e.actor+' ucieka z pola.';
+  return 'Kolej: '+e.actor+'.';
+ }
+ function preview(input){
+  const found=actions().find(c=>typeof input==='object'?sig(c)===sig(input):String(idFor(c))===String(input));
+  if(!found)throw Error('To nie jest dostępny rozkaz.');
+  const u=get(found.actor),from=u.at,to=found.to??from;
+  return copy({action:found,from,to,irreversible:['attack','push','pull'].includes(found.type)||Boolean(found.reactions?.length),...(displaced(found.type)?{effect:effect(found)}:{}),...(counterEnabled&&found.type==='attack'?{counterattack:found.counterattack}:{}),route:found.type==='move'?[from,to]:[],cost:found.cost,pool:ap,remaining:{...ap,[category(found.type)]:ap[category(found.type)]-found.cost}});
+ }
+ function previewText(c){
+  const d=preview(c);return [label(d.action),...(d.route.length?['Trasa: '+d.route.map(coord).join(' → ')]:[]),...(d.effect?['Cel: '+coord(d.effect.from)+' → '+coord(d.effect.to)+(d.effect.blockedBy?' · zderzenie':'')+'; potem dosięgną: '+(d.effect.alliesInRange.join(', ')||'nikt')+'.',...d.effect.impact.map(i=>i.id+': pancerz −'+i.armorLoss+', PŻ −'+i.hpLoss)]:[]),...(d.counterattack?['Kontratak po przeżyciu: '+d.counterattack.actor+', trafienie '+d.counterattack.odds.hit+'%, draśnięcie '+d.counterattack.odds.graze+'%, pudło '+d.counterattack.odds.miss+'%.']:[]),...((d.action.reactions??[]).map(r=>r.actor+(r.kind==='entry'?' (wejście)':r.kind==='departure'?' (odejście)':'')+': trafienie '+r.odds.hit+'%, draśnięcie '+r.odds.graze+'%, pudło '+r.odds.miss+'%')),d.action.type==='move'?'Po rozkazie pozostanie '+(d.remaining.shared??d.remaining.move)+' PA na krok.':''].filter(Boolean).join('\n');
+ }
+ function show(){
+  const f=fact(),poolText=f.ap?.mode==='split'?'ruch '+f.ap.move+' PA, działania '+f.ap.act+' PA':f.ap?.shared+' PA';
+  const head=f.finish?(f.finish==='win'?'Wygrana.':'Przegrana.')+(f.escaped?' Uciekł: '+f.escaped+'.':''):'Kolej: '+f.active+' · '+poolText;
+  const map=Array.from({length:scenario.height},(_,r)=>(' '.repeat(r))+cells.filter(p=>p.r===r).map(p=>{let u=alive().find(v=>v.at===p.id);return coord(p.id)+':'+(u?.id??(p.obstacle?'#':'·'))}).join(' '));
+  return [name,'Wygrywa strona, która zostanie na polu.',head,'Kolejka: '+f.queue.map(x=>x.id+' ('+x.tick+')').join(', '),...map,...(formations?['# = skała (pole niedostępne).']:[]),...f.units.filter(u=>u.hp&&!u.escaped).map(u=>(u.side==='player'?'Nasz: ':'Wróg: ')+u.id+' '+coord(u.at)+' · '+u.hp+' PŻ · '+u.armor+' pancerza · '+weaponText(weapon(u))+(u.cooldownAt>tick?' · włócznia gotowa od '+u.cooldownAt:'')),...f.events.slice(-7).map(explain)].join('\n');
+ }
+ function step(k){const s=String(k).trim();if(s==='stan')return show();if(s==='rozkazy')return commands();
+  if(s==='pomoc')return 'Wpisz numer rozkazu. „podgląd N” pokazuje koszt i szanse bez wykonania. „zasięg IMIĘ” pokazuje pola pod ostrzałem. „wyjdź” kończy grę.';
+  const prev=s.match(/^podgl[ąa]d (\d+)$/i);if(prev)return previewText(prev[1]);
+  const area=s.match(/^zasi[ęe]g (.+)$/i);if(area){const u=alive().find(u=>u.id.toLocaleLowerCase('pl')===area[1].toLocaleLowerCase('pl'));if(!u)throw Error('Brak takiej postaci na polu.');return u.id+' — '+weaponText(weapon(u))+' · pola w zasięgu: '+reach(u.id).map(coord).join(', ');}
+  const a=actions().find(c=>String(idFor(c))===s);if(!a)throw Error('To nie jest dostępny rozkaz.');order(a);return finish?show():null;}
+ begin();driveEnemy();indexActions();return {fact,actions,order,show,commands,step,idFor,audit:()=>copy({draws,events,tape}),reach,label,preview,previewText,explain};
+}
+module.exports={create,distance,weapons};
+
+},
+"app/hex-readout.cjs":function(module,exports,require){
+'use strict';
+
+function weaponText(w){
+ const range=w.min===w.max?String(w.min):w.min+'–'+w.max;
+ const armor=w.armor===0?'omija pancerz':w.armor===1?'najpierw rozbija pancerz':'część ciosu może przejść przez pancerz';
+ return w.name+' · zasięg '+range+(w.min===1&&w.max===1?' pole':' pola')+' · cios '+w.cost+' PA · '+armor;
+}
+module.exports={weaponText};
+
+},
+"app/hex-scene.cjs":function(module,exports,require){
+'use strict';
+module.exports={
+ name:'Starcie na rozdrożu',width:8,height:6,
+ units:[
+  ['Lena','player',1,1,'sword',13,7,10],['Ira','player',1,2,'pike',12,3,12],
+  ['Miran','player',0,3,'bow',10,1,13],['Nera','player',1,4,'hammer',14,6,10],
+  ['Wit','enemy',5,1,'sword',12,5,12],['Ruda','enemy',5,2,'bow',10,2,12],
+  ['Grot','enemy',6,1,'hammer',12,5,10],['Kuna','enemy',5,3,'pike',11,3,12],
+  ['Sroka','enemy',6,3,'dagger',10,0,13],['Marek','enemy',5,4,'sword',11,3,12]
+ ]
+};
+
+// Rozdroże (#85) remains the original export; #93 is opt-in to core rules
+// and is selected as the default only by the public entry points.
+module.exports.formationsScene={
+ name:'Dwa przejścia pod urwiskiem',width:10,height:7,
+ formations:true,obstacles:['4,5','6,1'],
+ equipment:{Lena:{shield:true},Wit:{shield:true}},skills:{Nera:['swap']},
+ units:[
+  ['Miran','player',0,3,'bow',10,1,13],['Ira','player',2,3,'pike',12,3,12],
+  ['Ada','player',3,3,'hook',11,3,12],['Lena','player',2,5,'sword',13,7,10],
+  ['Nera','player',1,5,'sword',14,6,10],
+  ['Wit','enemy',5,3,'sword',12,5,12],['Ruda','enemy',6,4,'bow',10,2,12],
+  ['Grot','enemy',3,5,'hammer',12,5,10],['Kuna','enemy',7,3,'pike',11,3,12],
+  ['Sroka','enemy',6,2,'dagger',10,0,13],['Marek','enemy',8,4,'sword',11,3,12],
+  ['Borys','enemy',5,2,'hook',11,4,11]
+ ]
+};
+
+}},edges={"app/hex-readout.cjs":{},"app/hex-core.cjs":{"./hex-readout.cjs":"app/hex-readout.cjs"},"app/hex-scene.cjs":{},"app/hex-screen.cjs":{"./hex-core.cjs":"app/hex-core.cjs","./hex-scene.cjs":"app/hex-scene.cjs","./hex-readout.cjs":"app/hex-readout.cjs"}},cache=Object.create(null);function get(id){if(cache[id])return cache[id].exports;const m=cache[id]={exports:{}};registry[id](m,m.exports,dep=>get(edges[id][dep]));return m.exports;}return get("app/hex-screen.cjs");})().boot({"pool":"shared","legacy":false,"counterattack":true});</script></body></html>

@@ -1,0 +1,23 @@
+{
+  "title": "Kiedy wystarczy paliwa?",
+  "alarm": "Godz. {at}: dług +{n}",
+  "dry": "Pobory skończą się wcześniej",
+  "later": "Nie w ciągu 48 h",
+  "recovered": "po opiece:",
+  "trained": "po lekcji:",
+  "food": "w domu +{n} racji",
+  "time": "Gotowe o {at} → dojazd o {arrival}",
+  "first": "Cel kursu",
+  "next": "Pilne paliwo",
+  "free": "Anuluj cel",
+  "fast": "Paliwo przed wszystkimi pracami aż do zebrania zapasu na ten kurs.",
+  "regular": "Przy remisie pierwszeństwo mają opieka, lekcja i racje. Pilne paliwo zostaje włączone także po zebraniu zapasu.",
+  "active": "✓ ",
+  "after": "Po anulowaniu: ",
+  "then": "Potem ustaw „Pilne paliwo”: ",
+  "limit": "Cel ma pierwszeństwo. Pilne na stałe, po innych pilnych. Zakładamy wznowienia i ręczny wyjazd od razu.",
+  "switch": "Zastąpi cel: {name}.",
+  "unset": "Tylko anuluj cel kursu. Zwykłe priorytety się nie zmienią.",
+  "also": " · paliwo gotowe → dojazd o {arrival}",
+  "notYet": " · paliwa jeszcze brak"
+}

@@ -1,0 +1,79 @@
+{
+  "id": "biala-lacha",
+  "name": "Biała Łacha",
+  "home": "home",
+  "locations": {
+    "home": {
+      "name": "Sucha Łacha",
+      "x": 24,
+      "y": 58,
+      "kind": "home",
+      "icon": "House"
+    },
+    "ford": {
+      "name": "Szarobrody Bród",
+      "x": 51,
+      "y": 48,
+      "kind": "ford",
+      "icon": "Waves"
+    },
+    "mill": {
+      "name": "Młyn pod Glinianką",
+      "x": 76,
+      "y": 40,
+      "kind": "mill",
+      "icon": "Warehouse"
+    },
+    "north": {
+      "name": "Górny Trakt",
+      "x": 28,
+      "y": 24,
+      "kind": "road",
+      "icon": "Signpost"
+    },
+    "south": {
+      "name": "Brody Dolne",
+      "x": 51,
+      "y": 73,
+      "kind": "ford",
+      "icon": "Waves"
+    }
+  },
+  "roads": [
+    {
+      "from": "home",
+      "to": "ford",
+      "hours": 6
+    },
+    {
+      "from": "ford",
+      "to": "mill",
+      "hours": 4
+    },
+    {
+      "from": "home",
+      "to": "north",
+      "hours": 4
+    },
+    {
+      "from": "north",
+      "to": "ford",
+      "hours": 7
+    },
+    {
+      "from": "home",
+      "to": "south",
+      "hours": 7
+    },
+    {
+      "from": "south",
+      "to": "mill",
+      "hours": 5
+    },
+    {
+      "from": "ford",
+      "to": "south",
+      "hours": 6
+    }
+  ]
+}

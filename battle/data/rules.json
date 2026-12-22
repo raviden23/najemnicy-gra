@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "dataVersion": 3,
+  "woundAt": 4,
+  "guard": 2,
+  "minFull": 10,
+  "maxFull": 70,
+  "skillFactor": 3,
+  "eligible": 60,
+  "protection": [
+    0,
+    8,
+    12
+  ],
+  "mudExtra": 1,
+  "loot": {
+    "buckle": 1,
+    "salvage": 1,
+    "rations": 2
+  },
+  "traceLife": 1,
+  "heavy": 3,
+  "softExtra": 1,
+  "body": {
+    "threshold": 4,
+    "statBonus": 7,
+    "recovery": 2,
+    "rest": 3,
+    "stressLimit": 2,
+    "stressStep": 5,
+    "exhaustionLoss": 8,
+    "keen": 6,
+    "heavyMove": 1
+  }
+}

@@ -1,0 +1,1644 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>Najemnicy · Kładka na rozpadlinie</title><style>
+body{font:16px system-ui;background:#211e25;color:#fff4e6;margin:1rem}main{max-width:1170px;margin:auto;padding-bottom:2rem}h1,h2,p{margin:.45rem 0}h2{font-size:1.05rem}button{font:inherit;color:inherit;background:#364253;border:1px solid #b2aba5;border-radius:4px;padding:.35rem .5rem;margin:.15rem;cursor:pointer}button:focus-visible{outline:3px solid #ffe062}button[aria-pressed="true"]{background:#694520}.queue ol{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;list-style:none;margin:.35rem 0}.queue li{padding:.2rem .45rem;border:1px solid #a5a0a0}.queue li[aria-current]{outline:2px solid #ffe062}.queue li.player{background:#21495a}.queue li.enemy{background:#63363b}.board-viewport{overflow:auto}.board{position:relative;margin:.55rem 0}.hex{position:absolute;box-sizing:border-box;width:92px;height:91px;text-align:center;font-size:11px;line-height:1.13;padding:18px 6px 8px;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:center;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:#35343d;border:0;color:inherit}.hex strong{font-size:13px}.hex.player{background:#21495a}.hex.enemy{background:#63363b}.hex.active{background:#315d45}.hex.reach{box-shadow:inset 0 0 0 4px #ffad52}.hex.route{background:#514b27;color:#fff2a0}button.hex{background:#45566c;color:#fff}button.hex.route{background:#776329}button.hex:focus-visible{background:#776329;outline:0}.coord{font-weight:700}.choices,.preview,.threats,.queue{padding:.35rem .55rem;border-bottom:1px solid #514956;margin:.35rem 0}.preview{border:1px solid #ae9562}.warning{color:#ffe08a;font-weight:700}</style></head><body><main id="gra"></main><script>(()=>{const registry={"app/hex-screen.cjs":function(module,exports,require){
+'use strict';
+
+const {create,distance,weapons}=require('./hex-core.cjs');
+const legacyScene=require('./hex-scene.cjs');
+const {interruptionLine,magicFinishLine,groupIdentity,magicJournal,ownMagic,preparingMagic,spellLines,spellName}=require('./hex-magic-readout.cjs');
+const {variantScenario,comboFactory,cellMarker,unitMarker,comboReadout,comboEvent}=require('./hex-variant-index.cjs');
+const {weaponText}=require('./hex-readout.cjs');
+const {moraleText,enemyOrders,numbersText,breakdownLines,nearBreakText,exitLines}=require('./hex-morale-readout.cjs');
+
+const pct=odds=>'Trafienie '+odds.hit+'% · draśnięcie '+odds.graze+'% · pudło '+odds.miss+'%'+(odds.protection?' · ochrona po pudłach: +'+odds.protection+' pkt proc. trafienia':'');
+const poolText=ap=>ap?.mode==='split'?'Ruch: '+ap.move+' PA · działania: '+ap.act+' PA':(ap?.shared??0)+' PA na ruch i działania';
+const coord=id=>{
+ const [q,r]=String(id).split(',').map(Number);
+ return Number.isInteger(q)&&Number.isInteger(r)?String.fromCharCode(65+q)+(r+1):String(id);
+};
+
+const specials={push:'Odepchnij',pull:'Przyciągnij',swap:'Zamień miejsca'};
+function characterLines(person){
+ const equipped=(person.equipment??[]).map(id=>specials[id]??id);
+ if(person.weapon==='pike')equipped.push('Nastaw włócznię');
+ const skills=(person.skills??[]).map(id=>id==='swap'?'Zamiana miejsc':id);
+ return ['Ruchy wyposażenia: '+(equipped.join(', ')||'brak'),'Umiejętności postaci: '+(skills.join(', ')||'brak')];
+}
+function responseEvents(events,start){
+ return Number.isInteger(start)&&start>=0&&start<events.length?events.slice(start):events.slice(-7);
+}
+function positionLines(d){
+ const c=d.action, rows=[];
+   if(d.effect&&specials[c.type]){
+    const effect=d.effect, origin=coord(effect.from), landing=coord(effect.to);
+    rows.push(c.type==='swap'?'Umiejętność postaci.':'Ruch wyposażenia.');
+    rows.push(c.target+': '+(effect.from===effect.to?'pozostaje na '+origin:origin+' → '+landing)+'.');
+    if(c.type==='swap'&&effect.actorTo)rows.push(c.actor+' → '+coord(effect.actorTo)+'.');
+    if(effect.blockedBy){
+     const x=effect.blockedBy;
+     rows.push('Zderzenie na '+coord(x.at)+': '+(x.type==='unit'?x.id:'przeszkoda')+'.');
+    }
+    for(const impact of effect.impact??[]){
+     const changes=[impact.armorLoss?'pancerz −'+impact.armorLoss:null,impact.hpLoss?'PŻ −'+impact.hpLoss:null].filter(Boolean);
+     if(changes.length)rows.push(impact.id+': '+changes.join(' · ')+'.');
+    }
+    if(c.type!=='swap'&&effect.alliesInRange)
+     rows.push(effect.alliesInRange.length?'Po tym ustawieniu w zasięgu broni: '+effect.alliesInRange.join(', ')+'. Zasięg nie gwarantuje kolejki ani ataku.':'Po tym ustawieniu żaden inny sojusznik nie ma celu w zasięgu broni.');
+   }
+ return rows;
+}
+
+function moraleEventLine(g,e){
+ if((e.type==='push'||e.type==='pull')&&e.blockedBy){
+  const by=e.blockedBy;
+  return e.actor+' przesuwa: '+e.target+'. Zderzenie na '+coord(by.at)+': '+(by.type==='unit'?'postać '+by.id:'przeszkoda')+'.';
+ }
+ if(e.type==='collision'){
+  const losses=[e.armorLoss?'pancerz −'+e.armorLoss:null,e.hpLoss?'PŻ −'+e.hpLoss:null].filter(Boolean);
+  return e.target+' · zderzenie na '+coord(e.at)+(losses.length?' · '+losses.join(' · '):'')+(e.fallen?' · poległ(a)':'')+'.';
+ }
+ return g.explain(e);
+}
+function positionalSummary(d){
+ const e=d.effect,c=d.action;if(!e)return '';
+ const s=[];
+ if(e.blockedBy){const b=e.blockedBy;s.push('zderzenie: '+(b.type==='unit'?b.id:'przeszkoda')+' na '+coord(b.at));
+  const hits=e.impact?.filter(i=>i.armorLoss||i.hpLoss).map(i=>i.id+' ('+[i.armorLoss?'pancerz −'+i.armorLoss:null,i.hpLoss?'PŻ −'+i.hpLoss:null].filter(Boolean).join(', ')+')');
+  if(hits?.length)s.push(hits.join(', '));}
+ if(c.type==='pull'||c.type==='push')s.push(e.alliesInRange?.length?'po ruchu dosięgną: '+e.alliesInRange.join(', '):'po ruchu brak innych w zasięgu');
+ return s.join(' · ');
+}
+function moveRiskLine(r){
+ return (r.kind==='entry'?'Cios przy wejściu: ':'Cios przy odejściu: ')+r.actor+' · pełne trafienie może zatrzymać krok';
+}
+// One public, read-only decision summary for the numbered list and the screen.
+function decisionSummary(f,d,{counterattack=false,magic=false,combo}={}){
+ const c=d?.action;if(!c)return '';
+ const target=f.units?.find(u=>u.id===c.target);
+ const rows=[];
+ if(d.effect&&specials[c.type]){
+  rows.push('Pole celu: '+coord(d.effect.to));
+  if(c.type==='swap'&&d.effect.actorTo)rows.push(c.actor+' → '+coord(d.effect.actorTo));
+  rows.push(positionalSummary(d));
+ }
+ if(c.odds)rows.push(pct(c.odds));
+ rows.push(numbersText(d.numbers??d.effect?.numbers));
+ for(const risk of d.moraleRisk??[])rows.push(nearBreakText({id:risk.actor,nearBreak:risk}));
+ if(counterattack&&c.type==='attack')rows.push(d.counterattack?'Kontratak: '+d.counterattack.actor+' (jeśli przeżyje) · '+pct(d.counterattack.odds):'Bez kontrataku');
+ if(magic){
+  rows.push(interruptionLine(d,target));
+  const actor=f.units?.find(u=>u.id===c.actor);
+  if(combo==='fracture'&&c.type==='end'&&actor?.magic?.preparing)rows.push('Nie możesz teraz działać: '+actor.id+' nadal przygotowuje czar. '+preparingMagic(actor,combo));
+  if(d.spell){
+   rows.push(...spellLines(d));
+   if(d.spell.aftereffect&&!d.spell.beneficiaries?.length)rows.push('Może wykorzystać: nikt w obecnym ustawieniu');
+  }
+ }
+ if(combo&&['attack','push','pull'].includes(c.type))rows.push(...comboReadout(f,d));
+ for(const r of c.reactions??[])rows.push(moveRiskLine(r));
+ return rows.filter(Boolean).join(' · ');
+}
+function boot({root=document.getElementById('gra'),pool='shared',seed=36,legacy=false,counterattack=false,variant,scenario=variantScenario(variant)??(legacy?legacyScene:counterattack?legacyScene.formationsScene:variantScenario('fracture'))}={}){
+ const scene=scenario;
+ const isNew=Boolean(scene.formations), moraleMode=Boolean(scene.morale), magicMode=Boolean(scene.magic), comboMode=scene.magicCombo;
+ const preparation=u=>preparingMagic(u,comboMode);
+ const g=create({seed,name:scene.name,scenario:scene,pool,counterattack:isNew&&counterattack,comboFactory});
+ let selected=null, threat=null, inspected=null, latestStart=null;
+ const add=(parent,tag,txt='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;};
+ const control=(parent,txt,fn)=>{const b=add(parent,'button',txt);b.type='button';b.addEventListener('click',fn);return b;};
+ const aim=(c)=>{selected=g.preview(c);render('[data-preview-heading]');};
+ const actionName=c=>c.type==='cast'||c.type==='prepare'?(c.type==='cast'?'Rzuć: ':'Przygotuj: ')+spellName(c.spell,comboMode)+(c.target?' · '+c.target:c.to?' · '+coord(c.to):''):specials[c.type]?specials[c.type]+': '+c.target+' ('+coord(c.to)+')':c.type==='attack'?'Atak: '+c.target:c.type==='move'?'Krok na '+coord(c.to):c.type==='undo'?'Cofnij próbny krok i działania od niego':c.type==='end'?'Zakończ kolej':'Nastaw włócznię (ruch broni)';
+ const live=v=>v.hp>0&&!v.escaped&&!v.retreated;
+ const render=focus=>{
+  const f=g.fact(),actions=g.actions(),byId=new Map(f.units.map(u=>[u.id,u])), field=new Map(f.units.filter(live).map(u=>[u.at,u]));
+  if(threat&&!live(byId.get(threat)??{}))threat=null;
+  const reach=new Set(threat?g.reach(threat):[]);
+  const available=new Map(actions.filter(c=>c.type==='move').map(c=>[c.to,c]));
+  root.replaceChildren();
+  add(root,'h1',f.name);
+  if(isNew&&counterattack)add(root,'p','Kontrataki włączone.');
+  const sceneSwitch=add(root,'nav');
+  sceneSwitch.setAttribute('aria-label','Wybór bitwy');
+   const alternatives=counterattack?[legacyScene,legacyScene.formationsScene]:[legacyScene,legacyScene.formationsScene,legacyScene.moraleScene];
+  for(const other of alternatives.filter(x=>x!==scene))control(sceneSwitch,'Rozpocznij osobno: '+other.name,()=>boot({root,pool,seed,scenario:other,counterattack}));
+  add(root,'p','Wygrywa strona, która zostanie na polu.');
+  const queue=add(root,'section','','queue');queue.setAttribute('aria-label','Kolejka obu stron');
+  add(queue,'h2','Kolejka');
+  if(f.finish){
+   add(queue,'p',f.finish==='win'?'Wygrana.':'Przegrana.');
+   if(f.escaped)add(queue,'p',f.escaped+' ucieka z pola.');
+   if(moraleMode)for(const row of [...(magicMode?[magicFinishLine(f)].filter(Boolean):breakdownLines(f.breakdown)),...exitLines(f.units)])add(queue,'p',row);
+  }else{
+   add(queue,'p','Kolej: '+f.active+' · '+poolText(f.ap)).dataset.ap='true';
+   const ol=add(queue,'ol');
+   for(const [i,x] of f.queue.entries()){
+    const side=byId.get(x.id)?.side;
+    const li=add(ol,'li',x.id+' · '+(side==='player'?'nasi':'wróg')+' · '+x.tick,side);
+    if(magicMode) { const prep=preparation(byId.get(x.id)); if(prep)add(li,'div',prep); }
+    if(i===0)li.setAttribute('aria-current','step');
+   }
+   if(magicMode)for(const u of f.units.filter(u=>u.magic?.preparing&&!f.queue.some(q=>q.id===u.id))){
+    add(queue,'p',u.id+' · '+preparation(u)).dataset.offQueuePreparation=u.id;
+   }
+  }
+  if(moraleMode&&!f.finish){
+   const orders=add(root,'section');orders.setAttribute('aria-label','Rozkazy oddziałów wroga');
+   add(orders,'h2','Rozkazy oddziałów wroga');
+   for(const [i,row] of enemyOrders(f).entries())add(orders,'p',(magicMode?'G'+(i+1)+' · ':'')+row);
+  }
+  if(comboMode&&!f.finish){
+   const active=f.cells.flatMap(p=>{const m=cellMarker(p,f.tick);return m?[coord(p.id)+' · '+m.text]:[];});
+   if(active.length)add(root,'p','Aktywne pola: '+active.join('; ')+'.').dataset.comboFields='true';
+   const named=f.units.filter(live).filter(unitMarker).map(u=>u.id+' · '+unitMarker(u).text);
+   if(named.length)add(root,'p','Znaki na postaciach: '+named.join('; ')+'.').dataset.comboUnits='true';
+  }
+  const previewSlot=add(root,'div');
+  if(magicMode&&!f.finish){
+   const panel=add(root,'section');panel.setAttribute('aria-label','Magowie i przygotowanie');
+   add(panel,'h2','Magowie');
+   for(const u of f.units.filter(u=>live(u)&&u.magic)){
+    const details=[...ownMagic(u),preparation(u)].filter(Boolean);
+    if(details.length)add(panel,'p',u.id+' · '+details.join(' '));
+   }
+   add(panel,'p','Tarcza między magiem a celem zatrzymuje pocisk także po własnej stronie. Hak lub pchnięcie przerywa przygotowanie, jeśli przesunie maga.');
+  }
+  const person=byId.get(inspected);
+  if(person&&live(person)){
+   const card=add(root,'section','','preview');
+   card.setAttribute('aria-label','Wyposażenie postaci');
+   add(card,'h2','Wyposażenie: '+person.id).dataset.weaponHeading='true';
+   add(card,'p',weaponText(weapons[person.weapon]));
+   if(moraleMode){
+    add(card,'p',person.hp+' PŻ · '+person.armor+' pancerza');
+    if(moraleText(person))add(card,'p',moraleText(person));
+   }
+   if(magicMode) {
+    const group=groupIdentity(f,person);
+    if(group)add(card,'p',group.mark+' · '+group.name);
+    for(const line of [...ownMagic(person),preparation(person)].filter(Boolean))add(card,'p',line);
+   }
+   if(isNew)for(const line of characterLines(person))add(card,'p',line);
+  }
+  const threatBar=add(root,'section','','threats');
+  threatBar.setAttribute('aria-label','Podgląd zasięgu');
+  add(threatBar,'p',threat?'Podświetlony zasięg broni: '+threat+'. To nie zapowiedź celu.':'Możesz pokazać zasięg wybranego przeciwnika.');
+  if(threat)control(threatBar,'Ukryj zasięg',()=>{threat=null;render('[data-range]');});
+  if(!f.finish)for(const u of f.units.filter(u=>live(u)&&u.side==='enemy')){
+   const b=control(threatBar,(magicMode&&u.magic?'Zasięg broni: ':'Zasięg: ')+u.id,()=>{threat=threat===u.id?null:u.id;render('[data-range="'+u.id+'"]');});
+   b.dataset.range=u.id;b.setAttribute('aria-pressed',String(threat===u.id));
+  }
+  const boardViewport=add(root,'div','','board-viewport');
+  const board=add(boardViewport,'section','','board');
+  board.setAttribute('aria-label','Plansza sześciokątów');
+  const maxX=Math.max(...f.cells.map(p=>p.q+p.r/2)), maxR=Math.max(...f.cells.map(p=>p.r));
+  board.style.width=(maxX*94+92)+'px';board.style.height=(maxR*68+91)+'px';
+  const route=new Set([...(selected?.route??[]),selected?.effect?.to,selected?.effect?.actorTo].filter(Boolean));
+  for(const p of f.cells){
+   const u=field.get(p.id),move=available.get(p.id), classes=['hex',u?.side,reach.has(p.id)?'reach':'',route.has(p.id)?'route':'',u?.id===f.active?'active':''].filter(Boolean).join(' ');
+   const el=move?control(board,'',()=>aim(move)):u?control(board,'',()=>{inspected=u.id;render('[data-weapon-heading]');}):add(board,'div');
+   const marker=comboMode?(cellMarker(p,f.tick)??unitMarker(u)):null, wall=p.obstacle&&marker?.mark!=='K';
+   el.className=classes+(wall?' obstacle':'');
+   if(marker){el.style.boxShadow='inset 0 0 0 3px #f1ac62';if(!u)el.style.background='#543925';}
+   if(wall){el.style.border='2px dashed currentColor';el.style.fontWeight='700';}el.dataset.hex=p.id;el.style.left=((p.q+p.r/2)*94)+'px';el.style.top=(p.r*68)+'px';
+   const group=magicMode?groupIdentity(f,u):null;
+   const state=u?[u.id,(u.side==='player'?'nasi':'wróg'),u.hp+' PŻ',u.armor+' pancerza',weapons[u.weapon]?.name??u.weapon].filter(Boolean):[];
+   el.setAttribute('aria-label',[move?'Podgląd kroku':u?'Wyposażenie '+u.id:null,coord(p.id),marker?marker.text:null,wall?'przeszkoda, pole niedostępne':null,...state,group?group.mark+' · '+group.name:null,moraleMode&&u?moraleText(u):null,magicMode&&u?preparation(u):null,reach.has(p.id)?'w zasięgu '+threat:null].filter(Boolean).join(' · '));
+   add(el,'span',coord(p.id)+(group?' · '+group.mark:'')+(marker?' · '+(u?marker.mark:marker.label):wall?' · skała':'')+(reach.has(p.id)?' · zasięg':'')+(p.moveCost>1?' · '+p.moveCost+' PA':''),'coord');
+   if(u){
+    add(el,'strong',u.id);
+    const preparing=magicMode&&u.magic?.preparing;
+    if(preparing){
+     const badge=add(el,'span','Skupia '+preparing.turnsRemaining+' · zas. '+preparing.range);
+     badge.dataset.preparationBadge='true';badge.style.whiteSpace='nowrap';badge.style.fontSize='10px';
+    }
+    if(moraleMode){
+     el.style.padding='12px 5px';
+     el.style.gap='1px';
+     const morale=add(el,'span',moraleText(u));
+     morale.dataset.moraleLabel='true';
+     morale.style.whiteSpace='nowrap';
+     const vitals=add(el,'span',u.hp+' PŻ · '+u.armor+' panc.');
+     vitals.style.whiteSpace='nowrap';
+    }else add(el,'span',u.hp+' PŻ · '+u.armor+' pancerza');
+    if(!preparing)add(el,'span',weapons[u.weapon]?.name??u.weapon);
+   }
+  }
+  const choices=add(root,'section','','choices');choices.setAttribute('aria-label','Rozkazy');
+  add(choices,'h2','Rozkazy');
+  const active=byId.get(f.active);
+  if(active?.cooldownAt>f.tick)add(choices,'p','Włócznię można nastawić od czasu '+active.cooldownAt+'.');
+  if(active?.braceUntil>f.tick)add(choices,'p','Włócznia nastawiona do czasu '+active.braceUntil+'.');
+  for(const c of actions){
+   const summary=isNew?decisionSummary(f,g.preview(c),{counterattack,magic:magicMode,combo:comboMode}):'';
+   const b=control(choices,'Podgląd: '+actionName(c)+(c.cost?' · '+c.cost+' PA':'')+(summary?' · '+summary:''),()=>aim(c));b.dataset.order=String(g.idFor(c));b.dataset.kind=c.type;
+  }
+  if(selected){
+   const preview=add(previewSlot,'section','','preview');preview.setAttribute('aria-label','Podgląd rozkazu');preview.setAttribute('aria-live','polite');
+   const d=selected,c=d.action;
+   add(preview,'h2','Podgląd: '+actionName(c)).dataset.previewHeading='true';
+   if(d.route.length)add(preview,'p','Trasa: '+d.route.map(coord).join(' → '));
+   if(c.type==='undo')add(preview,'p','Wrócisz do stanu sprzed ostatniego próbnego kroku.');
+   else if(c.type==='end')add(preview,'p','Niewydane PA przepadają. Kolej przechodzi dalej.');
+   else add(preview,'p','Koszt: '+d.cost+' PA. Po zatwierdzeniu: '+poolText(d.remaining)+'.');
+   if(c.type==='attack'){
+    const a=byId.get(c.actor),target=byId.get(c.target);
+    if(a&&target){const at=id=>f.cells.find(cell=>cell.id===id);const span=distance(at(a.at),at(target.at));add(preview,'p','Odległość do celu w polach: '+span+'.');}
+   }
+   if(magicMode)for(const line of spellLines(d))add(preview,'p',line);
+   if(comboMode)for(const line of comboReadout(f,d))add(preview,'p',line);
+   for(const line of positionLines(d))add(preview,'p',line);
+   const interruption=magicMode&&interruptionLine(d,byId.get(c.target));if(interruption)add(preview,'p',interruption);
+   if(c.odds)add(preview,'p',pct(c.odds));
+   if(moraleMode){const n=numbersText(d.numbers??d.effect?.numbers);if(n)add(preview,'p',n);for(const risk of d.moraleRisk??[]){const line=nearBreakText({id:risk.actor,nearBreak:risk});if(line)add(preview,'p',line);}}
+   if(isNew&&counterattack&&c.type==='attack')add(preview,'p',d.counterattack?'Kontratak: '+d.counterattack.actor+' (jeśli przeżyje) · '+pct(d.counterattack.odds)+'.':'Bez kontrataku.');
+   for(const r of c.reactions??[])add(preview,'p',isNew?moveRiskLine(r):(r.kind==='entry'?'Cios przy wejściu w zasięg włóczni — ':'Cios przy odejściu — ')+r.actor+': '+pct(r.odds)+'. Pełne trafienie zatrzyma ruch. Draśnięcie nie zatrzyma.');
+   if(d.irreversible||c.type==='end'||c.type==='special'){
+    add(preview,'p',c.reactions?.length?'Po zatwierdzeniu i ujawnieniu odpowiedzi wroga nie cofniesz tego kroku.':'Po zatwierdzeniu nie wrócisz do wcześniejszych kroków.').className='warning';
+   }else if(c.type==='move'){
+    add(preview,'p','Tego kroku jeszcze nie wykonano. Po wykonaniu możesz go cofnąć, o ile gra nadal pokazuje Cofnij próbny krok i działania od niego.');
+   }
+   control(preview,'Anuluj podgląd',()=>{selected=null;render('[data-order]');});
+   control(preview,'Zatwierdź: '+actionName(c),()=>{const before=g.fact().events.length;g.order(c);latestStart=c.type==='undo'?null:before;selected=null;render('[data-ap]');}).dataset.confirm='true';
+  }
+  const log=add(root,'section');log.setAttribute('aria-label','Dziennik walki');
+  add(log,'h2',isNew&&latestStart!==null?'Ostatni rozkaz i odpowiedzi':'Dziennik walki');
+  for(const event of (isNew?responseEvents(f.events,latestStart):f.events.slice(-12)))add(log,'p',comboMode&&/^(bridge|embers|fracture|combo)/.test(event.type)?comboEvent(g,event):moraleMode?moraleEventLine(g,event):g.explain(event));
+  if(magicMode&&f.finish){
+   const recap=add(root,'section');recap.setAttribute('aria-label','Przebieg czarów');
+   add(recap,'h2','Przebieg czarów');
+   const rows=magicJournal(g,f.events,comboMode?comboEvent:undefined);
+   for(const row of rows.length?rows:['Nie użyto czarów.'])add(recap,'p',row);
+  }
+  const toFocus=focus&&root.querySelector(focus);
+  if(toFocus){if(!toFocus.matches('button'))toFocus.tabIndex=-1;toFocus.focus({preventScroll:!toFocus.dataset.previewHeading&&!toFocus.dataset.weaponHeading});}
+ };
+ render();
+ return g;
+}
+module.exports={boot,decisionSummary,moveRiskLine,pct,poolText,coord,positionLines,characterLines,responseEvents,positionalSummary,moraleEventLine};
+
+},
+"app/hex-core.cjs":function(module,exports,require){
+'use strict';
+const {weaponText}=require('./hex-readout.cjs');
+const dirs=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+const key=(q,r)=>q+','+r;
+const distance=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
+const weapons={
+ hook:{name:'Hak',min:1,max:2,cost:2,power:4,armor:.5},
+ sword:{name:'Miecz',min:1,max:1,cost:2,power:5,armor:.75},
+ pike:{name:'Włócznia',min:1,max:2,cost:2,power:4,armor:.75},
+ bow:{name:'Łuk',min:2,max:4,cost:2,power:4,armor:.75},
+ dagger:{name:'Sztylet',min:1,max:1,cost:2,power:4,armor:0},
+ hammer:{name:'Młot',min:1,max:1,cost:3,power:7,armor:1}
+};
+const copy=x=>JSON.parse(JSON.stringify(x));
+const sample={width:8,height:6,units:[
+ ['Lena','player',1,1,'sword',13,7,10],['Ira','player',1,2,'pike',12,3,12],
+ ['Miran','player',1,3,'bow',10,1,13],['Nera','player',1,4,'hammer',14,6,10],
+ ['Wit','enemy',5,1,'sword',12,5,12],['Ruda','enemy',5,2,'bow',10,2,12],
+ ['Grot','enemy',6,1,'hammer',12,5,10],['Kuna','enemy',5,3,'pike',11,3,12],
+ ['Sroka','enemy',6,3,'dagger',10,0,13],['Marek','enemy',5,4,'sword',11,3,12]
+]};
+function create({seed=36,name='Szkielet walki',scenario=sample,pool='shared',counterattack=false,comboFactory}={}){
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Nieprawidłowe ziarno.');
+ if(!['shared','split'].includes(pool))throw Error('Nieznana pula.');
+ const formations=scenario.formations===true, counterEnabled=formations&&counterattack===true, moraleEnabled=formations&&scenario.morale===true;
+ const magicEnabled=formations&&scenario.magic===true, combo=magicEnabled&&scenario.magicCombo?(comboFactory?.(scenario)??null):null;
+ const magicTurns={player:0,enemy:0}, ownTurns=new Map(), pending=new Map();
+ const snapshots=typeof combo?.snapshot==='function'&&typeof combo?.restore==='function';
+ if(combo?.onMove&&!snapshots)throw new TypeError('Adapter onMove wymaga snapshot i restore dla Cofnij.');
+ const blocked=new Set(formations?scenario.obstacles??[]:[]);
+ const cells=[],by=new Map();
+ for(let r=0;r<scenario.height;r++)for(let q=0;q<scenario.width;q++){const id=key(q,r),p={id,q,r,moveCost:scenario.terrain?.[id]??1,...(formations?{obstacle:blocked.has(id)}:{})};cells.push(p);by.set(id,p);}
+ let units=scenario.units.map(([id,side,q,r,weapon,hp,armor,speed])=>({id,side,at:key(q,r),weapon,hp,maxHp:hp,armor,maxArmor:armor,initiative:Math.max(5,speed-Math.floor(armor/3)),misses:0,due:0,braceUntil:0,cooldownAt:0,moveStopped:false,...(formations?{equipment:[...(scenario.equipment?.[id]?.shield?['push']:[]),...(weapon==='hammer'&&!scenario.equipment?.[id]?.shield?['push']:[]),...(weapon==='hook'?['pull']:[])],skills:[...(scenario.skills?.[id]??[])],counterUsed:false}:{}),...(moraleEnabled?{morale:Math.max(1,Math.min(100,scenario.moraleStart?.[id]??100)),broken:false,retreated:false}:{})}));
+ let events=[],draws=[],tape=[],roll=seed,tick=0,active=null,ap=null,finish=null,escaped=null,breakdown=null,finishCause=null,firstBreak={},last=null,streak=0,rollback=[];
+ if(magicEnabled)for(const u of units){const d=scenario.mages?.[u.id];if(d){const maxMana=d.manaMax??5;u.magic={mana:maxMana,maxMana,cooldownLeft:0,preparing:null};}}
+ const ids=new Map(),copyView=copy;
+ const get=id=>units.find(u=>u.id===id),alive=(side)=>units.filter(u=>u.hp>0&&!u.escaped&&!u.retreated&&(!side||u.side===side));
+ const cell=u=>by.get(u.at), dist=(a,b)=>distance(cell(a),cell(b));
+ const weapon=u=>weapons[u.weapon], enemy=u=>alive().filter(v=>v.side!==u.side);
+ const occupied=at=>alive().some(u=>u.at===at);
+ const targets=u=>enemy(u).filter(v=>{let d=dist(u,v),w=weapon(u);return d>=w.min&&d<=w.max;});
+ const log=(type,data)=>events.push({type,tick,...data});
+ const directives={shield:['Napór tarcz','Trzymaj linię'],bow:['Trzymaj dystans','Skupiony ostrzał']};
+ const groups=moraleEnabled?(scenario.enemyGroups??[]).map(g=>({id:g.id,name:g.name,members:[...g.members],style:g.style,index:0,acted:new Set()})):[];
+ const groupOf=u=>groups.find(g=>g.members.includes(u.id));
+ const orderOf=g=>directives[g.style]?.[g.index]??'Zwykły atak';
+ function groupDone(u){
+  const g=groupOf(u);if(!g||!directives[g.style])return;
+  g.acted.add(u.id);
+  const remaining=alive('enemy').filter(v=>g.members.includes(v.id));
+  if(remaining.length&&remaining.every(v=>g.acted.has(v.id))){g.index=1-g.index;g.acted.clear();log('groupOrder',{actor:g.name,group:g.id,order:orderOf(g)});}
+ }
+ const wait=u=>Math.ceil(100/u.initiative);
+ const peek=(list,prior,n)=>{let q=list.slice().sort((a,b)=>a.due-b.due||b.initiative-a.initiative||a.id.localeCompare(b.id));return n>=2&&q[0]?.id===prior&&q.length>1?q[1]:q[0];};
+ const freshAP=()=>pool==='shared'?{mode:pool,shared:5}:{mode:pool,move:2,act:3};
+ const category=t=>pool==='shared'?'shared':t==='move'?'move':'act';
+ const pay=(t,n)=>{ap[category(t)]-=n;};
+ const afford=(t,n)=>ap[category(t)]>=n;
+ function queue(limit=7){
+  const q=alive().map(u=>({...u})),ret=[];let p=last,n=streak,t=tick;
+  if(active){const row=q.find(x=>x.id===active);if(row){ret.push({id:active,tick});row.due=t+wait(row);}}
+  while(ret.length<limit&&q.length){let u=peek(q,p,n);t=Math.max(t,u.due);ret.push({id:u.id,tick:t});n=u.id===p?n+1:1;p=u.id;u.due=t+wait(u);}
+  return ret;
+ }
+ const spells={spark:{name:'Iskra',manaCost:1,cost:2,preparationTurns:0,range:3,cooldownTurns:1,power:2},bolt:{name:'Skupiony pocisk',manaCost:3,cost:2,preparationTurns:1,range:4,cooldownTurns:2,power:5},...(combo?.spells??{})};
+ const opposite=s=>s==='player'?'enemy':'player';
+ const hasShield=u=>scenario.equipment?.[u.id]?.shield===true;
+ function shieldBetween(u,v){
+  const a=cell(u),b=cell(v),n=distance(a,b);
+  for(let i=1;i<n;i++){
+   const x=a.q+(b.q-a.q)*i/n,y=a.r+(b.r-a.r)*i/n;
+   function hexAt(d){
+    const q=x+d,r=y+2*d,z=-q-r;let Q=Math.round(q),R=Math.round(r),Z=Math.round(z);
+    const ds=[Math.abs(Q-q),Math.abs(R-r),Math.abs(Z-z)];
+    if(ds[0]>ds[1]&&ds[0]>ds[2])Q=-R-Z;
+    else if(ds[1]>ds[2])R=-Q-Z;
+    return key(Q,R);
+   }
+   const band=new Set([hexAt(0.0000001),hexAt(-0.0000001)]);
+   const near=alive().filter(t=>t.id!==u.id&&t.id!==v.id&&hasShield(t)&&band.has(t.at));
+   if(near.length)return {type:'shield',id:near[0].id,at:near[0].at};
+  }
+  return null;
+ }
+ function ctx(u){
+  const us=alive().map(x=>({...x}));
+  const landings=combo?.needsLandings?us.flatMap(a=>positional(a,true).filter(c=>c.type==='push'||c.type==='pull').map(c=>{const p=effect(c);return {actor:a.id,side:a.side,from:p.from,to:p.to};}).filter(c=>c.from!==c.to)):[];
+  return {u,actor:u,tick,scenario,units:us,landings,cells:cells.map(c=>({...c,...combo?.projectCell?.(c,tick)})),range:spells.bolt.range,dist:distance,distance:(a,b)=>distance(by.get(a),by.get(b)),free:at=>by.has(at)&&!by.get(at).obstacle&&!occupied(at)};
+ }
+ function spellInfo(u,v,id,to){
+  const {name,manaCost,preparationTurns,range,cooldownTurns}=spells[id];
+  const blockedBy=v?shieldBetween(u,v):to&&spells[id].projectile?shieldBetween(u,{at:to}):null;
+  return {name,manaCost,preparationTurns,range,cooldownTurns,blockedBy,aftereffect:null,beneficiaries:[],...(combo?.describe?.({...ctx(u),v,id,to,queue:()=>queue(32),alive,reach,blockedBy,prepTurns:preparationTurns})??{})};
+ }
+ function magicOptions(u){
+  if(!u.magic||u.magic.preparing||u.magic.cooldownLeft)return [];
+  const opts=Object.entries(spells).flatMap(([spell,d])=>!d.cellTarget&&u.magic.mana>=d.manaCost&&afford('spell',d.cost)?enemy(u)
+   .filter(v=>dist(u,v)<=d.range).map(v=>({type:d.preparationTurns?'prepare':'cast',actor:u.id,target:v.id,spell,cost:d.cost})):[]);
+  const seen=new Set();
+  for(const {spell,to} of combo?.cellOptions?.(ctx(u))??[]){
+   const d=spells[spell],p=by.get(to),k=JSON.stringify([spell,to]);
+   if(!d?.cellTarget||!p||seen.has(k)||dist(u,{at:to})>d.range||u.magic.mana<d.manaCost||!afford('spell',d.cost))continue;
+   seen.add(k);opts.push({type:d.preparationTurns?'prepare':'cast',actor:u.id,to,spell,cost:d.cost});
+  }
+  return opts;
+ }
+ function release(u,v,id,to){
+  const d=spells[id];
+  if(d.cellTarget){
+   const x={...ctx(u),spell:id,to};
+   const legal=by.has(to)&&dist(u,{at:to})<=d.range&&(combo?.cellLegal?.(x)??(combo?.cellOptions?.(x)??[]).some(c=>c.spell===id&&c.to===to));
+   if(!legal){log('spellInterrupted',{actor:u.id,spell:id,reason:'range-or-absent'});return;}
+   const blocker=d.projectile?shieldBetween(u,{at:to}):null;
+   if(blocker){log('spellBlocked',{actor:u.id,spell:id,blocker:blocker.id,at:blocker.at});return;}
+   if(combo?.onSpell?.({...x,v:null,id,log}))log('spellCast',{actor:u.id,spell:id,to,armorLoss:0,hpLoss:0,fallen:false});
+   return;
+  }
+  if(!v||!alive(v.side).some(x=>x.id===v.id)||dist(u,v)>d.range){log('spellInterrupted',{actor:u.id,spell:id,reason:'range-or-absent'});return;}
+  const blocker=shieldBetween(u,v);
+  if(blocker){log('spellBlocked',{actor:u.id,target:v.id,spell:id,blocker:blocker.id,at:blocker.at});return;}
+  if(combo?.onSpell?.({u,v,id,tick,log})){log('spellCast',{actor:u.id,target:v.id,spell:id,armorLoss:0,hpLoss:0,fallen:false});return;}
+  const armorLoss=Math.min(v.armor,d.power),hpLoss=Math.min(v.hp,d.power-armorLoss);
+  v.armor-=armorLoss;v.hp-=hpLoss;
+  log('spellCast',{actor:u.id,target:v.id,spell:id,armorLoss,hpLoss,fallen:v.hp===0});
+  if(!v.hp)deathShock(v);settle();
+ }
+ function interrupt(u,reason='displacement'){
+  if(!u.magic?.preparing)return;
+  log('spellInterrupted',{actor:u.id,spell:u.magic.preparing.spell,reason});
+  pending.delete(u.id);u.magic.preparing=null;
+ }
+ function magicBegin(u){
+  if(!u.magic)return;
+  const own=ownTurns.get(u.id)??0;
+  if(own&&own%2===0)u.magic.mana=Math.min(u.magic.maxMana,u.magic.mana+1);
+  u.magic.cooldownLeft=Math.max(0,u.magic.cooldownLeft-1);
+  const c=pending.get(u.id);if(!c)return;
+  const p=u.magic.preparing;
+  p.turnsRemaining=Math.max(0,p.turnsRemaining-1);
+  p.waitingForOpponent=magicTurns[opposite(u.side)]<=c.opponent;
+  if(p.turnsRemaining||p.waitingForOpponent)return;
+  pending.delete(u.id);u.magic.preparing=null;
+  release(u,get(c.target),p.spell,c.to);
+ }
+ function begin(){
+  const u=peek(alive(),last,streak);if(!u)return;
+  tick=Math.max(tick,u.due);
+  if(formations)for(const v of alive())if(v.braceUntil&&v.braceUntil<=tick){log('braceExpired',{actor:v.id,used:!!v.braceUsed});v.braceUntil=0;}
+  streak=u.id===last?streak+1:1;last=active=u.id;u.moveStopped=false;if(counterEnabled)u.counterUsed=false;ap=freshAP();rollback=[];
+  log('turn',{actor:u.id});combo?.onTurn?.({u,tick,log});magicBegin(u);
+ }
+ function settle(){
+  const side=!alive('player').length?'player':!alive('enemy').length?'enemy':null;
+  if(!side)return;
+  finish=side==='enemy'?'win':'loss';
+  if(magicEnabled){
+   const last=events.findLast(e=>e.type==='broken'&&get(e.actor)?.side===side||e.fallen&&get(e.target)?.side===side);
+   if(last)finishCause={kind:last.type==='broken'?'retreat':'fall',actor:last.type==='broken'?last.actor:last.target,side};
+  }
+  if(moraleEnabled){
+   const causes=units.filter(u=>u.side===side&&u.hp>0&&u.retreated).map(u=>u.breakCause);
+   if(causes.length&&(!magicEnabled||finishCause?.kind==='retreat')){breakdown={side,tick,causes,firstCause:firstBreak[side]};log('breakdown',{side,firstCause:breakdown.firstCause});}
+  }
+  active=null;
+ }
+ function end(){const u=get(active);if(magicEnabled){magicTurns[u.side]++;if(u.magic)ownTurns.set(u.id,(ownTurns.get(u.id)??0)+1);}if(moraleEnabled&&u.hp&&!u.broken){const a=numbers(u);if(a.attackers-a.supporters>=2)moraleChange([[u,16,'surrounded',{attackers:a.attackers,supporters:a.supporters}]]);}groupDone(u);u.due=tick+wait(u);active=null;rollback=[];settle();if(!finish)begin();}
+ function numbers(v,at=v.at,excluded=new Set(),positions={}){
+  const spot=by.get(at),ring=alive().filter(x=>x.id!==v.id&&!excluded.has(x.id)&&distance(by.get(positions[x.id]??x.at),spot)===1);
+  const attackers=ring.filter(x=>x.side!==v.side).length,supporters=ring.length-attackers;
+  return {attackers,supporters,bonus:Math.min(12,Math.max(0,attackers-Math.max(1,supporters))*4)};
+ }
+ function odds(u,v){
+  const protection=Math.min(15,u.misses*5),graze=22;
+  const n=moraleEnabled&&v?numbers(v):null,bonus=n?Math.min(n.bonus,16-protection):0;
+  const hit=62+protection+bonus;
+  return {hit,graze,miss:100-hit-graze,protection,...(n?{numbers:{...n,bonus}}:{})};
+ }
+ function nearBreak(u,at=u.at,excluded=new Set(),positions={}){
+  if(!moraleEnabled||u.retreated||!u.hp||excluded.has(u.id)||u.morale>breakThreshold+deathMorale)return null;
+  const n=numbers(u,at,excluded,positions);
+  if(n.attackers-n.supporters>=2)return {actor:u.id,morale:u.morale,reason:'surrounded',attackers:n.attackers,supporters:n.supporters};
+  const e=events.findLast(x=>x.type==='morale'&&x.actor===u.id);
+  return e?{actor:u.id,morale:u.morale,reason:e.reason,...(e.source?{source:e.source}:{}),...(e.attackers===undefined?{}:{attackers:e.attackers,supporters:e.supporters})}:null;
+ }
+ function moraleChange(changes){
+  const direct=[];
+  function apply(u,delta,reason,detail){
+   if(!u.hp||u.escaped||u.broken)return false;
+   const from=u.morale,to=Math.max(0,from-delta);
+   u.morale=to;log('morale',{actor:u.id,reason,from,to,...detail});
+   if(to>breakThreshold)return false;
+   u.broken=true;u.retreated=true;combo?.onRemove?.({u,reason:'retreated',tick,log});u.breakCause={actor:u.id,reason,...detail};
+   firstBreak[u.side]??={...u.breakCause,tick};
+   log('broken',{actor:u.id,reason,...detail});
+   interrupt(u,'retreated');
+   return true;
+  }
+  for(const [u,delta,reason,detail] of changes)if(apply(u,delta,reason,detail))direct.push(u);
+  // One bounded wave: new panics from the wave never seed this same shock.
+  const neighbors=new Map();
+  for(const u of direct)for(const v of alive(u.side))if(v.id!==u.id&&dist(u,v)===1&&!neighbors.has(v.id))neighbors.set(v.id,u.id);
+  for(const [id,source] of neighbors)apply(get(id),20,'panic',{source});
+ }
+ const deathMorale=38, breakThreshold=25;
+ function deathShock(v){
+  interrupt(v,'fallen');combo?.onRemove?.({u:v,reason:'fallen',tick,log});
+  if(moraleEnabled)moraleChange(alive(v.side).filter(u=>dist(u,v)===1).map(u=>[u,deathMorale,'death',{source:v.id}]));
+ }
+ function strike(u,v,reaction,kind){
+  const chance=odds(u,v);roll=(Math.imul(1664525,roll)+1013904223)>>>0;draws.push(roll);
+  const n=roll/4294967296*100,outcome=n<chance.hit?'hit':n<chance.hit+chance.graze?'graze':'miss';
+  combo?.onHit?.({u,v,outcome,reaction,log});
+  let a=0,h=0;
+  if(outcome==='miss')u.misses++;else {
+   u.misses=0;const w=weapon(u),power=outcome==='hit'?w.power:Math.max(1,Math.floor(w.power/2));
+   a=Math.min(v.armor,Math.ceil(power*w.armor));h=Math.min(v.hp,power-a);v.armor-=a;v.hp-=h;
+  }
+  log('attack',{actor:u.id,target:v.id,outcome,reaction,...(kind?{kind}:{}),armorLoss:a,hpLoss:h,fallen:v.hp===0});if(v.hp===0)deathShock(v);settle();return outcome;
+ }
+ function leaving(u,to){
+  const a=cell(u),b=by.get(to);
+  return enemy(u).flatMap(v=>{
+   if(weapon(v).min!==1)return [];
+   const braced=v.braceUntil>tick, radius=braced?2:1;
+   const before=distance(a,cell(v)),after=distance(b,cell(v));
+   if(before<=radius&&after>radius)return [{actor:v.id,odds:odds(v,u),...(formations?{kind:'departure'}:{})}];
+   if(formations&&braced&&before>radius&&after<=radius)return [{actor:v.id,odds:odds(v,u),kind:'entry'}];
+   return [];
+  });
+ }
+ function counter(u,v){
+  return counterEnabled&&!v.counterUsed&&targets(v).some(t=>t.id===u.id)?{actor:v.id,odds:odds(v,u),conditional:'survives'}:null;
+ }
+ const displaced=t=>t==='push'||t==='pull'||t==='swap';
+ const collision=u=>({id:u.id,armorLoss:Math.min(u.armor,2),hpLoss:Math.min(u.hp,Math.max(0,2-u.armor))});
+ function positional(u,geometryOnly=false){
+  const p=cell(u),w=weapon(u),out=[];
+  for(const v of alive().filter(v=>v.id!==u.id)){
+   const q=cell(v),d=dist(u,v);
+   if(v.side===u.side){
+    if(d===1&&u.skills.includes('swap')&&afford('swap',1))out.push({type:'swap',actor:u.id,target:v.id,to:u.at,cost:1});
+    continue;
+   }
+   if(d===1&&u.equipment.includes('push')&&(geometryOnly||afford('push',w.cost))){
+    const to=key(2*q.q-p.q,2*q.r-p.r);
+    if(by.has(to))out.push({type:'push',actor:u.id,target:v.id,to,cost:w.cost});
+   }
+   if(d===2&&u.equipment.includes('pull')&&(geometryOnly||afford('pull',w.cost))){
+    for(const [dq,dr] of dirs){
+     const to=by.get(key(q.q+dq,q.r+dr));
+     if(to&&!to.obstacle&&!occupied(to.id)&&distance(p,to)===1)out.push({type:'pull',actor:u.id,target:v.id,to:to.id,cost:w.cost});
+    }
+   }
+  }
+  return out;
+ }
+ function effect(c){
+  const u=get(c.actor),v=get(c.target),other=alive().find(x=>x.at===c.to);
+  const blockedBy=c.type==='push'?(by.get(c.to).obstacle?{type:'obstacle',at:c.to}:other?{type:'unit',id:other.id,at:c.to}:null):null;
+  const to=blockedBy?v.at:c.to,actorTo=c.type==='swap'?v.at:u.at;
+  const impact=blockedBy?[collision(v),...(other?[collision(other)]:[])]:[];
+  const falls=new Set(impact.filter(i=>i.hpLoss>=get(i.id).hp).map(i=>i.id));
+  const alliesInRange=(c.type==='swap'||falls.has(v.id)?[]:alive(u.side).filter(x=>x.id!==u.id&&!falls.has(x.id))).filter(x=>{
+   const w=weapon(x),d=distance(cell(x),by.get(to));return d>=w.min&&d<=w.max;
+  }).map(x=>x.id);
+  return {from:v.at,to,actorTo,blockedBy,impact,alliesInRange,...(moraleEnabled&&c.type!=='swap'?{numbers:numbers(v,to,falls),nearBreak:nearBreak(v,to,falls)}:{})};
+ }
+ function actions(){
+  if(finish||!active)return [];const u=get(active),w=weapon(u),p=cell(u),list=[];
+  if(u.magic?.preparing)return [{type:'end',actor:u.id,cost:0}];
+  for(const [dq,dr] of dirs){const at=by.get(key(p.q+dq,p.r+dr));if(!u.moveStopped&&at&&stepPassable(at,u)&&!occupied(at.id)&&afford('move',at.moveCost))list.push({type:'move',actor:u.id,to:at.id,cost:at.moveCost,reactions:leaving(u,at.id)});}
+  if(afford('attack',w.cost))for(const v of targets(u))list.push({type:'attack',actor:u.id,target:v.id,cost:w.cost,odds:odds(u,v),...(counterEnabled?{counterattack:counter(u,v)}:{})});
+  if(formations)list.push(...positional(u));
+  if(magicEnabled)list.push(...magicOptions(u));
+  if(u.weapon==='pike'&&tick>=u.cooldownAt&&afford('special',2))list.push({type:'special',actor:u.id,cost:2});
+  if(rollback.length&&u.side==='player')list.push({type:'undo',actor:u.id,cost:0});
+  list.push({type:'end',actor:u.id,cost:0});return list;
+ }
+ const sig=c=>JSON.stringify([c.type,c.actor,c.to??null,c.target??null,...(c.spell?[c.spell]:[])]);
+ // Index every legal action on committed transitions, never while reading the UI.
+ function indexActions(){for(const c of actions()){const k=sig(c);if(!ids.has(k))ids.set(k,ids.size+1);}}
+ function idFor(c){return ids.get(sig(c));}
+ // Copy plugin snapshots together with the normal checkpoint so mutable references cannot alias it.
+ function checkpoint(){return copy({units,events,draws,roll,ap,finish,active,...(snapshots?{comboState:combo.snapshot()??null}:{})});}
+ function perform(c){
+  const u=get(c.actor);
+  if(c.type==='end'){end();return;}
+  if(c.type==='undo'){const s=rollback.pop();({units,events,draws,roll,ap,finish,active}=s);if(snapshots)combo.restore(s.comboState);return;}
+  if(c.type==='move'){
+   if(c.reactions.length)rollback=[];
+   else if(u.side==='player')rollback.push(checkpoint());
+   pay('move',c.cost);const from=u.at;u.at=c.to;log('move',{actor:u.id,from,to:c.to,cost:c.cost});combo?.onMove?.({u,from,to:c.to,tick,log});
+   for(const r of c.reactions){if(!u.hp)break;const v=get(r.actor);if(!v.hp)continue;
+    if(formations&&v.braceUntil>tick)v.braceUsed=true;
+    const out=strike(v,u,true,r.kind==='entry'?'entry':undefined);if(out==='hit'){u.moveStopped=true;log('stopped',{actor:u.id,by:v.id,at:u.at});break;}}
+   if(!finish&&(!u.hp||u.retreated))end();
+   return;
+  }
+  if(c.type==='cast'||c.type==='prepare'){
+   const d=spells[c.spell];rollback=[];pay('spell',c.cost);u.magic.mana-=d.manaCost;u.magic.cooldownLeft=d.cooldownTurns;
+   if(c.type==='cast'){release(u,get(c.target),c.spell,c.to);return;}
+   u.magic.preparing={spell:c.spell,turnsRemaining:d.preparationTurns,range:d.range,waitingForOpponent:true};
+   pending.set(u.id,{target:c.target,to:c.to,opponent:magicTurns[opposite(u.side)]});
+   log('spellPrepare',{actor:u.id,spell:c.spell,turnsRemaining:d.preparationTurns,range:d.range});
+   end();return;
+  }
+  if(c.type==='attack'){
+   rollback=[];pay('attack',c.cost);
+   const v=get(c.target),reply=counter(u,v);
+   strike(u,v,false);
+   if(reply&&u.hp&&v.hp&&!u.retreated&&!v.retreated&&!finish){v.counterUsed=true;strike(v,u,true,'counterattack');if(!finish&&(!u.hp||u.retreated))end();}
+   return;
+  }
+  if(displaced(c.type)){
+   const e=effect(c),v=get(c.target);
+   if(c.type==='swap'&&u.side==='player')rollback.push(checkpoint());
+   else rollback=[];
+   pay(c.type,c.cost);v.at=e.to;u.at=e.actorTo;
+   if((c.type==='push'||c.type==='pull')&&e.from!==e.to)interrupt(v);
+   log(c.type,{actor:u.id,target:v.id,from:e.from,to:e.to,actorTo:e.actorTo,blockedBy:e.blockedBy});
+   for(const i of e.impact){
+    const x=get(i.id);x.armor-=i.armorLoss;x.hp-=i.hpLoss;
+    log('collision',{actor:u.id,target:x.id,at:c.to,armorLoss:i.armorLoss,hpLoss:i.hpLoss,fallen:x.hp===0});
+   }
+   for(const i of e.impact)if(get(i.id).hp===0)deathShock(get(i.id));
+   if((c.type==='push'||c.type==='pull')&&e.from!==e.to&&v.hp&&!v.retreated){
+    const result=combo?.onDisplace?.({kind:c.type,actor:u,subject:v,from:e.from,to:e.to,tick,log});
+    if(Number.isFinite(result?.power)&&result.power>0){
+     const armorLoss=Math.min(v.armor,result.power),hpLoss=Math.min(v.hp,result.power-armorLoss);
+     v.armor-=armorLoss;v.hp-=hpLoss;
+     log('comboDamage',{actor:u.id,target:v.id,armorLoss,hpLoss,fallen:v.hp===0,kind:c.type});
+     if(!v.hp)deathShock(v);
+    }
+   }
+   settle();if(!finish&&u.retreated)end();return;
+  }
+  if(c.type==='special'){pay('special',c.cost);u.braceUntil=tick+12;u.cooldownAt=tick+20;if(formations)u.braceUsed=false;log('brace',{actor:u.id,until:u.braceUntil,readyAt:u.cooldownAt});}
+ }
+ const stepPassable=(cell,u)=>!cell.obstacle||combo?.movementPassable?.({cell,u,tick,scenario})===true;
+ function detour(u,legal){
+  const starts=legal.filter(c=>c.type==='move'),w=weapon(u),foes=enemy(u);
+  if(!starts.length)return null;
+  const seen=new Map([[u.at,0]]), open=[];
+  for(const first of starts){seen.set(first.to,first.cost);open.push({at:first.to,cost:first.cost,first});}
+  while(open.length){
+   open.sort((a,b)=>a.cost-b.cost||a.first.reactions.length-b.first.reactions.length);
+   const part=open.shift(),p=by.get(part.at);
+   if(seen.get(part.at)!==part.cost)continue;
+   if(foes.some(v=>{const d=distance(p,cell(v));return d>=w.min&&d<=w.max;}))return part.first;
+   for(const [dq,dr] of dirs){
+    const c=by.get(key(p.q+dq,p.r+dr));
+    if(!c||!stepPassable(c,u)||occupied(c.id))continue;
+    const cost=part.cost+c.moveCost;
+    if(cost>=(seen.get(c.id)??Infinity))continue;
+    seen.set(c.id,cost);open.push({at:c.id,cost,first:part.first});
+   }
+  }
+  return null;
+ }
+ function driveEnemy(){
+  while(!finish&&get(active)?.side==='enemy'){
+   const u=get(active),legal=actions();
+   if(!magicEnabled&&!moraleEnabled&&alive('enemy').length===1&&!targets(u).length){u.escaped=true;escaped=u.id;log('flee',{actor:u.id});settle();break;}
+   const magic=legal.filter(c=>c.spell&&(!c.target||!shieldBetween(u,get(c.target))));
+   const preparations=magic.filter(c=>c.type==='prepare');
+   const choice=combo?.scoring?preparations.map(c=>({c,score:combo.scoring({u,v:get(c.target),to:c.to,tick,preview:spellInfo(u,get(c.target),c.spell,c.to)})})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0]?.c:preparations[0];
+   const cast=magic.find(c=>c.type==='cast'&&c.target&&get(c.target).hp+get(c.target).armor<=spells[c.spell].power)??choice??magic.find(c=>c.type==='cast');
+   if(cast){perform(cast);continue;}
+   const attackPriority=c=>combo?.attackPriority?.({u,v:get(c.target)})??0;
+   const attack=legal.filter(c=>c.type==='attack').sort((a,b)=>attackPriority(b)-attackPriority(a)||get(a.target).hp-get(b.target).hp)[0];
+   const position=formations?legal.find(c=>c.type==='push'&&effect(c).impact.some(i=>get(i.id).side!==u.side)&&!effect(c).impact.some(i=>get(i.id).side===u.side))??legal.find(c=>c.type==='pull'&&effect(c).alliesInRange.length>0)??(!attack?legal.find(c=>c.type==='pull'||c.type==='push'):null):null;
+   const group=groupOf(u);
+   const chooseAttack=group?.style==='shield'&&group.index===1?attack??position:position??attack;
+   if(group?.style==='bow'&&group.index===0&&attack){
+    const w=weapon(u),foes=enemy(u),minRange=at=>Math.min(...foes.map(v=>distance(by.get(at),cell(v))));
+    const current=minRange(u.at),away=legal.filter(c=>c.type==='move'&&!c.reactions.length&&minRange(c.to)>current&&foes.some(v=>{const d=distance(by.get(c.to),cell(v));return d>=w.min&&d<=w.max;})).sort((a,b)=>minRange(b.to)-minRange(a.to));
+    if(current<=2&&away[0]){perform(away[0]);continue;}
+   }
+   if(chooseAttack){perform(chooseAttack);continue;}
+   const d=at=>Math.min(...enemy(u).map(v=>{let n=distance(by.get(at),cell(v)),w=weapon(u);return Math.max(0,w.min-n,n-w.max);}));
+   const moves=legal.filter(c=>c.type==='move').sort((a,b)=>d(a.to)-d(b.to)||a.reactions.length-b.reactions.length);
+   const brace=formations?legal.find(c=>c.type==='special'):null;
+   if(brace&&enemy(u).some(v=>dist(u,v)===3&&weapon(v).max<=2)){perform(brace);perform(legal.find(c=>c.type==='end'));continue;}
+   // Recompute the same route criterion after every paid step; do not turn back to a geometric shortcut.
+   const around=magicEnabled&&d(u.at)>0?detour(u,legal):null;
+   if(around){perform(around);continue;}
+   if(moves[0]&&d(moves[0].to)<d(u.at)){perform(moves[0]);continue;}
+   perform(legal.find(c=>c.type==='end'));
+  }
+ }
+ function order(c){const a=actions().find(x=>c&&sig(x)===sig(c));if(!a||get(active)?.side!=='player')throw Error('To nie jest dostępny rozkaz.');tape.push(copy(a));perform(a);driveEnemy();indexActions();return fact();}
+ function reach(id){const u=get(id);if(!u||!u.hp||u.escaped||u.retreated)return [];const w=weapon(u);return cells.filter(p=>{let d=distance(cell(u),p);return d>=w.min&&d<=w.max}).map(p=>p.id);}
+ function fact(){return copyView({name,tick,finish,cells:combo?.projectCell?cells.map(c=>({...c,...combo.projectCell(c,tick)})):cells,units:moraleEnabled||magicEnabled?units.map(u=>({...u,...(moraleEnabled?{nearBreak:nearBreak(u)}:{}),...(u.magic?.preparing?{magic:{...u.magic,preparing:{...u.magic.preparing,waitingForOpponent:magicTurns[opposite(u.side)]<=pending.get(u.id).opponent}}}:{})})):units,active,queue:finish?[]:queue(),ap,events,escaped,undoable:rollback.length>0,...(magicEnabled?{finishCause}:{}),...(moraleEnabled?{breakdown,enemyGroups:groups.map(g=>({id:g.id,name:g.name,order:orderOf(g),members:g.members}))}: {})});}
+ function label(c){return c.spell?(c.type==='prepare'?'Przygotuj: ':'Rzuć: ')+spells[c.spell].name+' → '+(c.target??coord(c.to))+' · '+c.cost+' PA · '+spells[c.spell].manaCost+' many':displaced(c.type)?({push:'Odepchnij',pull:'Przyciągnij',swap:'Zamień miejsca z'})[c.type]+': '+c.target+' · '+c.cost+' PA · '+coord(effect(c).to):c.type==='move'?'Krok na '+coord(c.to)+' · '+c.cost+' PA'+(c.reactions.length?' · ryzyko ciosu: '+c.reactions.map(x=>x.actor).join(', ')+' · po ujawnieniu ciosu nie można cofnąć':''):
+  c.type==='attack'?'Uderz: '+c.target+' · '+c.cost+' PA · odległość w polach: '+dist(get(c.actor),get(c.target))+' · trafienie '+c.odds.hit+'%, draśnięcie '+c.odds.graze+'%, pudło '+c.odds.miss+'%'+(c.odds.protection?' · ochrona przed pechem +'+c.odds.protection:''):
+  c.type==='undo'?'Cofnij próbny krok i działania od niego':c.type==='special'?'Nastaw włócznię · '+c.cost+' PA · '+(formations?'przez chwilę grozi ciosem przy wejściu i odejściu na granicy dwóch pól':'przez chwilę zagrażasz odchodzącym również z dwóch pól'):'Zakończ kolej';}
+ function commands(){return actions().map(c=>idFor(c)+'. '+label(c)).join('\n');}
+ const coord=id=>{const p=by.get(id);return p?String.fromCharCode(65+p.q)+(p.r+1):id;};
+ function explain(e){
+  const pluginExplanation=combo?.explain?.(e);if(pluginExplanation)return pluginExplanation;
+  if(e.type==='comboDamage')return e.actor+' → '+e.target+': skutek przesunięcia'+(e.armorLoss?' · pancerz −'+e.armorLoss:'')+(e.hpLoss?' · PŻ −'+e.hpLoss:'')+(e.fallen?' · poległ(a)':'')+'.';
+  if(e.type==='spellPrepare')return e.actor+' przygotowuje '+spells[e.spell].name+' · zasięg '+e.range+'.';
+  if(e.type==='spellInterrupted'&&e.reason==='range-or-absent'&&spells[e.spell]?.cellTarget)return e.actor+' · '+spells[e.spell].name+': czar nie zadziałał, bo wybranego pola nie dało się już użyć.';
+  if(e.type==='spellInterrupted')return e.actor+' · przerwano '+spells[e.spell].name+({displacement:' po przesunięciu.',fallen:' — mag poległ.',retreated:' — mag opuścił pole.','range-or-absent':' — cel poza zasięgiem albo opuścił pole.'})[e.reason];
+  if(e.type==='spellBlocked')return e.blocker+' zatrzymuje pocisk od '+e.actor+' tarczą.';
+  if(e.type==='spellCast')return e.actor+' rzuca '+spells[e.spell].name+' → '+(e.target??coord(e.to))+(e.armorLoss?' · pancerz −'+e.armorLoss:'')+(e.hpLoss?' · PŻ −'+e.hpLoss:'')+(e.fallen?' · poległ(a)':'')+'.';
+  if(e.type==='attack')return (e.kind==='counterattack'?'Kontratak: ':e.kind==='entry'?'Cios przy wejściu: ':e.reaction?'Cios przy odejściu: ':'')+e.actor+' → '+e.target+': '+({hit:'trafienie',graze:'draśnięcie',miss:'pudło'}[e.outcome])+(e.armorLoss?' · pancerz −'+e.armorLoss:'')+(e.hpLoss?' · PŻ −'+e.hpLoss:'')+(e.fallen?' · poległ(a)':'')+'.';
+  if(moraleEnabled&&e.type==='push'&&e.blockedBy)return e.actor+' odpycha '+e.target+' '+(e.blockedBy.type==='unit'?'na '+e.blockedBy.id:'na skałę na '+coord(e.blockedBy.at))+'.';
+  if(displaced(e.type))return e.actor+' → '+e.target+': '+({push:'odepchnięcie',pull:'przyciągnięcie',swap:'zamiana'})[e.type]+' · '+coord(e.from)+' → '+coord(e.to)+(e.blockedBy?' · zderzenie':'')+'.';
+  if(moraleEnabled&&e.type==='collision')return e.target+' · zderzenie na '+coord(e.at)+(e.armorLoss?' · pancerz −'+e.armorLoss:'')+(e.hpLoss?' · PŻ −'+e.hpLoss:'')+(e.fallen?' · poległ(a)':'')+'.';
+  if(e.type==='collision')return e.target+' · zderzenie na '+coord(e.at)+' · pancerz −'+e.armorLoss+' · PŻ −'+e.hpLoss+(e.fallen?' · poległ(a)':'')+'.';
+  if(e.type==='groupOrder')return e.actor+' otrzymują rozkaz: '+e.order+'.';
+  if(e.type==='morale')return e.actor+' · morale '+e.from+' → '+e.to+': '+(e.reason==='death'?'obok pada '+e.source:e.reason==='panic'?'udziela się panika '+e.source:'otoczenie: '+e.attackers+' wrogów, '+e.supporters+' sojuszników')+'.';
+  if(e.type==='broken')return e.actor+' załamuje się i opuszcza pole.';
+  if(e.type==='breakdown')return (e.side==='enemy'?'Wrogowie':'Nasz oddział')+' wycofują się. Pierwsze załamanie: '+e.firstCause.actor+'.';
+  if(e.type==='move')return e.actor+' idzie na '+coord(e.to)+' ('+e.cost+' PA).';
+  if(e.type==='braceExpired')return e.actor+' kończy nastawienie włóczni'+(e.used?'.':' bez ciosu.') ;
+  if(e.type==='brace')return e.actor+' nastawia włócznię do chwili '+e.until+'; ponownie dostępna od '+e.readyAt+'.';
+  if(e.type==='stopped')return e.by+' zatrzymuje '+e.actor+' na '+coord(e.at)+'.';
+  if(e.type==='flee')return e.actor+' ucieka z pola.';
+  return 'Kolej: '+e.actor+'.';
+ }
+ function preview(input){
+  const found=actions().find(c=>typeof input==='object'?sig(c)===sig(input):String(idFor(c))===String(input));
+  if(!found)throw Error('To nie jest dostępny rozkaz.');
+  const u=get(found.actor),from=u.at,to=found.to??from;
+  const e=displaced(found.type)?effect(found):null;
+  if(e&&e.from!==e.to&&(found.type==='push'||found.type==='pull')){
+   const desc=combo?.describeDisplacement?.({kind:found.type,actor:u,subject:get(found.target),from:e.from,to:e.to,tick});
+   if(desc)e.combo=desc;
+  }
+  const v=found.target?get(found.target):null;
+  const excluded=new Set((e?.impact??[]).filter(i=>i.hpLoss>=get(i.id).hp).map(i=>i.id));
+  const positions=found.type==='move'?{[u.id]:to}:e?{[u.id]:e.actorTo,[v.id]:e.to}:{};
+  const risks=moraleEnabled?[nearBreak(u,positions[u.id]??from,excluded,positions),...(v?[nearBreak(v,positions[v.id]??v.at,excluded,positions)]:[])].filter(Boolean):[];
+  // A collision discloses certain injuries, not the outcome of an ordinary roll.
+  // Show only direct, local death shocks that can break a surviving witness.
+  if(moraleEnabled&&e?.impact.length){
+   const byWitness=new Map(risks.map(r=>[r.actor,r]));
+   for(const id of excluded){
+    const fallen=get(id),where=by.get(positions[id]??fallen.at);
+    for(const ally of alive(fallen.side)){
+     if(excluded.has(ally.id)||ally.morale>breakThreshold+deathMorale||distance(by.get(positions[ally.id]??ally.at),where)!==1)continue;
+     if(byWitness.get(ally.id)?.projected)continue;
+     byWitness.set(ally.id,{actor:ally.id,morale:ally.morale,reason:'death',source:id,projected:true});
+    }
+   }
+   risks.splice(0,risks.length,...byWitness.values());
+  }
+  return copy({action:found,from,to,...(found.spell?{spell:spellInfo(u,v,found.spell,found.to)}:{}),irreversible:['attack','push','pull','cast','prepare'].includes(found.type)||Boolean(found.reactions?.length),...(e?{effect:e}:{}),...(counterEnabled&&found.type==='attack'?{counterattack:found.counterattack}:{}),...(moraleEnabled&&found.type==='attack'?{numbers:found.odds.numbers}:{}),...(moraleEnabled?{moraleRisk:risks}:{}),route:found.type==='move'?[from,to]:[],cost:found.cost,pool:ap,remaining:{...ap,[category(found.type)]:ap[category(found.type)]-found.cost}});
+ }
+ function previewText(c){
+  const d=preview(c);return [label(d.action),...(d.spell?['Zasięg: '+d.spell.range+'; przygotowanie: '+d.spell.preparationTurns+'; odnowienie: '+d.spell.cooldownTurns+'.',...(d.spell.blockedBy?['Pocisk zatrzyma tarcza: '+d.spell.blockedBy.id+'.']:[]),...(d.spell.aftereffect?[(typeof d.spell.aftereffect==='string'?d.spell.aftereffect:d.spell.aftereffect.text??'')+'.','Może wykorzystać w obecnej kolejce: '+(d.spell.beneficiaries.join(', ')||'nikt')+'.']:[])]:[]),...(d.route.length?['Trasa: '+d.route.map(coord).join(' → ')]:[]),...(d.effect?['Cel: '+coord(d.effect.from)+' → '+coord(d.effect.to)+(d.effect.blockedBy?' · zderzenie':'')+'; potem dosięgną: '+(d.effect.alliesInRange.join(', ')||'nikt')+'.',...d.effect.impact.map(i=>i.id+': pancerz −'+i.armorLoss+', PŻ −'+i.hpLoss)]:[]),...(d.counterattack?['Kontratak po przeżyciu: '+d.counterattack.actor+', trafienie '+d.counterattack.odds.hit+'%, draśnięcie '+d.counterattack.odds.graze+'%, pudło '+d.counterattack.odds.miss+'%.']:[]),...((d.action.reactions??[]).map(r=>r.actor+(r.kind==='entry'?' (wejście)':r.kind==='departure'?' (odejście)':'')+': trafienie '+r.odds.hit+'%, draśnięcie '+r.odds.graze+'%, pudło '+r.odds.miss+'%')),d.action.type==='move'?'Po rozkazie pozostanie '+(d.remaining.shared??d.remaining.move)+' PA na krok.':''].filter(Boolean).join('\n');
+ }
+ function show(){
+  const f=fact(),poolText=f.ap?.mode==='split'?'ruch '+f.ap.move+' PA, działania '+f.ap.act+' PA':f.ap?.shared+' PA';
+  const head=f.finish?(f.finish==='win'?'Wygrana.':'Przegrana.')+(f.escaped?' Uciekł: '+f.escaped+'.':'')+(f.finishCause?' Ostatni '+(f.finishCause.kind==='retreat'?'wycofał się':'padł')+': '+f.finishCause.actor+'.':''):'Kolej: '+f.active+' · '+poolText;
+  const map=Array.from({length:scenario.height},(_,r)=>(' '.repeat(r))+cells.filter(p=>p.r===r).map(p=>{let u=alive().find(v=>v.at===p.id);return coord(p.id)+':'+(u?.id??(p.obstacle?'#':'·'))}).join(' '));
+  return [name,'Wygrywa strona, która zostanie na polu.',head,'Kolejka: '+f.queue.map(x=>x.id+' ('+x.tick+')').join(', '),...map,...(formations?['# = skała (pole niedostępne).']:[]),...f.units.filter(u=>u.hp&&!u.escaped&&!u.retreated).map(u=>(u.side==='player'?'Nasz: ':'Wróg: ')+u.id+' '+coord(u.at)+' · '+u.hp+' PŻ · '+u.armor+' pancerza · '+weaponText(weapon(u))+(u.cooldownAt>tick?' · włócznia gotowa od '+u.cooldownAt:'')),...f.events.slice(-7).map(explain)].join('\n');
+ }
+ function step(k){const s=String(k).trim();if(s==='stan')return show();if(s==='rozkazy')return commands();
+  if(s==='pomoc')return 'Wpisz numer rozkazu. „podgląd N” pokazuje koszt i szanse bez wykonania. „zasięg IMIĘ” pokazuje pola pod ostrzałem. „wyjdź” kończy grę.';
+  const prev=s.match(/^podgl[ąa]d (\d+)$/i);if(prev)return previewText(prev[1]);
+  const area=s.match(/^zasi[ęe]g (.+)$/i);if(area){const u=alive().find(u=>u.id.toLocaleLowerCase('pl')===area[1].toLocaleLowerCase('pl'));if(!u)throw Error('Brak takiej postaci na polu.');return u.id+' — '+weaponText(weapon(u))+' · pola w zasięgu: '+reach(u.id).map(coord).join(', ');}
+  const a=actions().find(c=>String(idFor(c))===s);if(!a)throw Error('To nie jest dostępny rozkaz.');order(a);return finish?show():null;}
+ begin();driveEnemy();indexActions();return {fact,actions,order,show,commands,step,idFor,audit:()=>copy({draws,events,tape}),reach,label,preview,previewText,explain};
+}
+module.exports={create,distance,weapons};
+
+},
+"app/hex-readout.cjs":function(module,exports,require){
+'use strict';
+
+function weaponText(w){
+ const range=w.min===w.max?String(w.min):w.min+'–'+w.max;
+ const armor=w.armor===0?'omija pancerz':w.armor===1?'najpierw rozbija pancerz':'część ciosu może przejść przez pancerz';
+ return w.name+' · zasięg '+range+(w.min===1&&w.max===1?' pole':' pola')+' · cios '+w.cost+' PA · '+armor;
+}
+module.exports={weaponText};
+
+},
+"app/hex-scene.cjs":function(module,exports,require){
+'use strict';
+module.exports={
+ name:'Starcie na rozdrożu',width:8,height:6,
+ units:[
+  ['Lena','player',1,1,'sword',13,7,10],['Ira','player',1,2,'pike',12,3,12],
+  ['Miran','player',0,3,'bow',10,1,13],['Nera','player',1,4,'hammer',14,6,10],
+  ['Wit','enemy',5,1,'sword',12,5,12],['Ruda','enemy',5,2,'bow',10,2,12],
+  ['Grot','enemy',6,1,'hammer',12,5,10],['Kuna','enemy',5,3,'pike',11,3,12],
+  ['Sroka','enemy',6,3,'dagger',10,0,13],['Marek','enemy',5,4,'sword',11,3,12]
+ ]
+};
+
+// Rozdroże (#85) remains the original export; #93 is opt-in to core rules
+// and is selected as the default only by the public entry points.
+module.exports.formationsScene={
+ name:'Dwa przejścia pod urwiskiem',width:10,height:7,
+ formations:true,obstacles:['4,5','6,1'],
+ equipment:{Lena:{shield:true},Wit:{shield:true}},skills:{Nera:['swap']},
+ units:[
+  ['Miran','player',0,3,'bow',10,1,13],['Ira','player',2,3,'pike',12,3,12],
+  ['Ada','player',3,3,'hook',11,3,12],['Lena','player',2,5,'sword',13,7,10],
+  ['Nera','player',1,5,'sword',14,6,10],
+  ['Wit','enemy',5,3,'sword',12,5,12],['Ruda','enemy',6,4,'bow',10,2,12],
+  ['Grot','enemy',3,5,'hammer',12,5,10],['Kuna','enemy',7,3,'pike',11,3,12],
+  ['Sroka','enemy',6,2,'dagger',10,0,13],['Marek','enemy',8,4,'sword',11,3,12],
+  ['Borys','enemy',5,2,'hook',11,4,11]
+ ]
+};
+
+// #102: separate opt-in, both old hexcrawl scenarios remain unchanged.
+module.exports.moraleScene={
+ name:'Dwie chorągwie',width:11,height:8,formations:true,morale:true,
+ obstacles:['4,2','4,5','5,6'],
+ equipment:{Lena:{shield:true},Wit:{shield:true},Bogdan:{shield:true}},
+ skills:{Nera:['swap']},
+ enemyGroups:[
+  {id:'brod',name:'Tarczownicy z Brodu',style:'shield',members:['Wit','Bogdan','Borys','Grot']},
+  {id:'skarpa',name:'Łucznicy ze Skarpy',style:'bow',members:['Ruda','Kalina','Marek','Sroka']}
+ ],
+ units:[
+  ['Miran','player',1,3,'bow',10,1,13],['Lena','player',2,2,'sword',13,7,10],
+  ['Ira','player',2,5,'pike',12,3,12],['Ada','player',2,4,'hook',11,3,12],
+  ['Nera','player',1,4,'sword',14,6,10],['Dagna','player',1,2,'hammer',12,5,10],
+  ['Wit','enemy',6,2,'sword',12,5,12],['Bogdan','enemy',6,4,'sword',12,5,12],
+  ['Borys','enemy',6,3,'hook',11,4,11],['Grot','enemy',6,5,'hammer',12,5,10],
+  ['Ruda','enemy',7,3,'bow',10,2,12],['Kalina','enemy',8,2,'bow',9,1,11],
+  ['Marek','enemy',7,5,'sword',11,3,12],['Sroka','enemy',6,6,'dagger',10,0,13]
+ ]
+};
+
+// #110: wspólny rdzeń, jeszcze bez wariantu kombinacji.
+module.exports.magicScene={
+ name:'Dwa brzegi rozpadliny',width:10,height:7,formations:true,morale:true,magic:true,
+ obstacles:['4,2','4,4'],
+ equipment:{Lena:{shield:true},Wit:{shield:true}},
+ skills:{Nera:['swap']},
+ mages:{Ada:{manaMax:5},Wrona:{manaMax:5}},
+ enemyGroups:[
+  {id:'grobla',name:'Tarczownicy z Grobli',style:'shield',members:['Wit','Borys','Grot']},
+  {id:'mur',name:'Łucznicy spod Muru',style:'bow',members:['Ruda','Kuna','Wrona']}
+ ],
+ units:[
+  ['Ada','player',1,3,'dagger',11,3,12],['Lena','player',2,3,'sword',13,7,10],
+  ['Miran','player',1,2,'bow',10,1,13],['Nera','player',1,4,'sword',14,6,10],
+  ['Ira','player',2,5,'pike',12,3,12],
+  ['Wrona','enemy',7,3,'dagger',11,3,12],['Wit','enemy',6,3,'sword',12,5,10],
+  ['Ruda','enemy',7,2,'bow',10,2,13],['Borys','enemy',6,4,'hook',11,4,12],
+  ['Grot','enemy',7,4,'hammer',12,5,10],['Kuna','enemy',6,5,'pike',11,3,12]
+ ]
+};
+
+},
+"app/hex-magic-readout.cjs":function(module,exports,require){
+'use strict';
+
+const names={spark:'Iskra',bolt:'Skupiony pocisk',bridge:'Kładka'};
+const spellName=(code,mode)=>mode==='embers'&&code==='bolt'?'Żar':names[code]??code;
+const turns=n=>n===1?'1 własna kolejka':n+' własne kolejki';
+const again=n=>n===1?'1 własną kolejkę':n+' własne kolejki';
+function ownMagic(u){
+ if(u?.side!=='player'||!u.magic)return [];
+ const {mana,maxMana,cooldownLeft}=u.magic;
+ return ['Mana: '+mana+'/'+maxMana+'.',cooldownLeft>0?'Czar wróci za '+again(cooldownLeft)+'.':'Odnowienie zakończone.'];
+}
+function preparingMagic(u,mode){
+ const p=u?.magic?.preparing;
+ if(!p)return '';
+ const t=p.turnsRemaining;
+ return 'Przygotowuje: '+spellName(p.spell,mode)+' · '+(t>0?turns(t):'gotowy do rozliczenia')+' · zasięg: '+p.range+(p.waitingForOpponent?' · czeka na kolej przeciwnika':'')+'.';
+}
+function spellLines(p){
+ const s=p?.spell;
+ if(!s)return [];
+ const lines=['Koszt many: '+s.manaCost+' · zasięg: '+s.range+' · odnowienie: '+turns(s.cooldownTurns)+'.'];
+ if(s.preparationTurns>0)lines.push('Przygotowanie: '+turns(s.preparationTurns)+'. Pchnięcie lub przyciągnięcie, które zmieni pole maga, przerwie przygotowanie.');
+ if(s.blockedBy)lines.push('Tarcza blokuje drogę pocisku'+(typeof s.blockedBy==='string'?': '+s.blockedBy:s.blockedBy.id?': '+s.blockedBy.id:'')+'.');
+ const after=typeof s.aftereffect==='string'?s.aftereffect:s.aftereffect?.text;
+ if(typeof after==='string'&&after.trim())lines.push('Po czarze: '+after.trim().replace(/[.]$/,'')+'.');
+ if(s.beneficiaries?.length)lines.push((p.action?.spell==='bolt'&&typeof s.aftereffect==='string'&&s.aftereffect.startsWith('Naznacza pancerz')?'Przed kolejką celu mogą zdążyć: ':'Może wykorzystać: ')+s.beneficiaries.join(', ')+'.');
+ return lines;
+}
+const magicJournal=(g,events,readEvent=(game,e)=>game.explain(e))=>events.filter(e=>['spellPrepare','spellCast','spellBlocked','spellInterrupted','fractureMarked','fractureUsed','fractureExpired','fractureNoArmor','embersMark','embersTriggered','comboDamage','bridgeOpen','bridgeCross','bridgeEnd'].includes(e.type)).map(e=>readEvent(g,e));
+function groupIdentity(f,u){
+ if(u?.side!=='enemy')return null;
+ const i=(f.enemyGroups??[]).findIndex(group=>group.members.includes(u.id));
+ if(i<0)return null;
+ return {mark:'G'+(i+1),name:f.enemyGroups[i].name};
+}
+function magicFinishLine(f){
+ const c=f?.finishCause;
+ if(c?.kind==='retreat')return (c.side==='enemy'?'Wrogowie się załamali.':'Nasi się załamali.')+' Ostatnia osoba wycofała się żywa: '+c.actor+'.';
+ if(c?.kind==='fall')return (c.side==='enemy'?'Ostatni wróg':'Ostatnia osoba z naszej strony')+' poległ'+(c.side==='enemy'?'':'a')+': '+c.actor+'.';
+ return '';
+}
+function interruptionLine(d,u){
+ if(!u?.magic?.preparing||!d?.effect||!['push','pull'].includes(d.action?.type))return '';
+ if(d.effect.from!==d.effect.to)return 'Przerwie przygotowanie: '+u.id+' naprawdę zmieni pole.';
+ if(d.effect.impact?.some(v=>v.id===u.id&&v.hpLoss>=u.hp))return 'Przygotowanie ustanie, jeśli '+u.id+' polegnie w zderzeniu. Pole się nie zmieni.';
+ return 'Samo pchnięcie nie przerwie przygotowania: '+u.id+' nie zmieni pola.';
+}
+module.exports={interruptionLine,magicFinishLine,groupIdentity,magicJournal,ownMagic,preparingMagic,spellLines,spellName};
+
+},
+"app/hex-variant-index.cjs":function(module,exports,require){
+'use strict';
+const fracture=require('./hex-variant-fracture.cjs');
+const bridge=require('./hex-variant-bridge.cjs');
+const embers=require('./hex-scene-embers.cjs');
+const {createEmbersPlugin}=require('./hex-magic-embers.cjs');
+const byMode=Object.freeze({fracture:fracture.scenario,embers,bridge:bridge.scenario});
+const variantScenario=mode=>Object.hasOwn(byMode,mode)?byMode[mode]:null;
+const comboFactory=scenario=>scenario?.magicCombo==='fracture'?fracture.createCombo(scenario):scenario?.magicCombo==='bridge'?bridge.createCombo(scenario):scenario?.magicCombo==='embers'?createEmbersPlugin():null;
+const coord=at=>{const [q,r]=String(at).split(',').map(Number);return Number.isFinite(q)&&Number.isFinite(r)?String.fromCharCode(65+q)+(r+1):String(at);};
+function cellMarker(c,tick){
+ if(c?.bridge?.expiresAt>tick)return {mark:'K',label:'Kładka',text:'Kładka do czasu '+c.bridge.expiresAt};
+ if(c?.embers)return {mark:'Ż',label:'Żar',text:'Żar'};
+ return null;
+}
+const unitMarker=u=>u?.fracture?{mark:'P',label:'Pęknięcie pancerza',text:'Pęknięcie pancerza'}:null;
+function comboReadout(f,d){
+ const out=[],p=d?.effect?.combo;
+ if(p?.type==='embersTriggered')out.push('Po rzeczywistym lądowaniu na '+coord(p.at)+' uruchomi Żar.');
+ const hit=fracture.describeAttack(f,d);
+ if(hit)out.push(hit.text);
+ return out;
+}
+function comboEvent(g,e){
+ const text=bridge.describeBridgeEvent(e,coord);
+ if(text)return text;
+ if(e.type==='embersMark')return e.actor+' zostawia Żar na '+coord(e.at)+'.';
+ if(e.type==='embersTriggered')return e.actor+' uruchamia Żar na '+coord(e.at)+'.';
+ return g.explain(e);
+}
+module.exports={variantScenario,comboFactory,cellMarker,unitMarker,comboReadout,comboEvent};
+
+},
+"app/hex-variant-fracture.cjs":function(module,exports,require){
+'use strict';
+
+// Standalone variant data. No default CLI, screen or packer registration here.
+const scenario={
+  "name": "Kamienny dziedziniec",
+  "width": 10,
+  "height": 7,
+  "formations": true,
+  "morale": true,
+  "magic": true,
+  "magicCombo": "fracture",
+  "obstacles": [
+    "4,1",
+    "6,4",
+    "3,5"
+  ],
+  "equipment": {
+    "Tola": {
+      "shield": true
+    },
+    "Wit": {
+      "shield": true
+    }
+  },
+  "mages": {
+    "Maja": {
+      "manaMax": 5
+    },
+    "Wrona": {
+      "manaMax": 5
+    }
+  },
+  "enemyGroups": [
+    {
+      "id": "straż",
+      "name": "Straż dziedzińca",
+      "style": "shield",
+      "members": [
+        "Wit",
+        "Pył"
+      ]
+    },
+    {
+      "id": "skarpa",
+      "name": "Łucznicy z muru",
+      "style": "bow",
+      "members": [
+        "Wrona",
+        "Sroka"
+      ]
+    }
+  ],
+  "units": [
+    [
+      "Maja",
+      "player",
+      1,
+      3,
+      "dagger",
+      20,
+      1,
+      100
+    ],
+    [
+      "Olek",
+      "player",
+      5,
+      2,
+      "sword",
+      22,
+      3,
+      60
+    ],
+    [
+      "Tola",
+      "player",
+      2,
+      4,
+      "sword",
+      23,
+      6,
+      12
+    ],
+    [
+      "Iga",
+      "player",
+      2,
+      2,
+      "bow",
+      18,
+      1,
+      15
+    ],
+    [
+      "Wit",
+      "enemy",
+      5,
+      3,
+      "sword",
+      27,
+      8,
+      20
+    ],
+    [
+      "Pył",
+      "enemy",
+      4,
+      2,
+      "dagger",
+      18,
+      4,
+      14
+    ],
+    [
+      "Wrona", "enemy", 6, 3, "dagger", 20, 1, 55
+    ],
+    [
+      "Sroka", "enemy", 6, 2, "bow", 18, 1, 35
+    ]
+  ]
+};
+const fracture=require('./hex-magic-fracture.cjs');
+
+function createCombo(scenario){
+ return scenario?.magicCombo==='fracture'?fracture:null;
+}
+
+// Only call with a currently legal, ordinary attack preview produced by the core.
+// This is a conditional hint, not a hit forecast or an enemy intent readout.
+function describeAttack(fact,preview){
+ const a=preview?.action;
+ if(!fact||!a||a.type!=='attack'||fact.active!==a.actor)return null;
+ const u=fact.units.find(x=>x.id===a.actor),v=fact.units.find(x=>x.id===a.target);
+ if(!u?.hp||u.retreated||u.escaped||!v?.hp||v.retreated||v.escaped||u.side===v.side||!v.armor||!v.fracture||v.fracture.by===u.id)return null;
+ return {kind:'fracture',actor:a.actor,target:a.target,at:v.at,source:v.fracture.by,
+  text:'Zwykłe pełne trafienie może wykorzystać widoczny znak przed kolejką celu.'};
+}
+module.exports={scenario,createCombo,describeAttack};
+
+},
+"app/hex-magic-fracture.cjs":function(module,exports,require){
+'use strict';
+const maxCrush=2;
+function describe({u,v,id,queue,alive,reach,blockedBy,prepTurns}) {
+ if(id!=='bolt')return {};
+ if(!v.armor)return {aftereffect:'Cel nie ma pancerza do naznaczenia',beneficiaries:[]};
+ if(blockedBy)return {aftereffect:'Tarcza zatrzymuje pocisk na obecnym ustawieniu',beneficiaries:[]};
+ const q=queue(), own=q.slice(1).map((x,i)=>[x,i+1]).filter(([x])=>x.id===u.id);
+ const firstOwn=own.find(([,i])=>q.slice(1,i).some(x=>alive().find(v=>v.id===x.id)?.side!==u.side));
+ if(!firstOwn)return {aftereffect:'Naznacza pancerz. Pierwsze pełne trafienie innego sojusznika może go skruszyć',beneficiaries:[]};
+ const later=q.slice(firstOwn[1]+1), stop=later.findIndex(x=>x.id===v.id);
+ const between=stop<0?later:later.slice(0,stop);
+ const beneficiaries=[...new Set(between.map(x=>x.id))].filter(id=>id!==u.id&&alive(u.side).some(x=>x.id===id)&&reach(id).includes(v.at));
+ return {aftereffect:'Naznacza pancerz do kolejki celu. Pierwsze pełne trafienie innego sojusznika kruszy do '+maxCrush+' pancerza, jeśli sojusznik nadal żyje, jest w zasięgu i zdąży przed kolejką celu',beneficiaries};
+}
+function onSpell({u,v,id,log}) {
+ if(id!=='bolt')return false;
+ if(v.armor>0){v.fracture={by:u.id};log('fractureMarked',{actor:u.id,target:v.id});}
+ else log('fractureNoArmor',{actor:u.id,target:v.id});
+ return true;
+}
+function onHit({u,v,outcome,reaction,log}){
+ if(outcome!=='hit'||reaction||!v.fracture||v.fracture.by===u.id||u.side===v.side)return;
+ const crushed=Math.min(maxCrush,v.armor), by=v.fracture.by;
+ delete v.fracture;v.armor-=crushed;
+ if(crushed)log('fractureUsed',{actor:u.id,target:v.id,by,armorLoss:crushed});
+}
+function onTurn({u,log}) {
+ if(!u.fracture)return;
+ delete u.fracture;log('fractureExpired',{actor:u.id});
+}
+function scoring({u,v,preview}) {
+ if(!v.armor||!preview.beneficiaries.length)return 0;
+ return 1+preview.beneficiaries.length+Math.min(maxCrush,v.armor);
+}
+function onRemove({u,reason,log}){
+ if(!u.fracture)return;
+ delete u.fracture;log('fractureExpired',{actor:u.id,reason});
+}
+function explain(e){
+ if(e.type==='fractureMarked')return e.actor+' naznacza pancerz: '+e.target+'.';
+ if(e.type==='fractureUsed')return e.actor+' wykorzystuje pęknięcie: '+e.target+' · pancerz −'+e.armorLoss+'.';
+ if(e.type==='fractureNoArmor')return e.target+' nie ma już pancerza do naznaczenia.';
+ if(e.type==='fractureExpired')return 'Pęknięcie wygasa: '+e.actor+'.';
+ return null;
+}
+function attackPriority({u,v}){return Number(Boolean(v.armor&&v.fracture&&v.fracture.by!==u.id));}
+module.exports={attackPriority,describe,onSpell,onHit,onTurn,onRemove,scoring,explain};
+
+},
+"app/hex-variant-bridge.cjs":function(module,exports,require){
+'use strict';
+const {createCombo,describeBridgeEvent}=require('./hex-combo-kladka.cjs');
+const scenario={
+  "name": "Kładka na rozpadlinie",
+  "width": 10,
+  "height": 7,
+  "formations": true,
+  "morale": true,
+  "magic": true,
+  "obstacles": [
+    "4,1",
+    "4,2",
+    "4,3",
+    "4,4",
+    "4,5"
+  ],
+  "equipment": {
+    "Lena": {
+      "shield": true
+    },
+    "Wit": {
+      "shield": true
+    }
+  },
+  "skills": {
+    "Nera": [
+      "swap"
+    ]
+  },
+  "mages": {
+    "Ada": {
+      "manaMax": 5
+    },
+    "Wrona": {
+      "manaMax": 5
+    }
+  },
+  "enemyGroups": [
+    {
+      "id": "grobla",
+      "name": "Tarczownicy z Grobli",
+      "style": "shield",
+      "members": [
+        "Wit",
+        "Borys",
+        "Grot"
+      ]
+    },
+    {
+      "id": "mur",
+      "name": "Łucznicy spod Muru",
+      "style": "bow",
+      "members": [
+        "Ruda",
+        "Kuna",
+        "Wrona"
+      ]
+    }
+  ],
+  "units": [
+    [
+      "Ada",
+      "player",
+      1,
+      3,
+      "dagger",
+      11,
+      3,
+      12
+    ],
+    [
+      "Lena",
+      "player",
+      2,
+      3,
+      "sword",
+      13,
+      7,
+      10
+    ],
+    [
+      "Miran",
+      "player",
+      1,
+      2,
+      "bow",
+      10,
+      1,
+      13
+    ],
+    [
+      "Nera",
+      "player",
+      1,
+      4,
+      "hook",
+      14,
+      6,
+      10
+    ],
+    [
+      "Ira",
+      "player",
+      2,
+      5,
+      "pike",
+      12,
+      3,
+      12
+    ],
+    [
+      "Wrona",
+      "enemy",
+      7,
+      3,
+      "dagger",
+      11,
+      3,
+      12
+    ],
+    [
+      "Wit",
+      "enemy",
+      6,
+      3,
+      "sword",
+      12,
+      5,
+      10
+    ],
+    [
+      "Ruda",
+      "enemy",
+      7,
+      2,
+      "bow",
+      10,
+      2,
+      13
+    ],
+    [
+      "Borys",
+      "enemy",
+      6,
+      4,
+      "hook",
+      11,
+      4,
+      12
+    ],
+    [
+      "Grot",
+      "enemy",
+      7,
+      4,
+      "hammer",
+      12,
+      5,
+      10
+    ],
+    [
+      "Kuna",
+      "enemy",
+      6,
+      5,
+      "pike",
+      11,
+      3,
+      12
+    ]
+  ],
+  "magicCombo": "bridge",
+  "bridgeSites": [
+    "4,3"
+  ]
+};
+const description='Kładka na krótko otwiera pole, którego zwykle nie da się przekroczyć. Każda ze stron może z niego skorzystać w ramach zwykłego ruchu.';
+module.exports={scenario,createCombo,describeBridgeEvent,description};
+
+},
+"app/hex-combo-kladka.cjs":function(module,exports,require){
+'use strict';
+
+// Variant only. No AP, attacker, armour or damage changes are made here.
+const config=Object.freeze({name:'Kładka',cost:2,manaCost:3,preparationTurns:1,range:4,cooldownTurns:2});
+const directions=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+const key=(q,r)=>q+','+r;
+const gone=u=>u.hp<=0||u.retreated||u.escaped;
+const expiry=12; // local candidate; absolute ticks, displayed to both sides.
+const markText='Otworzy kładkę dla obu stron. Wejście kosztuje zwykły ruch';
+function makeBridge(sites){
+ const allowed=new Set(sites);
+ function movementPassable({cell,tick}){
+  return Boolean(cell&&(!cell.obstacle||allowed.has(cell.id)&&cell.bridge?.expiresAt>tick));
+ }
+ function distanceOnMap(ctx,start,goals,extra){
+  const cells=new Map(ctx.cells.map(p=>[p.id,p]));
+  if(!cells.has(start))return Infinity;
+  const nodes=[[start,0]],seen=new Set([start]);
+  for(let i=0;i<nodes.length;i++){
+   const [at,cost]=nodes[i];if(goals.has(at))return cost;
+   const p=cells.get(at);
+   for(const [dq,dr] of directions){
+    const next=cells.get(key(p.q+dq,p.r+dr));
+    if(!next||seen.has(next.id)||!(next.id===extra||movementPassable({cell:next,tick:ctx.tick})))continue;
+    const occupant=ctx.units.find(x=>x.at===next.id&&!gone(x));
+    if(occupant&&!goals.has(next.id))continue;
+    seen.add(next.id);nodes.push([next.id,cost+1]);
+   }
+  }
+  return Infinity;
+ }
+ function cellOptions(ctx){
+  const from=ctx.cells.find(p=>p.id===ctx.u.at);
+  return ctx.cells.filter(p=>allowed.has(p.id)&&p.obstacle&&!movementPassable({cell:p,tick:ctx.tick})&&ctx.dist(from,p)<=config.range&&!ctx.units.some(w=>!gone(w)&&w.at===p.id));
+ }
+ function beneficiaries(ctx,to){
+  const foemen=new Set(ctx.units.filter(w=>!gone(w)&&w.side!==ctx.u.side).map(w=>w.at));
+  return ctx.units.filter(w=>!gone(w)&&w.id!==ctx.u.id&&w.side===ctx.u.side)
+   .filter(w=>{
+    const base=distanceOnMap(ctx,w.at,foemen);
+    const open=distanceOnMap(ctx,w.at,foemen,to);
+    return Number.isFinite(open)&&open<base;
+   }).map(w=>w.id);
+ }
+ function describe(ctx){
+  return {...config,blockedBy:null,aftereffect:markText,beneficiaries:beneficiaries(ctx,ctx.to)};
+ }
+ function onSpell(ctx){
+  const cell=cellOptions(ctx).find(c=>c.id===ctx.to);if(!cell)return false;
+  cell.bridge={expiresAt:ctx.tick+expiry};
+  ctx.log('bridgeOpen',{actor:ctx.u.id,to:cell.id,expiresAt:cell.bridge.expiresAt});return true;
+ }
+ function onTurn(ctx){
+  for(const cell of ctx.cells)if(cell.bridge?.expiresAt<=ctx.tick){delete cell.bridge;ctx.log('bridgeEnd',{to:cell.id});}
+ }
+ function onMove(ctx){
+  const cell=ctx.cells.find(p=>p.id===ctx.to);
+  if(cell?.bridge?.expiresAt>ctx.tick)ctx.log('bridgeCross',{actor:ctx.u.id,to:cell.id});
+ }
+ return {cellOptions,describe,onSpell,onTurn,onMove,movementPassable,distanceOnMap};
+}
+function createCombo(scenario){
+ const bridge=makeBridge(scenario.bridgeSites??[]);
+ const marks=new Map();
+ const cellsWithMarks=ctx=>({...ctx,cells:ctx.cells.map(c=>({...c,bridge:marks.get(c.id)}))});
+ return {
+  spells:{bridge:{...config,cellTarget:true}},
+  cellOptions:ctx=>bridge.cellOptions(cellsWithMarks(ctx)).map(p=>({spell:'bridge',to:p.id})),
+  describe:ctx=>ctx.id==='bridge'?bridge.describe(cellsWithMarks(ctx)):{},
+  onSpell(ctx){
+   if(ctx.id!=='bridge')return false;
+   const x=cellsWithMarks(ctx);
+   if(!bridge.onSpell(x))return false;
+   marks.set(ctx.to,x.cells.find(p=>p.id===ctx.to).bridge);
+   return true;
+  },
+  onTurn(ctx){
+   const projected=[...marks].map(([id,bridge])=>({id,bridge}));
+   bridge.onTurn({...ctx,cells:projected});
+   for(const c of projected)if(!c.bridge)marks.delete(c.id);
+  },
+  onMove:ctx=>bridge.onMove({...ctx,cells:[{id:ctx.to,bridge:marks.get(ctx.to)}]}),
+  projectCell(c,tick){
+   const state=marks.get(c.id);
+   return state?.expiresAt>tick?{bridge:{...state}}:null;
+  },
+  movementPassable:ctx=>bridge.movementPassable({...ctx,cell:ctx.cell&&{...ctx.cell,bridge:marks.get(ctx.cell.id)}}),
+  snapshot:()=>[...marks].map(([id,v])=>[id,{...v}]),
+  restore(s){marks.clear();for(const [id,v] of s??[])marks.set(id,{...v});},
+  scoring:({to,preview})=>to?preview.beneficiaries.length:0
+ };
+}
+function describeBridgeEvent(e,coord){
+ if(e.type==='bridgeOpen')return e.actor+' otwiera kładkę na '+coord(e.to)+' do czasu '+e.expiresAt+'.';
+ if(e.type==='bridgeCross')return e.actor+' wchodzi na kładkę na '+coord(e.to)+'.';
+ if(e.type==='bridgeEnd')return 'Kładka na '+coord(e.to)+' znika. Wejście znów zamknięte.';
+ return '';
+}
+module.exports={createCombo,describeBridgeEvent,makeBridge,config};
+
+},
+"app/hex-scene-embers.cjs":function(module,exports,require){
+'use strict';
+
+// Optional scenario. The shared default and the previously released battles do not select it.
+module.exports = {
+  "name": "Warty pod kamiennym przepustem",
+  "width": 9,
+  "height": 8,
+  "formations": true,
+  "magic": true,
+  "morale": true,
+  "magicCombo": "embers",
+  "obstacles": [
+    "4,3",
+    "4,4",
+    "2,6"
+  ],
+  "equipment": {
+    "Sawa": {
+      "shield": true
+    },
+    "Chmura": {
+      "shield": true
+    }
+  },
+  "mages": {
+    "Maja": {
+      "manaMax": 5
+    },
+    "Nawa": {
+      "manaMax": 5
+    }
+  },
+  "enemyGroups": [
+    {
+      "id": "sluz",
+      "name": "Straż śluzy",
+      "style": "shield",
+      "members": [
+        "Brzeg",
+        "Chmura"
+      ]
+    },
+    {
+      "id": "mok",
+      "name": "Hakowi z mokradeł",
+      "style": "bow",
+      "members": [
+        "Nawa",
+        "Smug"
+      ]
+    }
+  ],
+  "units": [
+    [
+      "Maja",
+      "player",
+      5,
+      2,
+      "dagger",
+      20,
+      0,
+      16
+    ],
+    [
+      "Kora",
+      "player",
+      4,
+      2,
+      "hammer",
+      23,
+      3,
+      12
+    ],
+    [
+      "Olek",
+      "player",
+      5,
+      5,
+      "pike",
+      22,
+      3,
+      15
+    ],
+    [
+      "Sawa",
+      "player",
+      6,
+      5,
+      "sword",
+      23,
+      5,
+      11
+    ],
+    [
+      "Nawa",
+      "enemy",
+      2,
+      5,
+      "dagger",
+      20,
+      0,
+      16
+    ],
+    [
+      "Smug",
+      "enemy",
+      3,
+      5,
+      "hook",
+      23,
+      3,
+      12
+    ],
+    [
+      "Brzeg",
+      "enemy",
+      3,
+      2,
+      "sword",
+      22,
+      2,
+      14
+    ],
+    [
+      "Chmura",
+      "enemy",
+      2,
+      4,
+      "sword",
+      23,
+      5,
+      11
+    ]
+  ]
+};
+
+},
+"app/hex-magic-embers.cjs":function(module,exports,require){
+'use strict';
+
+// Opt-in #110 variant. The existing core charges AP, checks the projectile and resolves damage.
+function createEmbers({power=3}={}){
+ if(!Number.isInteger(power)||power<=0)throw new TypeError('Nieprawidłowa siła Żaru.');
+ const byCell=new Map(),byCaster=new Map();
+ const cell=id=>typeof id==='string'&&/^\d+,\d+$/.test(id);
+ const unique=a=>[...new Set(a.filter(x=>typeof x==='string'&&x.length>0))];
+ function eligible(actor,landings){
+  return (landings??[]).filter(x=>x.actor!==actor.id&&x.side===actor.side&&cell(x.to));
+ }
+ function cellOptions({actor,range,landings,distance,free}){
+  if(!actor?.id||!Number.isInteger(range)||range<1)return [];
+  return unique(eligible(actor,landings).map(x=>x.to))
+   .filter(to=>!byCell.has(to)&&free(to)&&distance(actor.at,to)<=range)
+   .map(to=>({spell:'bolt',to}));
+ }
+ function describe({actor,to,landings=[]}){
+  if(!cell(to)||!actor?.id)return {aftereffect:null,beneficiaries:[]};
+  return {aftereffect:{kind:'embers',at:to,text:'Pozostawi Żar. Uruchomi go pchnięcie lub hak innej postaci zakończone na tym polu.'},
+   beneficiaries:unique(eligible(actor,landings).filter(x=>x.to===to).map(x=>x.actor))};
+ }
+ function onSpell({spell='bolt',actor,to,unblocked,legalCell}){
+  if(spell!=='bolt'||!actor?.id||!['enemy','player'].includes(actor.side)||!unblocked||!legalCell||!cell(to)||byCell.has(to))return null;
+  const previous=byCaster.get(actor.id);
+  if(previous)byCell.delete(previous);
+  const mark={at:to,caster:actor.id,side:actor.side};
+  byCell.set(to,mark);byCaster.set(actor.id,to);
+  return {type:'embersMark',...mark};
+ }
+ function projectCell(at){
+  const entry=byCell.get(typeof at==='string'?at:at?.id);
+  return entry?{kind:'embers',...entry}:null;
+ }
+ function describeDisplacement({kind,actor,subject,from,to}){
+  if(!['push','pull'].includes(kind)||!actor?.id||!subject?.id||!cell(from)||!cell(to)||from===to||
+     !(subject.hp>0)||subject.retreated||subject.escaped)return null;
+  const mark=byCell.get(to);
+  if(!mark||mark.caster===actor.id)return null;
+  return {type:'embersTriggered',source:mark.caster,actor:actor.id,subject:subject.id,at:to,power};
+ }
+ function onDisplace(ctx){
+  // Use only the actual positions before and after successful push/pull.
+  const event=describeDisplacement(ctx);
+  if(!event)return null;
+  byCell.delete(event.at);byCaster.delete(event.source);
+  return event;
+ }
+ return {cellOptions,describe,onSpell,projectCell,describeDisplacement,onDisplace};
+}
+function createEmbersPlugin(){
+ const m=createEmbers();
+ return {
+  spells:{bolt:{name:'Żar',cellTarget:true,projectile:true,manaCost:3,cost:2,preparationTurns:1,range:4,cooldownTurns:2,power:0}},
+  needsLandings:true,
+  cellOptions:({u,landings,free,distance})=>m.cellOptions({actor:u,range:4,landings,free,distance}).map(x=>({...x,spell:'bolt'})),
+  // Recheck geometry, occupancy, range and the existing shield at release, not the beneficiary count.
+  cellLegal:({to,free})=>free(to)&&!m.projectCell(to),
+  describe:({u,to,landings})=>{if(!to)return {};const p=m.describe({actor:u,to,landings});return {...p,aftereffect:p.aftereffect?.text??null};},
+  scoring:({preview})=>preview.blockedBy?0:preview.beneficiaries.length,
+  onSpell({u,id,to,legalCell=true,unblocked=true,log}){if(id!=='bolt')return false;
+   const e=m.onSpell({actor:u,to,legalCell,unblocked});if(!e)return false;
+   log('embersMark',{actor:u.id,at:e.at,side:e.side});return true;
+  },
+  projectCell:(c)=>{const p=m.projectCell(c);return p?{embers:p}:{};},
+  describeDisplacement:m.describeDisplacement,
+  onDisplace(ctx){const e=m.onDisplace(ctx);if(!e)return null;ctx.log('embersTriggered',{actor:e.actor,source:e.source,target:e.subject,at:e.at});return {power:e.power};}
+ };
+}
+module.exports={createEmbersPlugin};
+
+},
+"app/hex-morale-readout.cjs":function(module,exports,require){
+'use strict';
+
+function moraleText(u){
+ if(!Number.isInteger(u.morale))return '';
+ return 'Morale: '+u.morale+(u.broken?' · złamana postać':'');
+}
+function enemyOrders(f){
+ return (f.enemyGroups??[]).map(g=>g.name+' — '+g.order);
+}
+function numbersText(n){
+ if(!n)return '';
+ const bonus=Number.isFinite(n.bonus)?' · '+(n.bonus>0?'+':'')+n.bonus+' pkt proc. do trafienia':'';
+ return 'Wokół celu: napastnicy '+n.attackers+', wsparcie celu '+n.supporters+bonus+'.';
+}
+function causeText(e){
+ if(!e)return '';
+ if(e.reason==='death')return e.actor+': upadek w pobliżu ('+e.source+').';
+ if(e.reason==='panic')return e.actor+': panika w pobliżu ('+e.source+').';
+ if(e.reason==='surrounded')return e.actor+': otoczenie ('+e.attackers+' napastników, '+e.supporters+' wsparcia).';
+ return '';
+}
+function exitLines(units){
+ const dead=units.filter(u=>u.hp===0).map(u=>u.id);
+ const withdrew=units.filter(u=>u.hp>0&&(u.retreated||u.escaped)).map(u=>u.id);
+ return ['Polegli: '+(dead.join(', ')||'nikt')+'.','Wycofali się żywi: '+(withdrew.join(', ')||'nikt')+'.'];
+}
+function nearBreakText(u){
+ if(!u?.nearBreak)return '';
+ const c=causeText({actor:u.id,...u.nearBreak});
+ return u.id+' blisko załamania'+(c?': '+c.replace(u.id+': ',''):' (niskie morale).');
+}
+function breakdownLines(b){
+ if(!b)return [];
+ return [(b.side==='player'?'Nasi się załamali.':'Wrogowie się załamali.')+(Number.isFinite(b.tick)?' Chwila '+b.tick+'.':''),
+  ...(b.firstCause&&causeText(b.firstCause)?['Początek załamania: '+causeText(b.firstCause)]:[]),
+  ...(b.causes??[]).map(causeText).filter(Boolean)];
+}
+module.exports={moraleText,enemyOrders,numbersText,breakdownLines,nearBreakText,exitLines};
+
+}},edges={"app/hex-readout.cjs":{},"app/hex-core.cjs":{"./hex-readout.cjs":"app/hex-readout.cjs"},"app/hex-scene.cjs":{},"app/hex-magic-readout.cjs":{},"app/hex-magic-fracture.cjs":{},"app/hex-variant-fracture.cjs":{"./hex-magic-fracture.cjs":"app/hex-magic-fracture.cjs"},"app/hex-combo-kladka.cjs":{},"app/hex-variant-bridge.cjs":{"./hex-combo-kladka.cjs":"app/hex-combo-kladka.cjs"},"app/hex-scene-embers.cjs":{},"app/hex-magic-embers.cjs":{},"app/hex-variant-index.cjs":{"./hex-variant-fracture.cjs":"app/hex-variant-fracture.cjs","./hex-variant-bridge.cjs":"app/hex-variant-bridge.cjs","./hex-scene-embers.cjs":"app/hex-scene-embers.cjs","./hex-magic-embers.cjs":"app/hex-magic-embers.cjs"},"app/hex-morale-readout.cjs":{},"app/hex-screen.cjs":{"./hex-core.cjs":"app/hex-core.cjs","./hex-scene.cjs":"app/hex-scene.cjs","./hex-magic-readout.cjs":"app/hex-magic-readout.cjs","./hex-variant-index.cjs":"app/hex-variant-index.cjs","./hex-readout.cjs":"app/hex-readout.cjs","./hex-morale-readout.cjs":"app/hex-morale-readout.cjs"}},cache=Object.create(null);function get(id){if(cache[id])return cache[id].exports;const m=cache[id]={exports:{}};registry[id](m,m.exports,dep=>get(edges[id][dep]));return m.exports;}return get("app/hex-screen.cjs");})().boot({"pool":"shared","legacy":false,"counterattack":false,"variant":"bridge"});</script></body></html>

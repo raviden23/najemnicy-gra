@@ -1,0 +1,429 @@
+{
+  "seed": 521,
+  "row": {
+    "battleId": "bt-1-ba3e61efc47dbf75",
+    "offerId": "first-ford",
+    "outcome": "partial",
+    "rounds": 8,
+    "progress": {
+      "done": 2,
+      "total": 3
+    },
+    "units": [
+      {
+        "id": "ira",
+        "hp": 1,
+        "armorLeft": 0,
+        "injury": "wound",
+        "dead": false,
+        "marks": [
+          "held",
+          "fought",
+          "hurt"
+        ]
+      },
+      {
+        "id": "lena",
+        "hp": 10,
+        "armorLeft": 6,
+        "injury": null,
+        "dead": false,
+        "marks": [
+          "fought",
+          "held"
+        ]
+      },
+      {
+        "id": "miran",
+        "hp": 5,
+        "armorLeft": 0,
+        "injury": null,
+        "dead": false,
+        "marks": [
+          "fought",
+          "hurt"
+        ]
+      }
+    ],
+    "loot": [
+      {
+        "itemId": "buckle",
+        "qty": 1
+      }
+    ],
+    "fordSummary": {
+      "lastRound": 6,
+      "clocked": 0,
+      "cleared": 2,
+      "stranded": 1,
+      "enemyCleared": true
+    }
+  },
+  "pre": {
+    "round": 6,
+    "positions": [
+      [
+        "lena",
+        "C4",
+        10,
+        false
+      ],
+      [
+        "miran",
+        "D5",
+        5,
+        true
+      ]
+    ],
+    "families": [
+      {
+        "no": 1,
+        "at": "D5",
+        "done": false
+      },
+      {
+        "no": 2,
+        "at": "C4",
+        "done": false
+      },
+      {
+        "no": 3,
+        "at": "B4"
+      }
+    ],
+    "last": {
+      "type": "attack",
+      "actor": "foe:0",
+      "target": "miran"
+    },
+    "issued": {
+      "cmd": {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      "round": 6,
+      "targetHex": "E5"
+    },
+    "forecast": {
+      "projected": 2,
+      "limit": 8,
+      "remaining": [
+        {
+          "no": 3,
+          "at": "E5",
+          "channel": "time"
+        }
+      ]
+    }
+  },
+  "clear": {
+    "start": 6,
+    "limit": 8,
+    "missing": [
+      {
+        "no": 3,
+        "at": "E5",
+        "channel": "time"
+      }
+    ],
+    "events": [
+      {
+        "type": "familyStep",
+        "no": 1,
+        "from": "D5",
+        "to": "E5",
+        "actor": "miran",
+        "round": 6
+      },
+      {
+        "type": "familyStep",
+        "no": 2,
+        "from": "C4",
+        "to": "D4",
+        "actor": "lena",
+        "round": 6
+      },
+      {
+        "type": "familyStep",
+        "no": 3,
+        "from": "B4",
+        "to": "C4",
+        "actor": "lena",
+        "round": 6
+      },
+      {
+        "type": "familyCross",
+        "no": 1,
+        "from": "E5",
+        "to": "F5",
+        "round": 7
+      },
+      {
+        "type": "familyStep",
+        "no": 2,
+        "from": "D4",
+        "to": "E5",
+        "actor": "miran",
+        "round": 7
+      },
+      {
+        "type": "familyStep",
+        "no": 3,
+        "from": "C4",
+        "to": "D4",
+        "actor": "lena",
+        "round": 7
+      },
+      {
+        "type": "familyCross",
+        "no": 2,
+        "from": "E5",
+        "to": "F5",
+        "round": 8
+      },
+      {
+        "type": "familyStep",
+        "no": 3,
+        "from": "D4",
+        "to": "E5",
+        "actor": "miran",
+        "round": 8
+      }
+    ]
+  },
+  "all": {
+    "ziarno": 521,
+    "kontrakt": "first-ford",
+    "plan": "wszyscy_ruch",
+    "grupy": 2,
+    "pelny": 0,
+    "bez_zgonu": 1,
+    "zgony": 0,
+    "utrata_zdrowia": 14,
+    "utrata_pancerza": 12,
+    "wyplata": 14,
+    "ruch": 5,
+    "oslona": 2,
+    "atak": 15,
+    "ruch_po_otwarciu": 2,
+    "aktywacje_po_otwarciu": 14,
+    "zwykly_ruch_dostepny": 6,
+    "atak_mozliwy": 12,
+    "wiele_celow": 6
+  },
+  "orders": [
+    {
+      "cmd": {
+        "type": "hire",
+        "id": "ira"
+      }
+    },
+    {
+      "cmd": {
+        "type": "accept",
+        "offerId": "first-ford"
+      }
+    },
+    {
+      "cmd": {
+        "type": "tick",
+        "hours": 6
+      }
+    },
+    {
+      "cmd": {
+        "type": "begin"
+      }
+    },
+    {
+      "cmd": {
+        "type": "move",
+        "actor": "ira",
+        "to": "D3"
+      },
+      "round": 1
+    },
+    {
+      "cmd": {
+        "type": "guard",
+        "actor": "ira"
+      },
+      "round": 1
+    },
+    {
+      "cmd": {
+        "type": "move",
+        "actor": "lena",
+        "to": "C4"
+      },
+      "round": 1
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      "round": 1,
+      "targetHex": "E3"
+    },
+    {
+      "cmd": {
+        "type": "move",
+        "actor": "miran",
+        "to": "C5"
+      },
+      "round": 1
+    },
+    {
+      "cmd": {
+        "type": "guard",
+        "actor": "miran"
+      },
+      "round": 1
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      "round": 2,
+      "targetHex": "E3"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      "round": 2,
+      "targetHex": "E3"
+    },
+    {
+      "cmd": {
+        "type": "move",
+        "actor": "miran",
+        "to": "D5"
+      },
+      "round": 2
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      "round": 2,
+      "targetHex": "D4"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      "round": 3,
+      "targetHex": "E3"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:2"
+      },
+      "round": 3,
+      "targetHex": "E3"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      "round": 3,
+      "targetHex": "E5"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:2"
+      },
+      "round": 4,
+      "targetHex": "E3"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      "round": 4,
+      "targetHex": "E4"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      "round": 4,
+      "targetHex": "E5"
+    },
+    {
+      "cmd": {
+        "type": "move",
+        "actor": "ira",
+        "to": "E3"
+      },
+      "round": 5
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "ira",
+        "target": "foe:0"
+      },
+      "round": 5,
+      "targetHex": "E4"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      "round": 5,
+      "targetHex": "E4"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:1"
+      },
+      "round": 5,
+      "targetHex": "E5"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "lena",
+        "target": "foe:0"
+      },
+      "round": 6,
+      "targetHex": "E4"
+    },
+    {
+      "cmd": {
+        "type": "attack",
+        "actor": "miran",
+        "target": "foe:0"
+      },
+      "round": 6,
+      "targetHex": "E5"
+    }
+  ]
+}

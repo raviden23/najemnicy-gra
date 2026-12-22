@@ -1,0 +1,605 @@
+{
+  "game": "Drugie przejście",
+  "series": "Najemnicy",
+  "version": "Biała Łacha · Opieka w drodze · v0.9",
+  "region": "Biała Łacha",
+  "welcome": "Na drugim brzegu czekają wozy. Kogo zabierzesz, a kto zostanie przy domu?",
+  "start": "Załóż kompanię",
+  "new": "Nowa kompania",
+  "confirm": "Potwierdź",
+  "replace": "Zastąpić bieżącą kompanię? Wyeksportuj jej zapis, jeśli zechcesz do niej wrócić.",
+  "resume": "Kontynuuj",
+  "name": "Nazwa kompanii",
+  "defaultName": "Straż Rudej Wody",
+  "seed": "Ziarno świata",
+  "badSeed": "Wpisz liczbę od 0 do 4 294 967 295.",
+  "random": "Losuj ziarno",
+  "startHelp": "Przyjmij ludzi, wybierz szyk i zdecyduj, kogo opłaca się wyprowadzić z bitwy.",
+  "manage": "Zapis",
+  "export": "Eksportuj zapis",
+  "import": "Wczytaj z pliku",
+  "exit": "Wróć do tytułu",
+  "help": "Jak grać",
+  "helpHeader": "Pierwsza przeprawa",
+  "helpSections": [
+    [
+      "Wybierz kompanów",
+      "Na początek wystarczą trzy osoby. Zatrudnij co najmniej jedną. W szyku sprawdź, kto stoi z przodu i kto będzie mógł mu pomóc. Na mapie zajrzyj na Pokład. Pierwszą budowlę stawiasz za darmo."
+    ],
+    [
+      "Przyjmij zlecenie",
+      "Sprawdź zapasy, godzinę żołdu i termin premii. Czas możesz zatrzymać. Po dojściu do celu wybierasz moment wejścia do bitwy."
+    ],
+    [
+      "Rozważ odwrót",
+      "Odwrót otwiera podgląd. Sprawdź kwotę za osiągnięty cel i kogo możesz jeszcze uratować. Decyzję możesz anulować."
+    ],
+    [
+      "Co z klamrą?",
+      "W domu sprzedaj ją na leczenie albo oddaj za naukę. Z dawnych doświadczeń wynika, czego może nauczyć się dana osoba. Możesz też od razu ruszyć po premię."
+    ]
+  ],
+  "battleHelp": [
+    [
+      "Ruch, potem czynność",
+      "Wybierz postać, potem turkusowe pole. Możesz też zostać w miejscu. W zwarciu z przeciwnikiem zwykły ruch zastępuje odejście, które kosztuje również czynność."
+    ],
+    [
+      "Kto wróci po śladzie?",
+      "Ruch po rudej żyle otwiera drogę do końca następnej rundy. Z końca śladu lub z sąsiedniego pola można raz wrócić na wolny początek, nawet ze zwarcia. Wróg też może."
+    ],
+    [
+      "Porównaj ciężar",
+      "Nośność śladu to masa osoby, która go zostawiła. Kaftan waży 1, kolczuga 2, płyty 3. Pakunek dodaje 1, beczka 2. Wracający nie może być cięższy. Zachowuje czynność."
+    ],
+    [
+      "Zanim zaatakujesz",
+      "Wybierz cel. Oprócz szans i strat zobaczysz najbliższą odpowiedź po każdym wyniku ciosu. To nie podpowiedź, jaki wynik wypadnie. Wróg wybiera spośród gotowych po Twojej czynności. Zmiana pola może zmienić też to, kto odpowie. Pancerz chroni zdrowie. Przy 4 PŻ lub mniej powstaje uraz. Kolejne ciosy nie dodają drugiego urazu."
+    ],
+    [
+      "Zanim odejdziesz",
+      "Ratuj powalonych z sąsiedniego pola. Za niewykonane cele nie ma wypłaty. Przy częściowym sukcesie możesz zachować część pieniędzy i uratować pozostałych."
+    ]
+  ],
+  "manageInfo": "Ostatni stan między bitwami jest przechowywany w tej przeglądarce. Przed przeniesieniem pliku gry lub zmianą przeglądarki wyeksportuj zapis do JSON.",
+  "unavailable": "Pamięć przeglądarki jest niedostępna. Użyj eksportu, zanim zamkniesz grę.",
+  "battleSave": "Bitwa trwa. Przy ponownym otwarciu gry wrócisz do chwili przed nią.",
+  "badFile": "Nie można odczytać tego pliku. Bieżący stan pozostał bez zmian.",
+  "oldFile": "Niezgodna wersja zapisu. Plik i bieżąca kompania pozostały bez zmian.",
+  "corrupt": "Lokalny zapis jest niezgodny. Zachowano oryginał. W tej sesji użyj eksportu pliku.",
+  "goodFile": "Wczytano kompanię.",
+  "checkImport": "Wczytać tę kompanię zamiast bieżącej?",
+  "saved": "Zapisano",
+  "done": "Rozliczone umowy",
+  "credits": "Twórcy i licencje",
+  "creditsInfo": "Oryginalna gra o kompanii najemnej. Świat, zasady, ilustracje i interfejs przygotowane na potrzeby projektu Najemnicy. Ikony: Lucide i Feather. Liternictwo: IBM Plex Sans oraz Cormorant Garamond.",
+  "cancel": "Anuluj",
+  "back": "Wróć",
+  "close": "Zamknij",
+  "menu": "Menu",
+  "ok": "Dalej",
+  "day": "Dzień",
+  "next": "Przejdź do gry",
+  "choose": "Wybierz kompanię",
+  "world": "Kampania",
+  "battle": "Bitwa",
+  "reject": "Nie można wykonać tej czynności.",
+  "fault": "Nie udało się rozegrać kroku. Ostatni poprawny zapis pozostał dostępny.",
+  "initError": "Nie udało się otworzyć gry. Wypakuj plik HTML do nowego folderu i otwórz go w aktualnej przeglądarce.",
+  "changed": "W innym oknie zmienił się zapis. W tej karcie automatyczne zapisywanie jest wstrzymane. Użyj eksportu, aby zachować swój stan.",
+  "shortcut": "Skróty: ? pomoc, Ctrl+S eksport, Esc zamyka okno.",
+  "offline": "Gra lokalna",
+  "company": "Kompania",
+  "fast": "Szybkie ruchy przeciwnika",
+  "regular": "Zwykłe tempo przeciwnika",
+  "leaveBattle": "Zostawić nierozstrzygnięte starcie i wrócić do ekranu tytułowego? Przy wznowieniu bitwa zacznie się od początku.",
+  "helpNav": {
+    "world": "Wyprawa",
+    "team": "Ludzie",
+    "gear": "Sprzęt",
+    "battle": "Bitwa",
+    "deck": "Osada"
+  },
+  "teamHelp": [
+    [
+      "Sprawność i czujność",
+      "Sprawność poprawia trafienia. Czujność utrudnia przeciwnikowi trafienie w ciebie.",
+      "ScanEye"
+    ],
+    [
+      "Wytrzymałość",
+      "Od 7 punktów zadyszka przychodzi później. Ciężka robota może zostawić człowieka bez sił, kiedy trzeba przejąć pakunek.",
+      "Wind"
+    ],
+    [
+      "Opanowanie",
+      "Od 7 punktów łatwiej utrzymać hart, gdy obok padnie kompan. Uraz nadwątla hart, osłona pomaga go odzyskać.",
+      "HeartHandshake"
+    ],
+    [
+      "Przed zaciągiem",
+      "Wynik mieści się w podanym przedziale. Płatna próba ujawni, czy kandydat osiąga próg przydatny w danej roli. Talent można odkryć w kolejnych bitwach.",
+      "UsersRound"
+    ]
+  ],
+  "teachable": "Co można odkryć lub opanować?",
+  "armorGuide": [
+    "Strój",
+    "Masa",
+    "Ochrona",
+    "Kroki"
+  ],
+  "weaponGuide": [
+    "Sprzęt",
+    "Zasięg",
+    "Cios / muśn.",
+    "Wysiłek"
+  ],
+  "gearNote": "Zwykły zużyty strój nadal waży tyle samo. Łuska solna traci ciężar z ochroną: przy 3–4 waży 2, przy 0–2 waży 1 i daje krok 3. Ślad już zostawiony zachowuje wcześniejszą nośność. Tabela dotyczy nowego sprzętu.",
+  "oddsNote": "Ochrona przed serią pudeł: gdy szansa na trafienie lub muśnięcie wynosi łącznie co najmniej {eligible}%, pierwsze pudło przenosi do {first} punktów procentowych na muśnięcia, kolejne do {last}. Działa na ten sam cel, przy tym samym sprzęcie i kolejnych próbach.",
+  "chooseSeed": "To samo ziarno daje tych samych ludzi i umowy.",
+  "book": {
+    "title": "Księga umów",
+    "hour": "Godz.",
+    "help": "Wsparcie",
+    "earned": "Wypłata",
+    "bonus": "w tym premia",
+    "debt": "Na zaległości",
+    "gold": "Saldo",
+    "food": "Racje",
+    "renown": "Rozgłos",
+    "name": "Imię",
+    "hp": "Zdrowie",
+    "armour": "Pancerz",
+    "dead": "Śmierć",
+    "loaned": "Miejscowa straż",
+    "injury": "Uraz",
+    "ward": "Za prawo do ujęcia",
+    "unearned": "Brak ugody",
+    "given": "Przekazano żelazo",
+    "paste": "Zaprawa",
+    "spent": "zużyta",
+    "lost": "utracona"
+  },
+  "homeMode": {
+    "legend": "Dom kompanii",
+    "mobile": "Dom wędrowny",
+    "fixed": "Dom osiadły",
+    "info": "Wędrowny dom może dołączyć do oddziału w drodze. Osiadły pozostaje w Suchej Łasze, ale działa tak samo."
+  },
+  "step": "+1 godz.",
+  "stepHint": "Przesuń obie drogi, pracę i utrzymanie o jedną godzinę. Potem znowu pauza.",
+  "houseHelp": [
+    [
+      "Wyślij dom albo zostań",
+      "Na mapie osobno wybierasz trasę drugiej, wolniejszej załogi. Możesz ją wyznaczyć z pauzą, a potem wyruszyć oddziałem. Na postoju przycisk +1 godz. pozwala precyzyjnie poczekać."
+    ],
+    [
+      "Podłącz parę",
+      "Na pokładzie wybierz budynek, wskaż początek i zatwierdź. Pierwszy jest za darmo. Budynek działa, gdy przykrywa B1 lub D3. Jeśli po jednej stronie napędu przybędą co najmniej dwa pola więcej niż po drugiej, przechył podniesie koszt marszu."
+    ],
+    [
+      "Zdecyduj, co ma powstać",
+      "Warzelnia pracuje tylko na postoju z ujęciem. Daje solankę do warsztatu albo robi paliwo, racje lub zaprawę. Gotowe racje i zaprawę trzeba odebrać na spotkaniu. Zaprawa pozwala raz zostawić zwykły, wspólny ślad poza żyłą."
+    ],
+    [
+      "Zostaw kogoś w osadzie",
+      "W „Ustaw oddział” odeślij jedną osobę do rezerwy. Może ćwiczyć podczas twojej wyprawy, o ile dom stoi, a plac ma parę. Wspólna nauka z mistrzem wymaga postoju obojga."
+    ],
+    [
+      "Czy zapłacisz za ujęcie?",
+      "Gdy grasz z prawami miejscowych, po dwóch partiach możesz zostawić warzelnię bez dalszej pracy. Żeby wznowić, zapłać gospodarzom albo wcześniej obiecaj oddać im żelazo z pełnego wykonania wskazanej umowy. Prawo jest miejscowe i nie wygasa po wyjeździe."
+    ]
+  ],
+  "seedFold": "Ziarno, rozwój i zasady regionu",
+  "right": {
+    "yes": "miejscowe prawa",
+    "no": "wolne ujęcia",
+    "title": "Prawo do ujęcia",
+    "details": "Pierwsze dwie partie w każdym miejscu są darmowe. Dalsze wymagają ugody. Odznacz, jeśli chcesz porównać osadę bez tego kosztu."
+  },
+  "growth": {
+    "legend": "Rozwój najemników",
+    "names": {
+      "history": "Doświadczenia",
+      "practice": "Ćwiczenia",
+      "promotion": "Awans"
+    },
+    "hints": {
+      "history": "Historia wypraw decyduje, czego nauczy się najemnik. Weteran może pokazać tę samą sztukę komuś nowemu.",
+      "practice": "W osadzie sam wybierasz jedną z dwóch specjalizacji. Płacisz za lekcję. Przebieg poprzednich wypraw nie ogranicza wyboru.",
+      "promotion": "Po pierwszym punkcie doświadczenia wybierz specjalizację w oddziale. Bez kosztu i bez postoju."
+    },
+    "details": {
+      "history": "Po udanej przeprawie nauczysz się Wolnej ręki. Po utrzymaniu punktu możesz wybrać Zmianę warty. Na czynnym placu doświadczona osoba może przekazać swoją sztukę uczniowi. Oboje muszą wtedy zostać w domu.",
+      "practice": "Do wyboru Wolna ręka albo Zmiana warty. W domu ustal, czy drużyna poczeka na lekcję, czy uczeń zostanie na placu podczas kolejnej wyprawy.",
+      "promotion": "Po zdobyciu pierwszego punktu doświadczenia w „Ustaw oddział” wybierasz Wolną rękę lub Zmianę warty. Nie musisz kupować lekcji ani wracać do domu."
+    },
+    "last": "Każdemu wybierasz jedną specjalizację. Talent odkryty podczas wyprawy zostaje niezależnie od niej.",
+    "clasp": {
+      "history": "Klamrę sprzedasz albo dasz na lekcję. Przypomnij sobie ludzi, którzy brali udział w udanej przeprawie, lub od razu rusz po premię.",
+      "practice": "Możesz ją zatrzymać na naukę jednej z dwóch sztuk lub sprzedać, żeby mieć za co leczyć rannych.",
+      "promotion": "Sprzedaj ją, gdy potrzebujesz pieniędzy na leczenie lub żołd. Na rozwój ludzi w tym wariancie nie wydajesz klamer."
+    },
+    "deck": {
+      "history": "W „Ustaw oddział” odeślij jedną osobę do rezerwy. Może ćwiczyć podczas twojej wyprawy, o ile dom stoi, a plac ma parę. Wspólna nauka z mistrzem wymaga postoju obojga.",
+      "practice": "W „Ustaw oddział” odeślij jedną osobę do rezerwy. Może ćwiczyć wybraną sztukę na czynnym placu, gdy reszta ruszy w drogę. Podczas jazdy domu nauka staje.",
+      "promotion": "Na wspólnym postoju w „Ustaw oddział” przenieś jedną osobę do rezerwy. W tym wariancie talenty odkrywasz w walce, a specjalizację wybierasz bez szkolenia."
+    }
+  },
+  "crewIntro": [
+    "Podziel załogę",
+    "Zatrudnij co najmniej jedną osobę. Na zlecenie musi wyruszyć trójka. W Osadzie zobaczysz, kto przygotowuje zapasy i kogo możesz zostawić do pomocy."
+  ],
+  "crewTeam": "Wolna ręka: przeżyj przeprawę z co najmniej jedną uratowaną grupą i drugim ocalałym. Zmiana warty: pomóż w przejściu grupy lub zajmij punkt poboru w choć częściowo wykonanej pracy. O dostępności rozstrzyga historia danej osoby. Na placu uczeń i opiekun mają zajęte ręce.",
+  "crewGear": "Ciężar stroju zostaje ten sam po uszkodzeniu. Puste ogniwa pancerza już cię nie osłonią. Ślad zachowuje nośność osoby w chwili przejścia.",
+  "watchInfo": [
+    "Rozpoznanie przed walką",
+    "Na postoju rozwijaj Rozpoznanie przy ofercie. Wędrująca osada widzi cel na miejscu. Bystre oko w oddziale widzi też sąsiednie miejsca. Na wspólnym postoju może zdać relację również z rezerwy, nawet przy pełnym składzie. Uraz, rozpoczęta kuracja albo opłacona lekcja zwiadowcy wykluczają pomoc. Rozstaw rywali zależy od wielkości oddziału. Nowy skład? Sprawdź ponownie. Nie ma zwiadu podczas pracy ratunkowej."
+  ],
+  "keenTravel": "Bez urazu na postoju rozpoznaje miejsca zwykłych zleceń w odległości jednej drogi, także z rezerwy przy spotkaniu poza leczeniem i nauką.",
+  "crewHelp": [
+    [
+      "Trasa domu i trasa oddziału",
+      "Dom wędrowny może ruszyć osobno. W drodze ustaje pobór i nauka. Opieka trwa tylko z najemnikiem, który ratował kogoś w walce. Zostaw oboje w osadzie. Opiekun nie może mieć urazu ani być na lekcji. Na mapie porównaj zapasy po kursie i bez niego. Jeśli trasa biegnie przez dom, to jeszcze nie postój. Jedź najpierw do miejsca spotkania bez umowy, odbierz racje i wybierz dalszą drogę. Osiadły dom zostaje w Suchej Łasze. Przy wspólnym postoju przed starciem możesz jeszcze zmienić skład. Do usług lub handlu odłóż podjętą umowę."
+    ],
+    [
+      "Kto zostaje?",
+      "Przy spotkaniu zostaw w domu do trzech osób poza Tolą. Nawet obolały najemnik może pomóc, jeśli nie ma urazu. Rezerwiści dalej jedzą i pobierają żołd. Maryna może dołączyć po ocaleniu jej rodziny. Zajmie miejsce i codziennie zużyje dwie racje. Nie pobiera żołdu, nie walczy. Jeśli się rozstaniecie, już nie wróci."
+    ],
+    [
+      "Co jest pilniejsze?",
+      "Najedź na inną ważność pracy lub zaznacz ją klawiaturą. Zobaczysz, kto zmieni zajęcie przy obecnej obsadzie. Rozkaz działa też z daleka. Przy remisie pierwszeństwo mają kolejno opieka, nauka, racje i paliwo. Pilne paliwo też czeka na inne pilne prace. Cel kursu aż do zebrania zapasu ma pierwszeństwo przed wszystkimi. Wyjazd zawsze zlecasz osobno. Racje z warzelni trzeba odebrać przed posiłkiem. Partia gotowa w tej samej godzinie nie zdąży."
+    ],
+    [
+      "Rana czy nauka?",
+      "Opieka trwa 8 h. Wcześniejsze wyjście pacjenta zeruje jego postęp. Nauka na placu kosztuje 8 monet, klamrę i 12 h zajęć. Uczeń nie może wyjść, chyba że zrezygnuje bez zwrotu opłaty. Obie prace wymagają drugiej osoby. Plac spowalnia dom."
+    ],
+    [
+      "Ile jeszcze postoju?",
+      "Przy spotkaniu czas zatrzyma się po wyleczeniu, szkoleniu lub zebraniu paliwa na kurs. Jeśli czekasz na kilka kuracji, możesz wybrać wskazaną godzinę zbiórki. Alarm może zatrzymać zegar wcześniej. „Weź wolnych” dołącza wyłącznie zdrowe osoby, bez przerywania prac."
+    ],
+    [
+      "Czy opłacać ujęcie?",
+      "Ujęcie daje 3 racje lub do 5 paliwa. Wyjazd przerywa pobór. Przy umowach z miejscowymi pierwsze dwie partie w każdym miejscu są darmowe, dalej zapłać 10 monet lub obiecaj żelazo z pełnej pracy. Wybór celu w Zapasach daje paliwu pierwszeństwo do zebrania zapasu na kurs. Dom sam nie ruszy."
+    ]
+  ],
+  "firstFordHelp": [
+    [
+      "Trzy grupy na drugi brzeg",
+      "W rundach 1, 2 i 3 z B4 wychodzą kolejne grupy. Każda próbuje zrobić krok na koniec rundy, jeśli ma osłonę. Zmrok po rundzie 8. Liczą się grupy, które dotarły do pól F2–F6."
+    ],
+    [
+      "Osłona albo atak",
+      "Osłoń się na polu kolejnego kroku lub obok niego. Kończysz aktywację: ten najemnik już nie uderzy, ale może osłaniać kilka grup do końca rundy. Samo stanie przy grupie nie wystarcza. Przeciwnik stojący na polu blokuje krok."
+    ],
+    [
+      "Zobacz, zanim wybierzesz",
+      "Najedź na dostępny ruch, by zobaczyć, czy następująca po nim osłona może zmienić krok grupy. To stan przed odpowiedzią przeciwników. Napastnicy mogą skupić się na aktywnej osłonie albo rannym. Gdy na planszy jest rezerwa, jej wejście jest zapowiedziane osobno."
+    ],
+    [
+      "Gdy na planszy nie ma wrogów",
+      "Nadal trzeba osłaniać grupy w rundach, w których mogą dotrzeć przed zmrokiem. Odwrót zachowuje tylko grupy, które już przeszły."
+    ]
+  ],
+  "convoyHelp": [
+    [
+      "B4 → drugi brzeg",
+      "Na początku rund 1, 2 i 3 pojawia się po jednej rodzinie. Każda próbuje zrobić krok pod koniec rundy. Liczy się dojście do jednego z pięciu pól F2–F6 przed końcem 8. rundy."
+    ],
+    [
+      "Zabezpiecz krok",
+      "Postaw człowieka na polu kroku albo obok niego. Nie musi użyć rozkazu „Osłoń się”. Wróg na polu odcina przejście. Wróg obok też, chyba że sam ma najemnika tuż przy sobie. Grupa szuka możliwej drogi, może też zaczekać."
+    ],
+    [
+      "Przed wyborem pola",
+      "Turkusowa strzałka oznacza możliwy krok rodziny. Najedź na dostępny ruch. Złota strzałka pokazuje inny układ, zanim ktokolwiek odpowie. To nie gwarancja przejścia. W panelu po prawej jest osobna zapowiedź działania przeciwnika przy podanym warunku. Kliknięcie dostępnego pola wykonuje ruch."
+    ],
+    [
+      "Zmrok",
+      "Po pokonaniu ostatniego przeciwnika rodziny idą same. Liczba przy „końcu starcia” uwzględnia ten przemarsz do zmroku. Bez przeciwników grupa pokonuje jedno pole na rundę, bez eskorty. Odwrót kończy eskortę od razu i zachowuje wyłącznie to, co już osiągnąłeś."
+    ],
+    [
+      "Koniec rundy",
+      "Jeśli wróg już nie odpowie, nikt nie czeka na ratunek i przynajmniej dwoje najemników może się jeszcze osłonić, u góry pojawi się „Osłoń pozostałych”. Zastępuje tylko ich rozkazy „Osłoń się” w tej rundzie."
+    ]
+  ],
+  "classicHelp": [
+    [
+      "Starsze przeprawy",
+      "W kampanii ze starszego wydania postaw najemnika na D3 przed końcem 1., 3. i 5. rundy. Każda udana odprawa to jedna grupa."
+    ]
+  ],
+  "standDown": "Osłoń pozostałych",
+  "standHint": "Nikt z przeciwników już nie odpowie w tej rundzie. Pozostali kończą ją osłoną, bez ruchu i powrotu po śladzie. Osłaniają się:",
+  "stopAtHome": {
+    "heal": "Koniec opieki",
+    "trained": "Koniec lekcji",
+    "course": "Paliwo na drogę gotowe"
+  },
+  "stopClock": "Pauza",
+  "clockSpeed": "Około 2 godz. gry na sekundę. Przy wspólnym postoju zegar zatrzyma się po ukończeniu opieki, lekcji na placu lub zebraniu paliwa na kurs.",
+  "retreatPrice": {
+    "none": "Bez wypłaty i łupu.",
+    "pay": "Wypłata: ",
+    "suffix": " mon.",
+    "bonus": " za termin",
+    "debt": "na zaległości",
+    "wages": "żołd teraz",
+    "balance": "w sakwie",
+    "keep": "Zachowasz: ",
+    "buckle": "Klamra",
+    "salvage": "Żelazo",
+    "rations": "Racje"
+  },
+  "missionGuide": {
+    "stage": "{name} · {done}/{total} · runda {r}/{limit}",
+    "head": "Cel decyduje o końcu walki",
+    "recover": "Podnieś pakunek na jego polu i oddaj na {out}. Rywale oddają na {back}. Ostatnia dostawa dowolnej strony kończy walkę od razu. Samo podniesienie nie wystarczy.",
+    "wheel": "Ślad osady",
+    "wheelInfo": "Lokalny przejazd nie kosztuje paliwa ani nie przerywa pracy. Powrót do naszej bramy jest dla obu stron. Wymaga wolnej bramy, gotowego ruchu i miejsca na końcu śladu lub obok. Znika po użyciu lub z końcem drugiej rundy.",
+    "wheelClaim": "Ślad osady: {name} wraca na {at}.",
+    "wheelEmpty": "Nikt nie skorzystał ze śladu osady.",
+    "recover2": "Przekazanie zamiast marszu",
+    "recover3": "Podniesienie, podanie sąsiadowi i oddanie to osobne czynności. Gdy nosiciel padnie, pakunek zostaje na polu. Po pokonaniu wszystkich rywali przejmujesz tylko to, czego nie wywieźli.",
+    "toll": "Obsadź {posts} jednocześnie na koniec jednej z rund {checks}. Liczy się najlepsza runda, nie suma wizyt w różnym czasie. Komplet kończy walkę.",
+    "relief": "Stań na {post} pod koniec rundy {checks}. Wystarczy jeden raz. Oddział jest pożyczony. Nie ma łupu: dobra robota pomaga odbudować kompanię.",
+    "rate": "1 godz. za każde rozpoczęte 3 rundy.",
+    "min": "Pomoc zajmuje co najmniej {n} godz.",
+    "now": "Jeśli walka skończy się teraz: godz. {now}. Najpóźniej: {max}.",
+    "deadline": "Kiedy mija czas?",
+    "decision": "Odwrót · najpierw potwierdzenie",
+    "safe": "Odwrót pokazuje rachunek przed decyzją. Nie da się go cofnąć po potwierdzeniu.",
+    "down": "Powalony bez ratunku zginie przy odwrocie. Ratuj z sąsiedniego pola. Przy niepełnym wyniku, także z końcem czasu, uratuj leżących. Pełne zwycięstwo lub pokonanie wszystkich ratuje ich automatycznie.",
+    "owe": "Przy niższym harcie",
+    "penalty": "Każdy stracony punkt hartu: −{s} pp pełnego trafienia. Przy zerze nadal możesz działać, ale krok jest krótszy. Zadyszka: −{f} pp. Osłona przywraca 1 punkt hartu.",
+    "basics": "W odzysku oddajesz łupy po swojej stronie. Na rogatkach trzeba jednocześnie obsadzić obie kasy. Podczas bitwy zajrzyj tu ponownie po zasady jej celu i rachunek odwrotu.",
+    "after": "R{r} · czas: +{n} godz. ({start} → {end})",
+    "own": "{who} → {at}: {what} dla nas.",
+    "foe": "{who} → {at}: {what} dla rywali.",
+    "both": "Oba pakunki oddane. Koniec starcia.",
+    "remained": "Rywale pokonani. Pozostałe pakunki dla kompanii.",
+    "timeUp": "Koniec czasu na dostawę.",
+    "defeated": "Nikt z oddziału nie utrzymał się na nogach.",
+    "rescuer": "Ratunek: {who}.",
+    "won": "Zdobyliśmy oba punkty naraz."
+  },
+  "g4Battle": {
+    "round": "Runda {r}: ty i wrogowie działacie na zmianę, po jednej postaci, a rodziny ruszają na końcu rundy.",
+    "wave": "Od rundy {r} od wschodniego brzegu może wejść kolejny rabuś, jeśli bitwa nadal trwa i ma wolne pole.",
+    "nowPlayer": "Teraz wybierasz najemnika.",
+    "nowEnemy": "Teraz działa przeciwnik.",
+    "acting": "Teraz działa {name}.",
+    "nextPlayer": "Po tej czynności kolej przejdzie na twoją stronę.",
+    "nextEnemy": "Po tej czynności kolej przejdzie na stronę wrogów.",
+    "nextSamePlayer": "Wrogowie nie mają już gotowych osób, więc po tej czynności nadal będzie twoja kolej.",
+    "nextSameEnemy": "Twoi ludzie nie są już gotowi, więc po tej czynności wrogowie mogą działać dalej.",
+    "nextRound": "Jeśli bitwa się nie skończy, po tej czynności rodziny spróbują iść i zaczniesz nową rundę.",
+    "crew": "Twoi ludzie działają po jednej osobie.",
+    "foes": "Wrogowie działają po jednej osobie.",
+    "ready": "{name} może jeszcze działać w tej rundzie.",
+    "unavailable": "{name} nie może już działać w tej rundzie.",
+    "inAction": "{name} właśnie wykonuje swoją czynność.",
+    "emptyFoes": "Na planszy nie ma żywego wroga.",
+    "recent": "Zobacz, co wydarzyło się przy przeprawie.",
+    "eventNone": "W bieżącej i poprzedniej rundzie nie było jeszcze zdarzeń.",
+    "eventRound": "Runda {r}.",
+    "eventMove": "{actor} przechodzi z pola {from} na pole {to}.",
+    "eventReturn": "{actor} wraca z pola {from} na pole {to}.",
+    "eventHit": "{actor} trafia w postać „{target}”: traci ona {hp} pkt życia i {armor} pkt pancerza.",
+    "eventMiss": "{actor} próbuje uderzyć postać „{target}”, ale chybia.",
+    "eventDown": "Postać „{target}” pada i nie może działać.",
+    "eventFamily": "Rodzina {no} przechodzi z pola {from} na pole {to}.",
+    "eventCross": "Rodzina {no} przechodzi z pola {from} na drugi brzeg, na pole {to}.",
+    "eventWait": "Rodzina {no} pozostaje w tej rundzie na polu {at}.",
+    "eventWave": "{actor} dołącza do bitwy z rezerwy na polu {at}.",
+    "eventGuard": "{actor} osłania się i nie może już uderzyć w tej rundzie.",
+    "eventGuardFamily": "{actor} wybiera osłonę i zabezpiecza krok grup rodzin: {groups}.",
+    "eventRescue": "{actor} ratuje z sąsiedniego pola postać „{target}”.",
+    "intentPerson": "{name} próbuje zaatakować postać „{target}” na polu {at}.",
+    "intentPosition": "{name} rusza w stronę pola {at}, by spróbować zaatakować eskortę.",
+    "intentCross": "{name} próbuje zająć pole {at}, żeby zatrzymać rodziny.",
+    "intentUnknown": "{name} nie ma teraz widocznego celu.",
+    "enemyCard": "Sprawdzasz przeciwnika.",
+    "enemyHealth": "{name} ma {hp} z {max} pkt życia i {armor} pkt pancerza.",
+    "enemyGear": "Broń tej postaci to {weapon}; jej zasięg wynosi {range} pól.",
+    "noHitWithdraw": "{name} odchodzi od wroga stojącego obok i po tym ruchu nie może uderzyć.",
+    "noActionEnemy": "Teraz działa przeciwnik; poczekaj na swoją kolej.",
+    "noActionSpent": "{name} nie ma już czynności w tej rundzie.",
+    "noActionOther": "Najpierw dokończ czynność postaci „{name}”.",
+    "noHitDistance": "{name} nie może uderzyć wybranego wroga, bo jest on poza zasięgiem broni.",
+    "noHitAny": "Żaden wróg nie jest teraz w zasięgu broni tej postaci.",
+    "noSelect": "Wybierz na planszy wroga w zasięgu, aby zaatakować.",
+    "noGuard": "{name} nie może teraz wydać rozkazu osłony.",
+    "cannotInspect": "Wskaż postać, która może jeszcze działać.",
+    "moveHeader": "Sprawdzasz ruch postaci „{name}” na pole {to}, który kosztuje {cost} pkt ruchu.",
+    "moveEnds": "Nie można już potem uderzyć ani osłonić rodzin.",
+    "moveAttack": "Po ruchu {name} może uderzyć te postacie: {names}.",
+    "moveGuard": "Po ruchu {name} może się osłonić.",
+    "moveRescue": "Po ruchu {name} może ratować te postacie: {names}.",
+    "guardUse": "{name} może się osłonić do końca rundy. Po tej czynności nie uderzy.",
+    "symbolTarget": "Pomarańczowa strzałka pokazuje cel jednego z rabusiów. Nie jest to wykonany ruch.",
+    "symbolStack": "Znak ×{n} oznacza, ile grup rodzin stoi na polu {at}.",
+    "symbolFamily": "Zielony trójkąt wskazuje następne pole rodziny, jeśli droga pozostanie wolna i osłonięta.",
+    "symbolDot": "Kropka oznacza pole, na które może teraz pójść wybrany najemnik.",
+    "symbolReturn": "Strzałka powrotu prowadzi z pola {from} na pole {to}; kliknięcie działa tylko wtedy, gdy powrót jest dostępny.",
+    "symbolUsed": "Znacznik przy postaci oznacza, że jej kolej w tej rundzie już się skończyła.",
+    "symbolGuard": "Znak tarczy oznacza, że ta postać osłania się do końca rundy.",
+    "symbolDown": "Krzyż oznacza, że postać leży i nie może działać.",
+    "symbolBank": "Złoty obrys wskazuje drugi brzeg. Rodzina kończy przeprawę, gdy dotrze na takie pole.",
+    "symbolWater": "Niebieskie pole to głęboka woda, przez którą nie da się przejść.",
+    "symbolMud": "Przejście przez grząski brzeg zwykle kosztuje dodatkowy punkt ruchu.",
+    "symbolGround": "To zwykłe pole terenu.",
+    "symbolOpen": "Zielone pole oznacza dostępny ruch wybranego najemnika.",
+    "symbolFocus": "Jasno obrysowane pole wskazuje wybraną postać albo wskazanego wroga.",
+    "symbolReach": "Koralowe pole wskazuje wroga w zasięgu broni wybranego najemnika.",
+    "symbolStone": "Kamienny pas pozwala zostawić jednorazową drogę powrotną, także dla wroga.",
+    "boardHint": "Wskaż pole lub znak, by przeczytać jego objaśnienie.",
+    "markerHit": "−{hp}",
+    "markerMiss": "Chybienie",
+    "symbolMoveNow": "Złota strzałka pokazuje wykonany ruch wroga, a nie jego zamiar.",
+    "symbolImpactNow": "Liczba przy trafionej postaci pokazuje utracone punkty życia w ostatnim ciosie.",
+    "symbolSoft": "Na miękkim podłożu pancerz o ciężarze co najmniej 3 punktów kosztuje dodatkowy punkt ruchu, o ile nie jest to odejście od wroga.",
+    "symbolReturnUnavailable": "Szara strzałka pokazuje drogę powrotu, z której wybrana postać nie może teraz skorzystać."
+  },
+  "g4Screen": {
+    "momentTitle": "Co przesądziło",
+    "momentAt": "Runda {round}, {at}: ",
+    "momentRound": "Runda {round}: ",
+    "momentCross": "rodzina {family} dotarła na brzeg",
+    "momentDown": "{foe} powala {whoCase}",
+    "momentLastRaider": "{who} powala {foeCase}, ostatniego rabusia",
+    "momentMarchDone": "Potem rodziny poszły same i ostatnia grupa dotarła na brzeg w rundzie {round}",
+    "momentMarchDuskOne": "Potem rodziny ruszyły same, ale przed zmrokiem po tej stronie została jedna grupa",
+    "momentMarchDuskMany": "Potem rodziny ruszyły same, ale przed zmrokiem po tej stronie zostały {remaining} grupy",
+    "momentDuskFamily": "rodzina {family} nie zdążyła na brzeg",
+    "momentDusk": "zmrok przerwał przeprawę",
+    "momentComplete": "wszystkie rodziny dotarły na brzeg",
+    "momentWithdraw": "kompania się wycofała",
+    "momentNoEscort": "nikt z eskorty już nie stał",
+    "momentHere": "na tym polu",
+    "momentAway": "{fields} dalej",
+    "momentGuard": "{name} osłania {place}",
+    "momentAttack": "{name} atakuje {targetCase} ({place})",
+    "momentMove": "{name} rusza na {to} ({place})",
+    "momentRescue": "{name} używa ratunku {place}",
+    "momentNone": "{name} nie działa jeszcze ({place})",
+    "momentNear": "najbliżej stoi {name} ({place})",
+    "title": "Pierwsza przeprawa",
+    "start": "Zagraj",
+    "opening": "Przeprowadź trzy grupy rodzin na drugi brzeg do końca ósmej rundy.",
+    "openingGuard": "Przy rabusiach lub przed wejściem rezerwy osłoń krok: stań na następnym polu rodziny lub obok i wybierz „Osłoń się”. Kiedy nie ma już rabusiów ani rezerwy, rodziny idą same, jeśli zdążą do zmroku.",
+    "openingFoes": "Rabusie próbują zastąpić rodzinom drogę oraz atakują między innymi osłaniających i rannych.",
+    "shortHealth": "Życie: {hp} · Pancerz: {armor}",
+    "fullHealth": "Życie: {hp} z {max} · Pancerz: {armor} z {shield}",
+    "boardGuard": "Dopóki stoją rabusie albo czekasz na rezerwę, osłoń następny krok: stań na tym polu lub obok i wybierz „Osłoń się”. Po pokonaniu wszystkich rabusiów rodziny idą same.",
+    "header": "Przeprowadź trzy grupy rodzin na drugi brzeg do końca rundy {limit}.",
+    "progress": "Na drugim brzegu: {done} z {total}",
+    "clock": "Do zmroku: {left} {roundWord}, licząc bieżącą.",
+    "current": "Trwa runda {round} z {limit}.",
+    "noFoes": "Nie ma już wrogów. Rodziny idą same, jeśli zdążą do zmroku.",
+    "stepEscort": "Rodzina {no} może ruszyć z {at}. Osłoń jej następne pole {step}.",
+    "stepReady": "Rodzina {no} może przejść z {at} na {step} na końcu rundy.",
+    "stepBlocked": "Rodzina {no} nie ruszy z {at}, bo pole {step} zajmuje {foe}.",
+    "stepNoWay": "Rodzina {no} nie ma teraz wolnego pola bliżej brzegu od {at}.",
+    "groupAt": "Grupa rodzin na polu {at}: {groups}. Tutaj zaczynają albo czekają.",
+    "groupNext": "Następny krok grupy {groups} prowadzi na {at}. Przy rabusiach to pole musi być wolne i osłonięte.",
+    "stepHypothetical": "Jeśli po ruchu wybierzesz „Osłoń się”, rodzina {no} może wejść na {step}, o ile wróg nie zajmie pola.",
+    "newIntent": "Po tym ruchu przeciwnicy mogą zmienić cel.",
+    "bankAt": "Rodzina kończy przeprawę po dotarciu na {at}. Najemnik nie musi przekraczać brzegu.",
+    "downEnemy": "Leżący wróg nie zajmuje tego pola dla ruchu. Inny rabuś może go uratować z sąsiedniego pola.",
+    "guardGroup": "Ten rozkaz może osłonić następny krok grup rodzin: {groups}.",
+    "guardNoGroup": "Tutaj osłonisz tę osobę, ale nie następny krok żadnej rodziny.",
+    "urgent": "Leżą twoi ludzie: {names}. Podejdź do leżącej osoby innym najemnikiem i wybierz „Ratuj”, zanim zakończysz bitwę.",
+    "body": "Zmęczenie i utrata opanowania pogarszają trafienia. Po przekroczeniu progu zmęczenia lub po utracie całego opanowania zrobisz o jeden krok mniej. Osłona pomaga wrócić do sił i odzyskać opanowanie.",
+    "attackTire": "Po tym ataku zmęczenie zmieni się z {old} na {new} punktów. Próg zadyszki to {threshold}.",
+    "tireImpact": "Zmęczenie obniża teraz szansę pełnego trafienia o {n} punktów procentowych.",
+    "nerveImpact": "Utrata opanowania obniża teraz szansę pełnego trafienia o {n} punktów procentowych.",
+    "tireNext": "Po tym ciosie zadyszka może obniżyć szansę następnego pełnego trafienia o {n} punktów procentowych.",
+    "returnHelp": "Na kamiennym pasie zostawiasz ślad. Można po nim raz wrócić, również jako wróg, jeśli pancerz nie jest cięższy niż ten, który ślad zostawił.",
+    "bodyHelp": "Zmęczenie i utrata opanowania zmniejszają szanse trafienia. Zadyszka lub utrata całego opanowania skraca ruch. Osłona odzyskuje część sił i opanowania.",
+    "withdrawHelp": "Odwrót kończy bitwę. Liczą się grupy, które już są na brzegu. Przed odwrotem uratuj leżących, jeśli nadal zagraża im wróg.",
+    "guardHelp": "Najemnik na polu kolejnego kroku lub obok może wybrać „Osłoń się” zamiast ciosu. Ten sam rozkaz może chronić kilka kroków.",
+    "helpMove": "Najemnik może się ruszyć, a potem wykonać jedną czynność. Gdy odejdzie od wroga stojącego obok, może się osłonić lub ratować, ale nie może uderzyć. Jeśli po odejściu nadal stoi przy wrogu, sam ruch kończy jego kolej.",
+    "rescueHelp": "Podejdź do leżącego innym najemnikiem i wybierz „Ratuj”. Bez ratunku leżący przeżyje wtedy, gdy wszystkie rodziny już dotarły lub żaden wróg nie stoi.",
+    "helpOdds": "Sprawdź szanse przed ciosem. Jeśli suma szans pełnego i słabszego trafienia to co najmniej 60%, kolejne pudła w ten sam cel zwiększają szansę słabszego trafienia.",
+    "leave": "Czy chcesz się wycofać? Na drugim brzegu jest {done} z {total} grup rodzin. Tylko one będą liczyć się w wyniku.",
+    "leaveDead": "Przy tym odwrocie zginą: {names}.",
+    "leaveSafe": "Żaden z twoich ludzi nie zginie podczas tego odwrotu.",
+    "endTitle": "Wynik przeprawy",
+    "win": "Wygrałeś, bo wszystkie trzy grupy rodzin dotarły na drugi brzeg.",
+    "winAdvice": "W podobnej bitwie osłaniaj kolejne pola rodzin, a atakuj tych, którzy blokują drogę.",
+    "lossDusk": "Przegrałeś, bo do końca ósmej rundy żadna grupa rodzin nie dotarła na drugi brzeg.",
+    "partialDusk": "Nie ukończyłeś przeprawy: do końca ósmej rundy na drugi brzeg dotarło {done} z {total} grup rodzin.",
+    "duskAdvice": "Dopóki stoją rabusie albo czekasz na rezerwę, osłaniaj wolne następne pole rodziny. Potem rodziny idą same, jeśli zdążą do zmroku.",
+    "noEscortLoss": "Przegrałeś, bo żaden najemnik nie stał już na polu i nie mógł osłaniać rodzin.",
+    "noEscortPartial": "Bitwa się skończyła, bo żaden najemnik nie stał już na polu; na drugi brzeg dotarło {done} z {total} grup rodzin.",
+    "noEscortAdvice": "Zostaw kogoś gotowego do ratunku z sąsiedniego pola, zanim cała eskorta padnie.",
+    "withdraw": "Wycofałeś się; na drugi brzeg dotarło {done} z {total} grup rodzin.",
+    "withdrawAdvice": "Przed następnym odwrotem uratuj leżących, a bezpieczny krok rodziny osłoń, jeśli masz jeszcze czas.",
+    "endAt": "Gdy bitwa się skończyła, rodzina {no} nadal była na {at}.",
+    "endEscort": "Na następnym polu {step} brakowało osłony.",
+    "endEnemy": "Pole następnego kroku {step} zajmował wróg: {foe}.",
+    "endTime": "Nie wystarczyło czasu, by ta grupa dotarła na drugi brzeg.",
+    "endWithdraw": "Ta grupa nie dotarła na drugi brzeg przed odwrotem.",
+    "endWater": "Drogę tej rodziny zagradzała woda.",
+    "endWay": "Rodzina nie miała już dostępnego pola bliżej brzegu.",
+    "endOther": "Ta rodzina nie dotarła na drugi brzeg.",
+    "unitResult": "Punkty życia: {beforeHp} → {hp}. Pancerz: {beforeArmor} → {armorLeft} punktów.",
+    "unitDead": "Ta osoba poległa.",
+    "unitHurt": "Ta osoba przeżyła z urazem.",
+    "unitSafe": "Ta osoba przeżyła.",
+    "foeDefault": "rabuś",
+    "speedRegular": "Zwolnij ruchy przeciwnika",
+    "reasonEscort": "bo cel osłania krok grup rodzin: {groups}",
+    "reasonWound": "bo cel jest ranny",
+    "reasonBoth": "bo cel osłania krok grup rodzin: {groups} i jest ranny",
+    "intentWhy": "{name} próbuje zaatakować {target} na polu {at}, {why}.",
+    "intentNoWhy": "{name} próbuje zaatakować {target} na polu {at}.",
+    "intentCrossShort": "{name} chce zająć {at}.",
+    "intentPersonShort": "{name} wybiera za cel {target}.",
+    "pinnedHeader": "Ostatnie ruchy i ciosy rabusiów",
+    "hitRound": "Runda {r}.",
+    "compactHit": "R{r} · {actor} → {target}",
+    "compactHp": "−{hp} życia",
+    "compactArmor": "−{armor} pancerza",
+    "compactWound": "rana",
+    "compactDown": "upadek",
+    "compactMiss": "pudło",
+    "compactNoLoss": "bez utraty życia i pancerza",
+    "eventDown": "Postać „{target}” pada i nie może działać.",
+    "freshWound": "Cios rani {target}.",
+    "possibleDown": "Pełne trafienie z miejsca, w którym stoi {actor}, może powalić {target}.",
+    "possibleDownShort": "ryzyko upadku",
+    "attackFull": "{actor} trafia {target} w pełni.",
+    "attackGraze": "{actor} tylko muska {target}.",
+    "attackMiss": "{actor} pudłuje, próbując uderzyć {target}.",
+    "attackHp": "Cel traci {hp} życia.",
+    "cardAfterHit": "Po ciosie: {hp} życia i {armor} pancerza.",
+    "attackArmor": "Cel traci {armor} pancerza.",
+    "stressLost": "Cel traci {n} opanowania.",
+    "attackBoth": "Cel traci {hp} życia i {armor} pancerza.",
+    "attackReason": "{actor} wybiera ten cel, {why}.",
+    "enemyRange": "Broń: {weapon}. Zasięg: {range}.",
+    "attackOne": "Możesz uderzyć {names}. Wskaż tę osobę na planszy.",
+    "attackMany": "Możesz uderzyć jedną z tych osób: {names}. Wskaż cel na planszy.",
+    "attackSelect": "Sprawdź dostępny cel",
+    "enemyMove": "{name} może przejść na {to}.",
+    "enemyMoveAttack": "{name} może przejść na {to}, a potem zaatakować {target}.",
+    "enemyAttack": "{name} może zaatakować {target}.",
+    "enemyGuard": "{name} może się osłonić.",
+    "enemyRescue": "{name} może uratować leżącą osobę: {target}.",
+    "enemyQuiet": "Przeciwnik nie odpowie bezpośrednio po tym rozkazie.",
+    "enemyDoesNotAttack": "{name} nie zaatakuje bezpośrednio po tym rozkazie.",
+    "afterNext": "Zacznie się następna runda.",
+    "afterEnd": "Bitwa się skończy.",
+    "afterAll": "Po każdym możliwym wyniku tego ciosu",
+    "afterFull": "Po pełnym trafieniu",
+    "afterGraze": "Po słabszym trafieniu",
+    "afterMiss": "Po pudle",
+    "ifMove": "Jeśli przejdziesz i wybierzesz osłonę",
+    "ifReturn": "Jeśli wrócisz po śladzie i wybierzesz osłonę",
+    "ifBreak": "Jeśli odejdziesz od sąsiedniego wroga",
+    "ifGuard": "Jeśli osłonisz się bez ruchu",
+    "beforeAttack": "Odpowiedź po ciosie może zależeć od trafienia.",
+    "afterRescue": "Jeśli uratujesz leżącą osobę",
+    "unitOn": "Na polu {at} stoi {name}.",
+    "unitDownOn": "Na polu {at} leży {name}.",
+    "emptyBlock": "Pole {at} jest puste.",
+    "guardCost": "Osłona kończy kolej bez ciosu.",
+    "statusBeforeReaction": "Po tym ruchu przeciwnicy mogą zmienić cel.",
+    "arrowThreat": "Pomarańczowa strzałka wskazuje miejsce, które rabuś chce zająć, albo osobę, którą próbuje zaatakować. To zamiar, nie wykonany ruch.",
+    "arrowApproach": "Pomarańczowa strzałka pokazuje pole na drodze rodziny, do którego rabuś próbuje dojść, żeby ją zatrzymać."
+  },
+  "g4Names": {
+    "Lena": "Lenę",
+    "Ira": "Irę",
+    "Nera": "Nerę",
+    "Miran": "Mirana",
+    "Rudy": "Rudego",
+    "Płotka": "Płotkę",
+    "Łata": "Łatę",
+    "Maryna": "Marynę",
+    "Sęk": "Sęka"
+  }
+}

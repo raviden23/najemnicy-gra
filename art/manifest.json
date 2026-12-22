@@ -1,0 +1,83 @@
+{
+  "art": {
+    "title": "land/title.svg",
+    "home": "land/home.svg",
+    "map": "land/map.svg",
+    "field": "land/field.svg",
+    "mark": "land/mark.svg",
+    "deck": "land/deck.svg",
+    "deck-still": "land/deck-still.svg",
+    "deck-forge": "land/deck-forge.svg",
+    "deck-yard": "land/deck-yard.svg"
+  },
+  "icons": "lib/lucide.json",
+  "licenses": {
+    "Lucide • ISC / Feather • MIT": "lib/LUCIDE-LICENSE.txt",
+    "Cormorant Garamond • SIL OFL": "fonts/CORMORANT-OFL.txt",
+    "IBM Plex Sans • SIL OFL": "fonts/PLEX-OFL.txt"
+  },
+  "fonts": {
+    "serif700": "fonts/CormorantGaramond_700Bold.ttf",
+    "sans400": "fonts/IBMPlexSans_400Regular.ttf",
+    "sans700": "fonts/IBMPlexSans_700Bold.ttf"
+  },
+  "figures": {
+    "base": "figures/base.svg",
+    "face": "figures/face.svg",
+    "beast": "figures/beast.svg",
+    "wound": "figures/wound.svg",
+    "armor": {
+      "coat": "figures/coat.svg",
+      "mail": "figures/mail.svg",
+      "plate": "figures/plate.svg",
+      "shell": "figures/shell.svg"
+    },
+    "weapon": {
+      "blade": "figures/blade.svg",
+      "hammer": "figures/hammer.svg",
+      "spear": "figures/spear.svg",
+      "bow": "figures/bow.svg"
+    },
+    "hair": [
+      "figures/heron.svg",
+      "figures/rough.svg",
+      "figures/braid.svg",
+      "figures/hood.svg",
+      "figures/bald.svg",
+      "figures/knot.svg",
+      "figures/crest.svg",
+      "figures/long.svg"
+    ],
+    "detail": [
+      "figures/scar.svg",
+      "figures/beard.svg",
+      "figures/earring.svg",
+      "figures/brow.svg",
+      "figures/stripes.svg",
+      "figures/goatee.svg"
+    ],
+    "palette": "figures/palette.json"
+  },
+  "cut": {
+    "sky": "cut/sky.svg",
+    "wheels": "cut/wheels.svg",
+    "piers": "cut/piers.svg",
+    "cabin": "cut/cabin.svg",
+    "unbuilt": "cut/unbuilt.svg",
+    "school": "cut/school.svg",
+    "cooks": "cut/cooks.svg",
+    "workshop": "cut/workshop.svg",
+    "bed": "cut/bed.svg",
+    "tutor": "cut/tutor.svg",
+    "table": "cut/table.svg",
+    "vats": "cut/vats.svg",
+    "food": "cut/food.svg",
+    "fuel": "cut/fuel.svg",
+    "steam": "cut/steam.svg",
+    "closed": "cut/closed.svg",
+    "trim": "cut/trim.svg",
+    "marsh": "cut/marsh.svg",
+    "shutters": "cut/shutters.svg",
+    "lastBoat": "cut/last-boat.svg"
+  }
+}

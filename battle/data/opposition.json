@@ -1,0 +1,62 @@
+{
+  "raiders": {
+    "hp": 8,
+    "stats": {
+      "skill": 5,
+      "alert": 5,
+      "endurance": 5,
+      "resolve": 5
+    },
+    "weaponId": "blade",
+    "armorId": "coat",
+    "names": [
+      "Rudy",
+      "Płotka",
+      "Łata",
+      "Sroka",
+      "Wit",
+      "Gruda",
+      "Dzwon",
+      "Krogulec"
+    ]
+  },
+  "swarm": {
+    "hp": 7,
+    "stats": {
+      "skill": 5,
+      "alert": 6,
+      "endurance": 7,
+      "resolve": 6
+    },
+    "weaponId": "blade",
+    "armorId": "coat",
+    "natural": {
+      "name": "Żuwaczki",
+      "icon": "PawPrint",
+      "min": 1,
+      "range": 1,
+      "hit": 54,
+      "graze": 23,
+      "damage": 4,
+      "chip": 2,
+      "effort": 2
+    },
+    "hide": {
+      "name": "Pancerzyk",
+      "icon": "Shell",
+      "mass": 1,
+      "durability": 1,
+      "stride": 3
+    },
+    "names": [
+      "Kora",
+      "Skrzek",
+      "Mętna",
+      "Rójka",
+      "Szept",
+      "Dziupla",
+      "Tarka",
+      "Odłóg"
+    ]
+  }
+}

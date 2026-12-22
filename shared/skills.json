@@ -1,0 +1,27 @@
+{
+ "relay": {
+  "name": "Wolna ręka — podnieś i podaj",
+  "icon": "HandCoins",
+  "description": "Podnieś pakunek i podaj go osobie stojącej obok w tej samej kolejce. W tej rundzie nie możesz podać pakunku drugi raz."
+ },
+ "relieve": {
+  "name": "Zmiana warty — zamień się z osłaniającym",
+  "icon": "Shield",
+  "description": "Zamień się miejscami z osobą obok, która już się osłoniła i zakończyła swoją kolej. Ty zyskujesz osłonę, a ona ją traci. Żadne z was nie może nieść pakunku."
+ },
+ "steady": {
+  "name": "Pewny głos — nie traci hartu, gdy ktoś obok pada",
+  "icon": "HeartHandshake",
+  "description": "Gdy osoba z twojej drużyny pada tuż obok, nie tracisz punktu hartu. Tak samo działa opanowanie wynoszące co najmniej 7 punktów."
+ },
+ "lungs": {
+  "name": "Drugi oddech — ataki mniej męczą",
+  "icon": "Wind",
+  "description": "Atak kosztuje o 1 punkt wysiłku mniej, ale nie może kosztować mniej niż 0 punktów."
+ },
+ "keen": {
+  "name": "Bystre oko — celniejsze trafienia",
+  "icon": "ScanEye",
+  "description": "Do wstępnej szansy pełnego trafienia dodajesz 6 punktów procentowych. Po uwzględnieniu wszystkich korekt gra ogranicza szansę do 10–70%."
+ }
+}

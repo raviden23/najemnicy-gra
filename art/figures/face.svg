@@ -1,0 +1,5 @@
+<path fill="var(--s)" d="M28 34Q25 12 48 10 65 9 69 22L68 32 73 40 68 42 65 54 54 61 39 56 34 48 29 47 25 41 25 34Z"/>
+<path stroke="none" fill="var(--ss)" d="M30 33 32 21 38 20 41 35 38 45 45 54 56 60 41 56 34 48 29 46 26 37Z"/>
+<path fill="var(--ss)" d="m58 31 1 9 4 2-6 2" stroke-width="1.1"/><path fill="none" d="m29 38 4 1 1 5m9-14 11 2m10-2 4-1m-15 20 10-1"/>
+<path d="M46 35h8m10-1h4" fill="none" stroke-width="2"/><path d="M49 35v2m17-3v2" stroke-width="2.8"/><path d="m54 51 3 1" stroke="var(--ss)" fill="none" stroke-width="1"/>
+<path d="M47 22 63 18 64 25Zm-1 19 8-2-2 5Z" fill="#fff5c3" opacity=".23" stroke="none"/>

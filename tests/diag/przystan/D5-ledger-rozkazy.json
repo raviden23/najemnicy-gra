@@ -1,0 +1,156 @@
+[
+  {
+    "type": "swapHome",
+    "stay": "lena",
+    "join": null
+  },
+  {
+    "type": "begin",
+    "houseTrace": true
+  },
+  {
+    "type": "move",
+    "actor": "ira",
+    "to": "C3"
+  },
+  {
+    "type": "guard",
+    "actor": "ira"
+  },
+  {
+    "type": "move",
+    "actor": "foe:1",
+    "to": "E5"
+  },
+  {
+    "type": "pickup",
+    "actor": "foe:1",
+    "parcel": "seal"
+  },
+  {
+    "type": "disengage",
+    "actor": "olin",
+    "to": "C4"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "E3"
+  },
+  {
+    "type": "guard",
+    "actor": "foe:2"
+  },
+  {
+    "type": "disengage",
+    "actor": "miran",
+    "to": "B5"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "miran"
+  },
+  {
+    "type": "pickup",
+    "actor": "olin",
+    "parcel": "ledger"
+  },
+  {
+    "type": "return",
+    "actor": "foe:1",
+    "trace": "trace:house",
+    "to": "B3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:1",
+    "target": "ira"
+  },
+  {
+    "type": "disengage",
+    "actor": "ira",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "disengage",
+    "actor": "miran",
+    "to": "B4"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "ira"
+  },
+  {
+    "type": "rescue",
+    "actor": "olin",
+    "target": "ira"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:1",
+    "to": "B2"
+  },
+  {
+    "type": "disengage",
+    "actor": "miran",
+    "to": "C3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "move",
+    "actor": "foe:2",
+    "to": "D3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "handoff",
+    "actor": "olin",
+    "target": "miran"
+  },
+  {
+    "type": "disengage",
+    "actor": "foe:1",
+    "to": "C1"
+  },
+  {
+    "type": "disengage",
+    "actor": "miran",
+    "to": "B3"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:0",
+    "target": "olin"
+  },
+  {
+    "type": "attack",
+    "actor": "foe:2",
+    "target": "olin"
+  },
+  {
+    "type": "deliver",
+    "actor": "miran"
+  },
+  {
+    "type": "deliver",
+    "actor": "foe:1"
+  },
+  {
+    "type": "closeReport"
+  }
+]
